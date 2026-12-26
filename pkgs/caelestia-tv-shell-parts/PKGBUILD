@@ -1,6 +1,6 @@
 # Maintainer: COCONAT10MEN
 # The few Caelestia KDE files TV mode reuses unchanged (the logo, its intro, the motion
-# components), fetched from Caelestia's own repo, by ladybug-me, 0xSolanaceae and
+# components, three sounds), fetched from Caelestia's own repo, by ladybug-me, 0xSolanaceae and
 # contributors (GPL-3.0). Those files use Caelestia's compiled "Tokens"; tokens/ is a small
 # module of our own that answers the same names, so the whole desktop shell isn't needed.
 # Also Rubik, the interface font (Google Fonts, OFL).
@@ -36,6 +36,11 @@ package() {
     for f in components/{Logo,Anim,CAnim}.qml modules/nexus/common/AnimatedLogo.qml \
         assets/sounds/{Lock,Unlock,Effect_Tick}.wav; do
         install -Dm644 "kde/shell/$f" "$d/$f"
+    done
+    # TV mode's clicks (services/Sounds.qml).
+    for f in Effect_Tick Lock Unlock; do
+        f="assets/sounds/$f.wav"
+        [ ! -f "kde/shell/$f" ] || install -Dm644 "kde/shell/$f" "$d/$f"
     done
     install -Dm644 kde/LICENSE "$pkgdir/usr/share/licenses/$pkgname/caelestia-kde"
     install -d "$pkgdir/usr/lib/caelestia-tv/qml/Caelestia"

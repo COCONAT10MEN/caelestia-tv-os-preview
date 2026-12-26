@@ -29,24 +29,8 @@ cp -r cache/ui/player-$key/TvMpv /usr/lib/caelestia-tv/qml/
 D=/usr/share/caelestia-tv/mode
 cp -r out/mode $D
 for p in sweetfox wco; do git clone -q --depth 1 https://github.com/COCONAT10MEN/caelestia-tv-mode-$p.git /usr/share/caelestia-tv/plugins/$p || echo "no plugin $p"; done
-# Test only: the window can save itself as a picture.
-python3 - $D/app/shell.qml <<'P'
-import sys, re
-p = sys.argv[1]; s = open(p).read()
-s, n = re.subn(r"(\n\s*)TvRoot \{", r"\1TvRoot {\1    id: uiTestRoot", s, count=1)
-assert n, "no TvRoot in shell.qml"
-i = s.rstrip().rindex("}")
-s = s[:i] + '''
-    IpcHandler {
-        target: "uitest"
-        function grab(path: string): string {
-            return uiTestRoot.grabToImage(r => console.info("[uitest] saved " + path + " " + r.saveToFile(path))) ? "ok" : "no";
-        }
-    }
-}
-'''
-open(p, "w").write(s)
-P
+# Test only: see the file.
+python3 tests/ui-hook.py $D/app
 fc-cache -f
 t media
 M=/tmp/media; mkdir -p "$M/Videos/Shows/Test Show/Season 1" "$M/Videos/Movies" "$M/Music"
@@ -54,6 +38,8 @@ ffmpeg -v error -f lavfi -i testsrc2=s=640x360:r=24 -f lavfi -i sine=440 -t 90 -
 for e in 1 2 3; do cp $M/a.mkv "$M/Videos/Shows/Test Show/Season 1/Test Show S01E0$e.mkv"; done
 cp $M/a.mkv "$M/Videos/Movies/Big Test Movie (2019).mkv"
 ffmpeg -v error -f lavfi -i sine=330 -t 60 -metadata title="Test Song" -metadata artist="Test Artist" -metadata album="Test Album" "$M/Music/song.mp3"
+# (Files younger than two minutes count as still copying.)
+find $M -type f -exec touch -d "1 hour ago" {} +
 mkdir -p /tmp/ui && chmod 777 /tmp/ui
 t run
 python3 tests/ui-drive.py tests/ui-steps.txt /tmp/ui || r=$?

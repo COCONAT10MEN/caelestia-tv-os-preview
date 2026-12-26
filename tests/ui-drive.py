@@ -55,8 +55,22 @@ def session():
                 r = ipc("tv", "nav", a)
                 say(f"nav {a} {r[1] if r[0] else ''}")
                 time.sleep(.5)
+        elif s[0] == "until":   # until WHERE [SECONDS]
+            end, w = time.time() + float((s + ["15"])[2]), ""
+            while time.time() < end:
+                w = ipc("tv", "where")[1]
+                if re.fullmatch(s[1], w):
+                    break
+                time.sleep(.3)
+            say(f"until {s[1]}: {'reached' if re.fullmatch(s[1], w) else 'NOT REACHED, at'} {w}")
+            time.sleep(1.2)
+        elif s[0] == "type":
+            say(f"type {ipc('tv', 'type', ' '.join(s[1:]))}")
+        elif s[0] == "compile":
+            files = sorted(os.path.relpath(os.path.join(d, f), MODE + "/app") for k in ("ui", "screens") for d, _, fs in os.walk(MODE + "/app/" + k) for f in fs if f.endswith(".qml"))
+            say("compile: " + ipc("uitest", "compile", ",".join(files))[1])
         elif s[0] == "ipc":
-            say(f"{' '.join(s)}: {ipc(*s[1:])}")
+            say(f"{' '.join(s)}: {ipc(*[x.replace("$HOME", os.environ["HOME"]) for x in s[1:]])}")
         elif s[0] == "shot":
             n += 1
             f = f"{out}/{name}-{n:02d}-{s[1]}.png"
@@ -92,18 +106,14 @@ def start(sc, out):
         os.makedirs(home + "/.config/caelestia")
         json.dump(conf, open(home + "/.config/caelestia/tv-mode.json", "w"))
     fake = MODE + "/tools/fake-tv-system.py"
-    if not os.path.exists(fake):
-        fake = "/tmp/fake-system.py"
-        shutil.copy("/w/tests/ui-fake-system.py", fake)
-    os.chmod(fake, 0o755)
     env = dict(HOME=home, USER="tv", LOGNAME="tv", PATH="/usr/bin", LANG="C.UTF-8", XDG_RUNTIME_DIR=run, TV_OS="1",
                TV_PLUGIN_DIR=MODE, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
                QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland",
-               XDG_CURRENT_DESKTOP="KDE", FAKE_SETUP=o.get("setup", "no"), UI_SCENARIO=json.dumps(sc), UI_OUT=out)
+               XDG_CURRENT_DESKTOP="KDE", UI_SCENARIO=json.dumps(sc), UI_OUT=out)
     env.update({k: v for k, v in o.items() if k.isupper()})
     subprocess.run(["chown", "-R", "tv", home, run])
     os.chmod(run, 0o700)
-    inner = "(pipewire & sleep .3; wireplumber & pipewire-pulse &) >/dev/null 2>&1; exec kwin_wayland --virtual --width 1366 --height 768 " \
+    inner = "(pipewire & sleep .3; wireplumber & pipewire-pulse & sleep 1; pactl load-module module-null-sink sink_name=tv) >/dev/null 2>&1; exec kwin_wayland --virtual --width 1366 --height 768 " \
             "--no-lockscreen --no-global-shortcuts --exit-with-session 'python3 /w/tests/ui-drive.py --session'"
     return subprocess.Popen(["setpriv", "--reuid=tv", "--regid=tv", "--init-groups", "env", "-i", *[f"{k}={v}" for k, v in env.items()],
                              "dbus-run-session", "bash", "-c", inner], stdout=open(f"{out}/{name}-kwin.log", "w"), stderr=subprocess.STDOUT, cwd="/tmp")
@@ -124,6 +134,9 @@ def main(steps, out):
         lines = open(run, errors="replace").read().splitlines() if os.path.exists(run) else ["no tv.log"]
         lines = [re.sub(r"\x1b\[[0-9;]*m", "", x) for x in lines]
         open(f"{out}/{n}-tv.log", "w").write("\n".join(lines) + "\n")
+        # (Taking everything apart at the end warns about things already gone.)
+        end = next((i for i, x in enumerate(lines) if "Exiting due to IPC request" in x), len(lines))
+        lines = lines[:end]
         count = {}
         for x in lines:
             if re.search(r"WARN|ERROR|CRIT|FATAL", x) or BAD.search(x):
@@ -137,7 +150,7 @@ def main(steps, out):
         txt += "--- other warnings\n" + "".join(f"{c}x {k}\n" for k, c in count.items() if k not in real) + "\n"
         summary.write(txt)
         print(txt, flush=True)
-        if real or "NOT RUNNING" in drive or "DIED" in drive or "NO PICTURE" in drive:
+        if real or "NOT RUNNING" in drive or "DIED" in drive or "NO PICTURE" in drive or "NOT REACHED" in drive or "BROKEN" in drive:
             bad = 1
     return bad
 
