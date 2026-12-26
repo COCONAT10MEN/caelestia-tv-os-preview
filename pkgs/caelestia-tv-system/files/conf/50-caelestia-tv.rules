@@ -1,0 +1,6 @@
+// The person at the TV may use the system helper without a password (only that one program;
+// it checks every argument itself). Nothing for remote or inactive logins.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.caelestiatv.system-root" && subject.local && subject.active && subject.isInGroup("wheel"))
+        return polkit.Result.YES;
+});

@@ -1,0 +1,24 @@
+#!/usr/bin/python3 -I
+"""The privileged half of caelestia-tv-system, run through pkexec.
+
+Any program running as `tv` can start this without a password, so everything here is a
+fixed list of commands, each argument is checked again (never trusting the caller), nothing
+goes through a shell, and secrets only come in on stdin.
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, "/usr/lib/caelestia-tv")
+
+from ctv import rootcmds  # noqa: E402
+
+if __name__ == "__main__":
+    if os.geteuid() != 0:
+        sys.exit("system-root has to run as root")
+    os.umask(0o022)
+    os.chdir("/")
+    # pkexec already gives a clean environment; systemd units and a root shell may not.
+    os.environ.clear()
+    os.environ.update(PATH="/usr/bin:/usr/sbin", LC_ALL="C.UTF-8", HOME="/root")
+    sys.exit(rootcmds.main(sys.argv[1:]))

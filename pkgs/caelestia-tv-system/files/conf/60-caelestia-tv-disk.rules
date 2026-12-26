@@ -1,0 +1,2 @@
+# Spinning disks: BFQ keeps the picture smooth while something else reads or writes.
+ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"

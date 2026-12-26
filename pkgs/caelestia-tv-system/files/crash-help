@@ -1,0 +1,22 @@
+#!/bin/bash
+# Shown in a terminal when TV mode keeps closing.
+cat <<'T'
+
+  Caelestia TV couldn't start.
+
+  It is tried again by itself in a minute. Or press:
+
+    Enter   try again now
+    r       restart the device
+    t       stay in this terminal
+
+  The last messages:
+
+T
+journalctl -b -q -t caelestia-tv -n 15 --no-pager -o cat 2>/dev/null | cut -c1-150 | sed 's/^/    /'
+if read -r -n 1 -t 60 key; then
+    case $key in
+        r) caelestia-tv-system power reboot >/dev/null; sleep 30 ;;
+        t) echo; exec bash -l ;;
+    esac
+fi

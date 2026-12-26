@@ -1,0 +1,19 @@
+post_install() {
+    # Arch's root account comes without a password: nobody logs in as root here.
+    usermod -p '!*' root
+    plymouth-set-default-theme caelestia-tv 2>/dev/null || true
+    systemctl preset greetd.service NetworkManager.service bluetooth.service \
+        systemd-timesyncd.service fstrim.timer >/dev/null 2>&1 || true
+    # English and Arabic are always ready (Settings can add others).
+    local l new=
+    for l in en_US ar_EG; do
+        if ! grep -q "^$l.UTF-8 UTF-8" /etc/locale.gen 2>/dev/null; then
+            echo "$l.UTF-8 UTF-8" >>/etc/locale.gen
+            new=1
+        fi
+    done
+    if [ -n "$new" ] || ! locale -a 2>/dev/null | grep -qi '^ar_EG.utf8'; then
+        locale-gen >/dev/null || true
+    fi
+    [ -e /etc/locale.conf ] || echo LANG=en_US.UTF-8 >/etc/locale.conf
+}

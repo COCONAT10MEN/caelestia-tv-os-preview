@@ -1,0 +1,16 @@
+# Used instead of /etc/greetd/config.toml (see greetd.service.d/caelestia-tv.conf).
+[terminal]
+vt = 1
+
+[general]
+source_profile = true
+runfile = "/run/greetd.run"
+
+# The TV session starts by itself, and starts again whenever it ends.
+[initial_session]
+command = "/usr/lib/caelestia-tv/session"
+user = "tv"
+
+[default_session]
+command = "/usr/lib/caelestia-tv/session"
+user = "tv"

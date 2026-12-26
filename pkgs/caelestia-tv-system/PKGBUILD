@@ -1,0 +1,64 @@
+# Maintainer: COCONAT10MEN
+# The system side of Caelestia TV OS: login session, the helper behind Settings, installer,
+# updates with rollback, boot splash and defaults.
+pkgname=caelestia-tv-system
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Caelestia TV OS session, system helper, installer, updates and rollback"
+arch=(any)
+url="https://github.com/COCONAT10MEN/caelestia-tv-os"
+license=(MIT)
+depends=(
+    # session
+    greetd kwin quickshell plymouth foot dbus polkit sudo procps-ng terminus-font ttf-dejavu
+    # helper
+    python systemd libkscreen networkmanager bluez bluez-utils pipewire pipewire-pulse wireplumber
+    libpulse xkeyboard-config util-linux shadow
+    # installer, updates, rollback
+    linux-lts mkinitcpio intel-ucode amd-ucode grub efibootmgr btrfs-progs dosfstools rsync pacman
+    archlinux-keyring caelestia-tv-release zram-generator
+)
+install=caelestia-tv-system.install
+source=()  # everything is in files/ (not src/, which makepkg cleans)
+
+package() {
+    local src=$startdir/files lib=$pkgdir/usr/lib share=$pkgdir/usr/share/caelestia-tv f
+
+    install -Dm755 "$src/caelestia-tv-system" -t "$pkgdir/usr/bin"
+    for f in system-root session session-inner crash-help; do
+        install -Dm755 "$src/$f" -t "$lib/caelestia-tv"
+    done
+    install -Dm644 "$src"/ctv/*.py -t "$lib/caelestia-tv/ctv"
+    python3 -m compileall -q -s "$pkgdir" --invalidation-mode checked-hash "$lib/caelestia-tv/ctv"
+
+    install -Dm644 "$src/conf/greetd.toml" "$src/conf/foot.ini" -t "$share"
+    install -Dm644 "$src/conf/kwinrc" -t "$share/xdg"
+    if compgen -G "$src/install/*" >/dev/null; then
+        install -Dm644 "$src"/install/* -t "$share/install"
+    fi
+
+    install -Dm644 "$src/conf/greetd-dropin.conf" "$lib/systemd/system/greetd.service.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/plymouth-quit-dropin.conf" "$lib/systemd/system/plymouth-quit.service.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/sysusers.conf" "$lib/sysusers.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/tmpfiles.conf" "$lib/tmpfiles.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/80-caelestia-tv.preset" -t "$lib/systemd/system-preset"
+    install -Dm644 "$src/conf/logind.conf" "$lib/systemd/logind.conf.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/journald.conf" "$lib/systemd/journald.conf.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/system.conf" "$lib/systemd/system.conf.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/zram-generator.conf" "$lib/systemd/zram-generator.conf.d/caelestia-tv.conf"
+    install -Dm644 "$src/conf/sysctl.conf" "$lib/sysctl.d/90-caelestia-tv.conf"
+    install -Dm644 "$src/conf/60-caelestia-tv-disk.rules" -t "$lib/udev/rules.d"
+    install -Dm644 "$src/conf/org.caelestiatv.system-root.policy" -t "$pkgdir/usr/share/polkit-1/actions"
+    install -Dm644 "$src/conf/50-caelestia-tv.rules" -t "$pkgdir/usr/share/polkit-1/rules.d"
+
+    install -Dm644 "$src"/plymouth/{caelestia-tv.plymouth,caelestia-tv.script,logo.png,dot.png} \
+        -t "$pkgdir/usr/share/plymouth/themes/caelestia-tv"
+
+    # Units, switched on by links in the package itself so an update can add one.
+    if compgen -G "$src/units/*.service" >/dev/null; then
+        install -Dm644 "$src"/units/*.service -t "$lib/systemd/system"
+    fi
+    # No questions on the first start: setup is TV mode's.
+    install -d "$pkgdir/etc/systemd/system"
+    ln -s /dev/null "$pkgdir/etc/systemd/system/systemd-firstboot.service"
+}

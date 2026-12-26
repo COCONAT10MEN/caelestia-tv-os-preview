@@ -1,0 +1,33 @@
+#!/bin/bash
+# Runs inside KWin: keeps TV mode on screen. When this ends, KWin ends too.
+export TV_OS=1 TV_PLUGIN_DIR=/usr/share/caelestia-tv/mode CAELESTIA_SHELL_DIR=/usr/share/caelestia-tv/shell-parts
+export QT_QPA_PLATFORM=wayland
+TV=$TV_PLUGIN_DIR/bin/tv-mode
+
+# Programs started by D-Bus or systemd (the screen settings, sound) need to find this session.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+    XDG_CONFIG_DIRS KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORM TV_OS LANG
+systemctl --user --no-block start pipewire.socket pipewire-pulse.socket pipewire.service wireplumber.service
+
+# Tells the system this start worked (and the test machine that TV mode is up).
+caelestia-tv-system boot-ok --wait &
+ok=$!
+trap 'kill $ok 2>/dev/null' EXIT
+trap 'exit 0' TERM INT HUP
+
+crashes=()
+while :; do
+    "$TV" run
+    code=$?
+    echo "TV mode ended with status $code"
+    now=$SECONDS
+    recent=()
+    for t in "${crashes[@]}"; do [ $((now - t)) -lt 120 ] && recent+=("$t"); done
+    crashes=("${recent[@]}" "$now")
+    if [ "${#crashes[@]}" -ge 5 ]; then
+        # Not coming up: a terminal with an explanation instead of a black screen.
+        foot -c /usr/share/caelestia-tv/foot.ini /usr/lib/caelestia-tv/crash-help
+        crashes=()
+    fi
+    sleep "${#crashes[@]}"
+done

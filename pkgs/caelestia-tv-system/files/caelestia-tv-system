@@ -1,0 +1,423 @@
+#!/usr/bin/python3 -I
+"""caelestia-tv-system: what TV mode asks the system for. Runs as `tv`.
+
+One JSON object per line on stdout; the last one has "done": true. See DESIGN.md of
+caelestia-tv-os for the commands. Privileged work goes through
+`pkexec /usr/lib/caelestia-tv/system-root`.
+"""
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ.get("CTV_LIB", "/usr/lib/caelestia-tv") if os.getuid() else "/usr/lib/caelestia-tv")
+
+from ctv import parse  # noqa: E402
+from ctv.common import (BOOT_OK, Fail, RELEASE, SETUP_DONE, SHARE_DIR, STAGED, STATE_FILE, arg, cmdline,  # noqa: E402
+                        device_name, emit, finish, is_live, log, password_line, read, read_json, run, ssid)
+
+ROOT_HELPER = "/usr/lib/caelestia-tv/system-root"
+TV_MODE = f"{SHARE_DIR}/mode/bin/tv-mode"
+WIFI = ["nmcli", "-t", "-f", "IN-USE,SIGNAL,SECURITY,SSID", "device", "wifi", "list", "--rescan"]
+
+
+def root(*args, stdin=""):
+    """Hand over to the privileged helper: its lines are the answer. Returns the exit code."""
+    argv = [ROOT_HELPER, *args]
+    if os.getuid():
+        argv = ["pkexec", "--disable-internal-agent", *argv]
+    try:
+        p = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, errors="replace")
+    except OSError:
+        return finish(False, "This system's helper is missing")
+    try:
+        p.stdin.write(stdin)
+        p.stdin.close()
+    except BrokenPipeError:
+        pass
+    done = False
+    for line in p.stdout:
+        if line.startswith("{"):
+            done = '"done": true' in line
+            sys.stdout.write(line)
+            sys.stdout.flush()
+    code = p.wait()
+    if not done:
+        return finish(False, "The system didn't allow that" if code in (126, 127) else "Something went wrong")
+    return 0 if code == 0 else 1
+
+
+def stdin_text():
+    return "" if sys.stdin is None or sys.stdin.isatty() else sys.stdin.read(4096)
+
+
+# ---- about ------------------------------------------------------------------------------
+
+def gpu_name():
+    base = "/sys/class/drm"
+    cards = sorted(c for c in (os.listdir(base) if os.path.isdir(base) else []) if re.fullmatch(r"card\d+", c))
+    for c in cards:
+        r = run(["udevadm", "info", "-q", "property", "-p", f"{base}/{c}/device"], timeout=5).stdout
+        f = dict(line.split("=", 1) for line in r.splitlines() if "=" in line)
+        name = f.get("ID_MODEL_FROM_DATABASE") or f.get("DRIVER")
+        if name:
+            vendor = f.get("ID_VENDOR_FROM_DATABASE", "").split(" ")[0]
+            return f"{vendor} {name}".strip()
+    return ""
+
+
+def info():
+    rel = read_json(RELEASE)
+    cpu = re.search(r"^model name\s*:\s*(.+)$", read("/proc/cpuinfo"), re.M)
+    mem = re.search(r"^MemTotal:\s+(\d+)", read("/proc/meminfo"), re.M)
+    pretty = re.search(r'^PRETTY_HOSTNAME="?([^"\n]+)', read("/etc/machine-info"), re.M)
+    live = is_live()
+    return finish(os="Caelestia TV OS", version=rel.get("version", ""), snapshot=rel.get("snapshot", ""),
+                  live=live, installed=not live,
+                  hostname=pretty[1] if pretty else (read("/etc/hostname").strip() or os.uname().nodename),
+                  setupDone=os.path.exists(SETUP_DONE),
+                  cpu=re.sub(r"\((R|TM)\)|CPU|\s+@.*", "", cpu[1]).strip().replace("  ", " ") if cpu else "",
+                  gpu=gpu_name(), ram=parse.ram_text(int(mem[1])) if mem else "")
+
+
+# ---- network ----------------------------------------------------------------------------
+
+def saved_wifi():
+    r = run(["nmcli", "-t", "-f", "TYPE,UUID", "connection", "show"], timeout=10).stdout
+    ids = [f[1] for f in map(parse.split_terse, r.splitlines()) if len(f) > 1 and f[0] == "802-11-wireless"]
+    if not ids:
+        return set()
+    r = run(["nmcli", "-g", "802-11-wireless.ssid", "connection", "show", *ids], timeout=10).stdout
+    return {parse.split_terse(line)[0] for line in r.splitlines() if line}
+
+
+def wifi_state():
+    enabled = run(["nmcli", "-t", "radio", "wifi"], timeout=10).stdout.strip() == "enabled"
+    nets = parse.wifi_list(run([*WIFI, "no"], timeout=15).stdout) if enabled else []
+    cur = next((n for n in nets if n["connected"]), None)
+    return finish(enabled=enabled, connected=bool(cur), ssid=cur["ssid"] if cur else "",
+                  signal=cur["signal"] if cur else 0)
+
+
+def wifi_list():
+    r = run([*WIFI, "yes"], timeout=40)
+    if r.returncode != 0:
+        # A rescan too soon after another one is refused: what is known now will do.
+        r = run([*WIFI, "no"], timeout=15)
+    return finish(networks=parse.wifi_list(r.stdout, saved_wifi()))
+
+
+def ethernet_state():
+    r = run(["nmcli", "-t", "-f", "DEVICE,TYPE,STATE", "device"], timeout=10).stdout
+    wired = [f for f in map(parse.split_terse, r.splitlines()) if len(f) == 3 and f[1] == "ethernet"]
+    on = next((f for f in wired if f[2].startswith("connected")), None)
+    return finish(connected=bool(on), device=(on or (wired[0] if wired else [""]))[0])
+
+
+# ---- Bluetooth --------------------------------------------------------------------------
+
+def bt(*args, timeout=10):
+    return run(["bluetoothctl", *args], timeout=timeout)
+
+
+def bt_state():
+    return finish(**parse.bt_state(bt("show", timeout=5).stdout))
+
+
+def bt_info(mac):
+    return parse.bt_info(bt("info", mac, timeout=5).stdout)
+
+
+def bt_on():
+    s = parse.bt_state(bt("show", timeout=5).stdout)
+    if not s["available"]:
+        raise Fail("This device has no Bluetooth")
+    if not s["enabled"]:
+        bt("power", "on")
+
+
+def bt_enable(on):
+    if on:
+        run(["rfkill", "unblock", "bluetooth"], timeout=5)
+    if not parse.bt_state(bt("show", timeout=5).stdout)["available"]:
+        raise Fail("This device has no Bluetooth")
+    r = bt("power", "on" if on else "off")
+    return finish(r.returncode == 0, "Bluetooth couldn't be switched")
+
+
+def bt_scan(seconds):
+    bt_on()
+    known, shown = {}, {}
+
+    def look(mac):
+        d = bt_info(mac)
+        if parse.bt_has_name(d):
+            known[mac] = d
+            if shown.get(mac) != d:
+                shown[mac] = d
+                emit({"device": d})
+
+    for mac in parse.bt_devices(bt("devices", "Paired").stdout):
+        look(mac)
+    scan = subprocess.Popen(["bluetoothctl", "--timeout", str(seconds), "scan", "on"], text=True, errors="replace",
+                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    end = time.monotonic() + seconds + 5
+    try:
+        for line in scan.stdout:
+            for mac in parse.bt_devices(line):
+                if mac not in known or "Name" in line or "Icon" in line:
+                    look(mac)
+            if time.monotonic() > end:
+                break
+    finally:
+        scan.terminate()
+    for mac in parse.bt_devices(bt("devices").stdout):
+        look(mac)
+    return finish(devices=list(known.values()))
+
+
+def bt_pair(mac):
+    bt_on()
+    if not bt_info(mac):
+        bt("--timeout", "8", "scan", "on", timeout=12)
+    r = bt("--agent", "NoInputNoOutput", "--timeout", "30", "pair", mac, timeout=35)
+    d = bt_info(mac)
+    if not d or not d["paired"]:
+        log("bluetooth pair:", r.stdout[-500:])
+        raise Fail("Pairing didn't work. Put it in pairing mode and try again")
+    bt("trust", mac)
+    return bt_connect(mac, "Paired, but it didn't connect. Switch it on and try again")
+
+
+def bt_connect(mac, error="It didn't connect. Make sure it's on and close by"):
+    bt_on()
+    for _ in range(2):
+        bt("--timeout", "20", "connect", mac, timeout=25)
+        d = bt_info(mac)
+        if d and d["connected"]:
+            return finish()
+        time.sleep(1)
+    return finish(False, error)
+
+
+def bt_remove(mac):
+    r = bt("remove", mac)
+    return finish(r.returncode == 0 or not bt_info(mac), "It couldn't be removed")
+
+
+# ---- screen and sound -------------------------------------------------------------------
+
+def displays():
+    last = "the screen's settings can't be read"
+    for env in ({}, {"KSCREEN_BACKEND_INPROCESS": "1"}):
+        r = run(["kscreen-doctor", "-j"], timeout=15, env=env)
+        try:
+            outs = parse.displays(r.stdout)
+            if outs:
+                return outs
+        except ValueError:
+            pass
+        last = r.stderr
+    log("kscreen-doctor:", last)
+    raise Fail("The screen's settings can't be read right now")
+
+
+def display_list():
+    outs = displays()
+    for o in outs:
+        for m in o["modes"]:
+            del m["id"]
+    return finish(outputs=outs)
+
+
+def display_set(name, mode):
+    out = next((o for o in displays() if o["name"] == name and o["connected"]), None)
+    if not out:
+        raise Fail("That screen isn't connected")
+    mode_id = parse.pick_mode(out["modes"], mode)
+    if mode_id is None:
+        raise Fail("This screen doesn't have that resolution")
+    r = run(["kscreen-doctor", f"output.{name}.mode.{mode_id}"], timeout=20)
+    return finish(r.returncode == 0, "The resolution couldn't be changed")
+
+
+def pactl(*args):
+    return run(["pactl", *args], timeout=8)
+
+
+def sound_list():
+    r = pactl("-f", "json", "list", "sinks")
+    if r.returncode != 0:
+        raise Fail("The sound isn't running")
+    return parse.sound_outputs(r.stdout, pactl("-f", "json", "list", "cards").stdout,
+                               pactl("get-default-sink").stdout.strip())
+
+
+def sound_set(want):
+    if want not in [o["id"] for o in sound_list()]:
+        raise Fail("That output isn't there any more")
+    card, _, profile = want.partition("|")
+    if profile:
+        if pactl("set-card-profile", card, profile).returncode != 0:
+            raise Fail("That output couldn't be used")
+        # The card's new output shows up a moment later.
+        stem = card.replace("alsa_card.", "alsa_output.") + "."
+        for _ in range(20):
+            sink = next((o["id"] for o in sound_list() if o["id"].startswith(stem) and "|" not in o["id"]
+                         and (":hdmi" in profile) == ("hdmi" in o["id"])), None)
+            if sink:
+                want = sink
+                break
+            time.sleep(0.2)
+        else:
+            raise Fail("That output couldn't be used")
+    return finish(pactl("set-default-sink", want).returncode == 0, "That output couldn't be used")
+
+
+# ---- time, language ---------------------------------------------------------------------
+
+def time_zones():
+    zones = run(["timedatectl", "list-timezones"], timeout=10).stdout.split()
+    show = dict(line.split("=", 1) for line in run(["timedatectl", "show"], timeout=10).stdout.splitlines()
+                if "=" in line)
+    return finish(zones=zones, current=show.get("Timezone", "UTC"), ntp=show.get("NTP") == "yes")
+
+
+def keyboard_set(layout):
+    """KWin reads the layout from kxkbrc; the helper sets it for the text login too."""
+    path = os.path.expanduser("~/.config/kxkbrc")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        f.write(f"[Layout]\nLayoutList={layout}\nUse=true\n")
+    os.replace(path + ".new", path)
+    run(["dbus-send", "--session", "--type=signal", "/Layouts", "org.kde.keyboard.reloadConfig"], timeout=5)
+    return root("keyboard", layout)
+
+
+# ---- updates, health --------------------------------------------------------------------
+
+def update_status():
+    s = read_json(STATE_FILE)
+    # Waiting for a restart, or started into it and not proven good yet.
+    trial = "ctv.try" in cmdline() and not os.path.exists(BOOT_OK)
+    return finish(pending=os.path.exists(STAGED) or trial, rolledBack=bool(s.get("rolledBack")),
+                  **{"from": s.get("from", ""), "to": s.get("to", "")})
+
+
+def boot_ok(wait):
+    """Healthy means: TV mode answered for 20 seconds in a row."""
+    if not wait:
+        return root("boot-ok")
+    since, told = None, False
+    while True:
+        up = run([TV_MODE, "running"], timeout=10).returncode == 0
+        now = time.monotonic()
+        if not up:
+            since = None
+        elif since is None:
+            since = now
+        if up and not told:
+            told = subprocess.run([*(["pkexec", "--disable-internal-agent"] if os.getuid() else []), ROOT_HELPER,
+                                   "ready"], stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL).returncode == 0
+        if up and now - since >= 20:
+            r = subprocess.run([*(["pkexec", "--disable-internal-agent"] if os.getuid() else []), ROOT_HELPER,
+                                "boot-ok"], stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+            if r.returncode == 0:
+                return finish()
+            time.sleep(10)
+        time.sleep(1.5)
+
+
+# ---- the rest ---------------------------------------------------------------------------
+
+def terminal():
+    env = dict(os.environ)
+    # The terminal is an ordinary window: TV mode's own scaling and modules aren't for it.
+    for k in ("QT_SCALE_FACTOR", "QML_IMPORT_PATH", "QSG_RHI_BACKEND"):
+        env.pop(k, None)
+    try:
+        subprocess.Popen(["foot", "-c", f"{SHARE_DIR}/foot.ini"], env=env, cwd=os.path.expanduser("~"),
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+    except OSError:
+        raise Fail("The terminal isn't installed") from None
+    return finish()
+
+
+COMMANDS = {
+    ("info",): info,
+    ("setup", "done"): lambda: root("setup-done"),
+    ("setup", "reset"): lambda: root("setup-reset"),
+    ("wifi", "state"): wifi_state,
+    ("wifi", "list"): wifi_list,
+    ("wifi", "connect", ssid): lambda s: root("wifi-connect", s, stdin=password_line(stdin_text()) + "\n"),
+    ("wifi", "forget", ssid): lambda s: root("wifi-forget", s),
+    ("wifi", "enable", "onoff"): lambda v: root("wifi-enable", v),
+    ("ethernet", "state"): ethernet_state,
+    ("bt", "state"): bt_state,
+    ("bt", "enable", "onoff"): lambda v: bt_enable(v == "on"),
+    ("bt", "scan"): lambda: bt_scan(12),
+    ("bt", "scan", "seconds"): lambda s: bt_scan(max(1, min(120, int(s)))),
+    ("bt", "pair", "mac"): lambda m: bt_pair(m.upper()),
+    ("bt", "connect", "mac"): lambda m: bt_connect(m.upper()),
+    ("bt", "remove", "mac"): lambda m: bt_remove(m.upper()),
+    ("display", "list"): display_list,
+    ("display", "set", "output", "mode"): display_set,
+    ("sound", "outputs"): lambda: finish(outputs=sound_list()),
+    ("sound", "set", "sound"): sound_set,
+    ("time", "zones"): time_zones,
+    ("time", "set-zone", "zone"): lambda z: root("time-zone", z),
+    ("time", "ntp", "onoff"): lambda v: root("time-ntp", v),
+    ("locale", "set", "lang"): lambda v: root("locale", v),
+    ("keyboard", "set", "layout"): keyboard_set,
+    ("hostname", "set", device_name): lambda n: root("hostname", n),
+    ("power", "power"): lambda v: root("power", v),
+    ("update", "check"): lambda: root("update-check"),
+    ("update", "apply"): lambda: root("update-apply"),
+    ("update", "status"): update_status,
+    ("update", "ack"): lambda: root("update-ack"),
+    ("boot-ok",): lambda: boot_ok(False),
+    ("boot-ok", "--wait"): lambda: boot_ok(True),
+    ("install", "disks"): lambda: root("install-disks"),
+    ("install", "run", "disk", "--confirm", "disk"): lambda d, c: root("install-run", d, c),
+    ("admin-password", "set"): lambda: root("password-set", stdin=password_line(stdin_text()) + "\n"),
+    ("admin-password", "clear"): lambda: root("password-clear"),
+    ("terminal",): terminal,
+    ("logs",): lambda: root("logs"),
+}
+KINDS = {"onoff", "seconds", "mac", "output", "mode", "sound", "zone", "lang", "layout", "power", "disk"}
+
+
+def find(argv):
+    """The command for these words: (function, checked arguments), or None."""
+    for shape, fn in COMMANDS.items():
+        if len(shape) != len(argv):
+            continue
+        # The first word is always the command's name ("power off": the name, then a kind).
+        fixed = [(s, a) for i, (s, a) in enumerate(zip(shape, argv)) if isinstance(s, str) and (i == 0 or s not in KINDS)]
+        if any(s != a for s, a in fixed):
+            continue
+        return fn, [s(a) if callable(s) else arg(s, a) for i, (s, a) in enumerate(zip(shape, argv))
+                    if callable(s) or (i > 0 and s in KINDS)]
+    return None
+
+
+def main(argv):
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    try:
+        hit = find(argv)
+        if not hit:
+            return finish(False, "unknown command")
+        return hit[0](*hit[1])
+    except Fail as e:
+        return finish(False, str(e))
+    except Exception as e:  # noqa: BLE001 - the reader always gets its final line
+        log(repr(e))
+        return finish(False, "Something went wrong")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

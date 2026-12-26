@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Caelestia TV
+Description=The Caelestia TV start screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/caelestia-tv
+ScriptFile=/usr/share/plymouth/themes/caelestia-tv/caelestia-tv.script
