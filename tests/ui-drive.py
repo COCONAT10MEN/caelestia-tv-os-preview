@@ -112,7 +112,7 @@ def start(sc, out):
         shutil.copytree(MODE, mode)
         open(mode + "/helpers/windows.py", "w").write("import sys\nsys.stdin.read()\n")
     env = dict(HOME=home, USER="tv", LOGNAME="tv", PATH="/usr/bin", LANG="C.UTF-8", XDG_RUNTIME_DIR=run, TV_OS="1",
-               QT_WAYLAND_FRAME_CALLBACK_TIMEOUT="-1", vblank_mode="0", UI_MODE=mode, TV_PLUGIN_DIR=mode, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
+               UI_MODE=mode, TV_PLUGIN_DIR=mode, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
                QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland", 
                XDG_CURRENT_DESKTOP="CaelestiaTV", XDG_SESSION_DESKTOP="caelestia-tv", KWIN_WAYLAND_NO_PERMISSION_CHECKS="1", UI_SCENARIO=json.dumps(sc), UI_OUT=out, KWIN_FLAGS="--no-kactivities")
     env.update({k: v for k, v in o.items() if k.isupper()})
