@@ -124,11 +124,13 @@ def main(steps, out):
     procs = [(s, start(s, out)) for s in scs]
     bad = 0
     if any("WAYLAND_DEBUG" in s["opts"] for s in scs):   # looking for a hang: every thread's stack
-        subprocess.run(["pacman", "-S", "--noconfirm", "--needed", "gdb"], capture_output=True)
+        subprocess.run(["pacman", "-S", "--noconfirm", "--needed", "gdb", "procps-ng"], stdout=open(out + "/gdb.txt", "w"), stderr=subprocess.STDOUT)
+        time.sleep(10)
+        subprocess.run(["ps", "axfu"], stdout=open(out + "/ps.txt", "w"))
         for proc in ("quickshell", "kwin_wayland"):
-            for pid in subprocess.run(["pgrep", "-x", proc], capture_output=True, text=True).stdout.split()[:2]:
+            for pid in subprocess.run(["pgrep", proc], capture_output=True, text=True).stdout.split()[:2]:
                 with open(f"{out}/stack-{proc}-{pid}.txt", "w") as f:
-                    subprocess.run(["gdb", "-p", pid, "-batch", "-ex", "thread apply all bt 25"], stdout=f, stderr=subprocess.STDOUT, timeout=60)
+                    subprocess.run(["gdb", "-p", pid, "-iex", "set debuginfod enabled off", "-batch", "-ex", "thread apply all bt 25"], stdout=f, stderr=subprocess.STDOUT, timeout=60)
     summary = open(out + "/summary.txt", "w")
     for s, p in procs:
         n = s["name"]

@@ -2,8 +2,8 @@
 scenario a toured=yes TV_FAKE=setup WAYLAND_DEBUG=1
 until profiles 15
 shot picker
-sleep 25
+sleep 40
 scenario b toured=yes TV_FAKE=setup QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 until profiles 15
 shot picker
-sleep 25
+sleep 40
