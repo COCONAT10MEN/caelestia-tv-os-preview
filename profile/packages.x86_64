@@ -1,0 +1,69 @@
+# Base system. linux-lts as Arch ships it.
+base
+linux-lts
+mkinitcpio
+intel-ucode
+amd-ucode
+linux-firmware-intel
+linux-firmware-atheros
+linux-firmware-broadcom
+linux-firmware-realtek
+linux-firmware-mediatek
+linux-firmware-amdgpu
+linux-firmware-radeon
+sudo
+zram-generator
+
+# Live ISO and installer (offline)
+mkinitcpio-archiso
+squashfs-tools
+syslinux
+grub
+efibootmgr
+btrfs-progs
+dosfstools
+gptfdisk
+rsync
+
+# Session
+greetd
+kwin
+quickshell
+libkscreen
+plymouth
+foot
+mesa
+libva-intel-driver
+qt6-multimedia-ffmpeg
+qt6-imageformats
+
+# Sound, network, Bluetooth
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+libpulse
+alsa-ucm-conf
+sof-firmware
+networkmanager
+wpa_supplicant
+wireless-regdb
+bluez
+bluez-utils
+
+# TV mode's helpers and player
+python
+python-numpy
+sdl3
+mpv
+mpvqt
+ffmpeg
+ffmpegthumbnailer
+yt-dlp
+chromaprint
+pacman-contrib
+
+# Fonts
+ttf-material-symbols-variable
+ttf-dejavu
+wqy-microhei

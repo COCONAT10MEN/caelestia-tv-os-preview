@@ -7,7 +7,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          ls -l /dev/kvm; nproc; free -g; df -h /
-          for d in 2026/12/18 2026/12/20 2026/12/22 2026/12/24; do echo "$d $(curl -s -o /dev/null -w '%{http_code}' https://archive.archlinux.org/repos/$d/core/os/x86_64/core.db)"; done
-          docker run --rm archlinux:base-devel bash -c "echo 'Server = https://archive.archlinux.org/repos/2026/12/22/\$repo/os/\$arch' > /etc/pacman.d/mirrorlist; pacman -Syyuu --noconfirm >/dev/null; pacman -Si quickshell kwin mpvqt mpv sdl3 archiso linux-lts mesa greetd plymouth kscreen libkscreen foot yt-dlp chromaprint python-numpy ffmpegthumbnailer limine | grep -E '^(Name|Version|Installed Size|Depends On|Optional Deps)'"
+          docker run --rm -v "$PWD:/w" archlinux:base-devel bash -c '
+          echo "Server = https://archive.archlinux.org/repos/2026/12/22/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
+          pacman -Syy --noconfirm >/dev/null
+          pacman -Ss "rubik|noto-fonts|material-symbols|droid|microhei|qt6-multimedia|kokkos" | grep /
+          L=$(grep -v "^#" /w/profile/packages.x86_64)
+          mkdir -p /tmp/r/var/lib/pacman; pacman -r /tmp/r -Sy >/dev/null
+          for p in $L; do pacman -r /tmp/r -Si $p >/dev/null 2>&1 || echo MISSING $p; done
+          OK=$(for p in $L; do pacman -r /tmp/r -Si $p >/dev/null 2>&1 && echo $p; done)
+          yes "" | pacman -r /tmp/r -Sp --print-format "%s %n %v" $OK 2>&1 | sort -n | tail -70
+          yes "" | pacman -r /tmp/r -Sp --print-format "%s %n" $OK 2>/dev/null | awk "{s+=\$1} END {print NR, s/1048576 \" MiB download\"}"
+          pacman -Si mkinitcpio-archiso pacman-contrib | grep -E "Name|Depends"
+          '
