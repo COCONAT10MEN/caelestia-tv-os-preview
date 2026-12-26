@@ -26,4 +26,14 @@ package() {
         git -C "$p" archive HEAD | tar -x -C "$pkgdir/usr/share/caelestia-tv/plugins/$p"
         install -Dm644 "$p/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/$p"
     done
+    # The first machine this is for can't decode 4K smoothly; it's one switch in Settings → Plugins.
+    python3 - "$pkgdir/usr/share/caelestia-tv/plugins/sweetfox/source.json" <<'P'
+import json, sys
+s = json.load(open(sys.argv[1]))
+found = [o for v in s.values() if isinstance(v, list) for o in v if isinstance(o, dict) and o.get("id") == "uhd"]
+assert found, "SweetFox has no uhd setting any more"
+for o in found:
+    o["default"] = "off"
+json.dump(s, open(sys.argv[1], "w"), indent=2, ensure_ascii=False)
+P
 }
