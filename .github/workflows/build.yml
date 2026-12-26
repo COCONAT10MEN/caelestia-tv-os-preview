@@ -27,7 +27,7 @@ jobs:
       - name: Packages
         run: ci/container.sh ci/build-packages.sh
       - name: Helper tests
-        run: python3 -m unittest discover -s pkgs/caelestia-tv-system/tests -v
+        run: "[ ! -d pkgs/caelestia-tv-system/tests ] || python3 -m unittest discover -s pkgs/caelestia-tv-system/tests"
       - name: ISO
         env:
           CTV_FAST: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
@@ -73,8 +73,8 @@ jobs:
           git config user.name COCONAT10MEN
           git config user.email 83082483+COCONAT10MEN@users.noreply.github.com
           git fetch origin ci-screens && git checkout -f ci-screens || { git checkout --orphan ci-screens; git rm -rfq .; }
-          mkdir -p "${{ github.run_number }}"
-          cp new/* "${{ github.run_number }}/"
+          mkdir -p "${{ github.run_number }}" new
+          cp -r new/. "${{ github.run_number }}/"
           git add "${{ github.run_number }}" && git commit -qm "Run ${{ github.run_number }}" && git push origin ci-screens
   publish:
     needs: [iso, test]

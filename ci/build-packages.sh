@@ -14,7 +14,6 @@ one() {
     mkdir -p "$dest"; mv /tmp/b/out/*.pkg.tar.zst "$dest/"
 }
 for p in caelestia-tv-{shell-parts,mode,plugins,system,release}; do
-    [ -d "pkgs/$p" ] || { echo "MISSING $p"; continue; }
     one out/repo "$p" env
 done
 repo-add -q out/repo/caelestia-tv.db.tar.gz out/repo/*.pkg.tar.zst
