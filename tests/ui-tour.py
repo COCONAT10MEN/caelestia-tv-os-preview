@@ -45,15 +45,17 @@ PLACES = {
 # they come. Besides key names, the keys can say:
 #   "=text" types over what's there and saves it       "#1234" types digits
 #   "!name" takes a picture                            "@place" waits to get there
-#   "?"     goes on only if still on this page
+#   "?"     goes on only if still on this page         "~2"    waits 2 seconds
 SETUP = [
-    # Install is first: a look at it, then Try it.
+    # Install is first: a look at it (it says install:looking until the disks are read),
+    # then Try it.
     ("welcome", "setup:welcome", ["ret", "@install:disk", "!install-disk", "esc", "@setup:welcome", "down", "ret"], True),
     ("language", "setup:language", ["ret"], True),
     # Not asked when wired. Skip is the last row.
     ("wifi", "setup:wifi", ["pgdn", "pgdn", "ret"], False),
     # "No, pick where I am": the part of the world, the city (what it is now), then "Yes".
-    ("time-zone", "setup:zone", ["down", "ret", "?", "!setup-zone-region", "ret", "?", "!setup-zone-city", "ret", "?", "up", "?", "ret"], True),
+    # (That row opens once the list of zones is in.)
+    ("time-zone", "setup:zone", ["~2", "down", "ret", "?", "!setup-zone-region", "ret", "?", "!setup-zone-city", "ret", "?", "up", "?", "ret"], True),
     # "Type a name" is the last row.
     ("tv-name", "setup:name", ["pgdn", "ret", "?", "!setup-tv-name-typing", "=" + TV_NAME], True),
     ("profile", "setup:profile", ["=" + PROFILE], True),
@@ -72,8 +74,9 @@ SETUP = [
 
 # Settings -> System: its rows, top to bottom (what `where` says after "system:").
 SYSTEM = ["install", "wifi", "bluetooth", "screen", "sound", "time", "updates", "power", "about", "advanced"]
-# On the Advanced page: Open a terminal, admin password, take it away, System log, Set up again.
-LOGS = ["down", "down", "down", "ret"]
+# On the Advanced page: Open a terminal, admin password, (take it away: passed over until
+# one is set), System log, Set up again.
+LOGS = ["down", "down", "ret"]
 TERMINAL = ["ret"]
 
 # Settings' own tabs, in order, that have to be there.
@@ -158,7 +161,7 @@ class Tour:
                 time.sleep(0.6)
                 if not self.at(page):
                     return
-            elif len(k) == 1 or k[0] not in "=#!@":
+            elif len(k) == 1 or k[0] not in "=#!@~":
                 self.vm.key(k, wait=wait)
             elif k[0] == "=":
                 self.type(["backspace"] * 20)
@@ -167,6 +170,8 @@ class Tour:
             elif k[0] == "#":
                 time.sleep(0.5)
                 self.vm.key(*k[1:], wait=0.25)
+            elif k[0] == "~":
+                time.sleep(float(k[1:]))
             elif k[0] == "!":
                 time.sleep(0.6)
                 self.shot(k[1:])
