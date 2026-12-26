@@ -45,15 +45,17 @@ PLACES = {
 # they come. Besides key names, the keys can say:
 #   "=text" types over what's there and saves it       "#1234" types digits
 #   "!name" takes a picture                            "@place" waits to get there
-#   "?"     goes on only if still on this page
+#   "?"     goes on only if still on this page         "~2"    waits 2 seconds
 SETUP = [
-    # Install is first: a look at it, then Try it.
+    # Install is first: a look at it (it says install:looking until the disks are read),
+    # then Try it.
     ("welcome", "setup:welcome", ["ret", "@install:disk", "!install-disk", "esc", "@setup:welcome", "down", "ret"], True),
     ("language", "setup:language", ["ret"], True),
     # Not asked when wired. Skip is the last row.
     ("wifi", "setup:wifi", ["pgdn", "pgdn", "ret"], False),
     # "No, pick where I am": the part of the world, the city (what it is now), then "Yes".
-    ("time-zone", "setup:zone", ["down", "ret", "?", "!setup-zone-region", "ret", "?", "!setup-zone-city", "ret", "?", "up", "?", "ret"], True),
+    # (That row opens once the list of zones is in.)
+    ("time-zone", "setup:zone", ["~2", "down", "ret", "?", "!setup-zone-region", "ret", "?", "!setup-zone-city", "ret", "?", "up", "?", "ret"], True),
     # "Type a name" is the last row.
     ("tv-name", "setup:name", ["pgdn", "ret", "?", "!setup-tv-name-typing", "=" + TV_NAME], True),
     ("profile", "setup:profile", ["=" + PROFILE], True),
@@ -72,8 +74,9 @@ SETUP = [
 
 # Settings -> System: its rows, top to bottom (what `where` says after "system:").
 SYSTEM = ["install", "wifi", "bluetooth", "screen", "sound", "time", "updates", "power", "about", "advanced"]
-# On the Advanced page: Open a terminal, admin password, take it away, System log, Set up again.
-LOGS = ["down", "down", "down", "ret"]
+# On the Advanced page: Open a terminal, admin password, (take it away: passed over until
+# one is set), System log, Set up again.
+LOGS = ["down", "down", "ret"]
 TERMINAL = ["ret"]
 
 # Settings' own tabs, in order, that have to be there.
@@ -158,7 +161,7 @@ class Tour:
                 time.sleep(0.6)
                 if not self.at(page):
                     return
-            elif len(k) == 1 or k[0] not in "=#!@":
+            elif len(k) == 1 or k[0] not in "=#!@~":
                 self.vm.key(k, wait=wait)
             elif k[0] == "=":
                 self.type(["backspace"] * 20)
@@ -167,6 +170,8 @@ class Tour:
             elif k[0] == "#":
                 time.sleep(0.5)
                 self.vm.key(*k[1:], wait=0.25)
+            elif k[0] == "~":
+                time.sleep(float(k[1:]))
             elif k[0] == "!":
                 time.sleep(0.6)
                 self.shot(k[1:])
@@ -309,7 +314,10 @@ class Tour:
         info = json.loads(out.splitlines()[-1]) if code == 0 else {}
         assert not missing, "the setup never showed: " + ", ".join(missing)
         assert info.get("setupDone"), "the setup ended but isn't marked done: " + out
-        assert info.get("hostname") == HOSTNAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), HOSTNAME)
+        # The name as typed is what the TV shows; the network gets one made from it.
+        assert info.get("hostname") == TV_NAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), TV_NAME)
+        network = self.vm.sh("cat /etc/hostname; uname -n")[1].split()
+        assert network == [HOSTNAME] * 2, "the network name is %s, not “%s”" % (network, HOSTNAME)
         profiles = json.loads(self.vm.tv("cat ~/.local/share/caelestia-tv-mode/profiles.json")[1] or "{}")
         self.vm.say("profiles:", profiles)
         assert PROFILE in json.dumps(profiles) or PROFILE in self.vm.tv("cat ~/.config/caelestia/tv-mode.json")[1], "the profile's name wasn't kept"
@@ -383,7 +391,7 @@ class Tour:
         self.tab("games")()
         self.says("Games aren't available on this device")
         out = self.vm.tv("python3 -I %s/helpers/library.py present" % MODE)[1]
-        assert '"present": false' in out, "TV mode thinks there's a game launcher: " + out
+        assert json.loads(out.splitlines()[-1])["present"] is False, "TV mode thinks there's a game launcher: " + out
         # Nothing to land on there, and no dead end.
         self.press("down", "up", "ret")
         assert self.at("games"), "the empty Games tab went to “%s”" % self.where()
