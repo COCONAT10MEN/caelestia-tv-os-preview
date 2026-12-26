@@ -27,7 +27,7 @@ import traceback
 from vm import VM
 
 PIN, WRONG_PIN = "2580", "1111"
-TV_NAME, PROFILE = "tour-tv", "Tester"
+TV_NAME, HOSTNAME, PROFILE = "Tour TV", "tour-tv", "Tester"
 BUDGET = 9.5 * 60          # seconds for everything, then it stops with what it has
 MEMORY_LIMIT = 2000        # MB in use at Home (the first target has 4 GB)
 MODE = "/usr/share/caelestia-tv/mode"
@@ -42,16 +42,25 @@ PLACES = {
 }
 
 # The first setup: (picture, place, keys, has to be seen). Pages come in whatever order
-# they come. In the keys, "=text" types over what's there and saves it, "#1234" types digits.
+# they come. Besides key names, the keys can say:
+#   "=text" types over what's there and saves it       "#1234" types digits
+#   "!name" takes a picture                            "@place" waits to get there
+#   "?"     goes on only if still on this page
 SETUP = [
-    ("welcome", "setup:welcome", ["ret"], True),
+    # Install is first: a look at it, then Try it.
+    ("welcome", "setup:welcome", ["ret", "@install:disk", "!install-disk", "esc", "@setup:welcome", "down", "ret"], True),
     ("language", "setup:language", ["ret"], True),
-    ("wifi", "setup:wifi", ["pgdn", "ret"], False),
-    ("time-zone", "setup:(time|zone).*", ["ret"], True),
-    ("tv-name", "setup:(tv|host)?name", ["=" + TV_NAME], True),
-    ("profile", "setup:profile.*", ["=" + PROFILE], True),
-    ("pin", "setup:pin.*", ["#" + PIN], True),
-    ("done", "setup:(done|ready)", ["ret"], True),
+    # Not asked when wired. Skip is the last row.
+    ("wifi", "setup:wifi", ["pgdn", "pgdn", "ret"], False),
+    # "No, pick where I am": the part of the world, the city (what it is now), then "Yes".
+    ("time-zone", "setup:zone", ["down", "ret", "?", "!setup-zone-region", "ret", "?", "!setup-zone-city", "ret", "?", "up", "?", "ret"], True),
+    # "Type a name" is the last row.
+    ("tv-name", "setup:name", ["pgdn", "ret", "?", "!setup-tv-name-typing", "=" + TV_NAME], True),
+    ("profile", "setup:profile", ["=" + PROFILE], True),
+    # An icon, then Continue.
+    ("picture", "setup:picture", ["up", "right", "ret", "!setup-picture-icon", "down", "down", "ret"], True),
+    ("pin", "setup:pin", ["down", "ret", "?", "!setup-pin-pad", "#" + PIN, "?", "!setup-pin-again", "#" + PIN], True),
+    ("done", "setup:done", ["ret"], True),
     ("tour", "tour", ["ret"], True),
     ("choice", "choicepopup", ["ret"], False),
     # (Not something a new TV should ask, but answered if it does.)
@@ -63,6 +72,9 @@ SETUP = [
 
 # Settings -> System: (picture, keys to open it from the tab's first row, place, keys back).
 SYSTEM = []
+
+# Advanced -> Open a terminal, from the System tab's first row.
+TERMINAL = ["ret"]
 
 # Settings' own tabs, in order, that have to be there.
 SETTINGS_TABS = ["tv", "profile", "look", "watch", "plugins", "music", "search", "leave"]
@@ -138,22 +150,39 @@ class Tour:
 
     # -------------------------------------------------------------------- pressing
 
-    def press(self, *keys, wait=0.4):
+    def press(self, *keys, wait=0.4, page=None):
         for k in keys:
             self.alive()
-            if k[0] == "=" and len(k) > 1:
-                self.vm.key(*["backspace"] * 24, wait=0.04)
+            if k == "?":
+                # (A page still sliding in counts: a moment first.)
+                time.sleep(0.6)
+                if not self.at(page):
+                    return
+            elif len(k) == 1 or k[0] not in "=#!@":
+                self.vm.key(k, wait=wait)
+            elif k[0] == "=":
+                self.type(["backspace"] * 20)
                 self.write(k[1:])
                 self.vm.key("ret", wait=wait)
-            elif k[0] == "#" and len(k) > 1:
+            elif k[0] == "#":
                 time.sleep(0.5)
                 self.vm.key(*k[1:], wait=0.25)
-            else:
-                self.vm.key(k, wait=wait)
+            elif k[0] == "!":
+                time.sleep(0.6)
+                self.shot(k[1:])
+            elif k[0] == "@":
+                self.see(k[1:])
+                time.sleep(0.5)
+
+    def type(self, keys):
+        """Fast, but each key let go before the next one goes down."""
+        for k in keys:
+            self.vm.q("send-key", keys=[{"type": "qcode", "data": x} for x in k.split("+")], **{"hold-time": 20})
+            time.sleep(0.14 if "+" in k else 0.08)
 
     def write(self, text):
         other = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", "\n": "ret"}
-        self.vm.key(*[other.get(c) or ("shift+" + c.lower() if c.isupper() else c) for c in text], wait=0.08)
+        self.type([other.get(c) or ("shift+" + c.lower() if c.isupper() else c) for c in text])
 
     def hold(self, key, ms):
         self.vm.q("send-key", keys=[{"type": "qcode", "data": key}], **{"hold-time": ms})
@@ -182,12 +211,14 @@ class Tour:
 
     # -------------------------------------------------------------------- steps
 
-    def step(self, name, do, again=True):
-        """One part of the walk. When it fails the rest goes on, from Home."""
+    def step(self, name, do, again=True, home=True):
+        """One part of the walk, from Home. When it fails the rest goes on."""
         self.vm.say("==", name)
         bad = set(self.vm.qml_errors())
         try:
             self.alive()
+            if home:
+                self.go_home()
             do()
             self.passed.append(name)
         except Stop:
@@ -259,8 +290,8 @@ class Tour:
             if page[0] not in seen:
                 seen.append(page[0])
             time.sleep(0.7)
-            self.shot(("" if page[0] in ("tour", "choice", "picker") else "setup-") + page[0] + ("-again" if tries else ""))
-            self.press(*page[2])
+            self.shot(("" if page[0] in ("tour", "choice", "picker", "whats-new") else "setup-") + page[0] + ("-again" if tries else ""))
+            self.press(*page[2], page=page[1])
             time.sleep(0.8)
         return seen
 
@@ -277,7 +308,7 @@ class Tour:
         info = json.loads(out.splitlines()[-1]) if code == 0 else {}
         assert not missing, "the setup never showed: " + ", ".join(missing)
         assert info.get("setupDone"), "the setup ended but isn't marked done: " + out
-        assert info.get("hostname") == TV_NAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), TV_NAME)
+        assert info.get("hostname") == HOSTNAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), HOSTNAME)
         profiles = json.loads(self.vm.tv("cat ~/.local/share/caelestia-tv-mode/profiles.json")[1] or "{}")
         self.vm.say("profiles:", profiles)
         assert PROFILE in json.dumps(profiles) or PROFILE in self.vm.tv("cat ~/.config/caelestia/tv-mode.json")[1], "the profile's name wasn't kept"
@@ -287,9 +318,9 @@ class Tour:
     def video_file(self):
         """A little film in the library, as if it had been added before."""
         entry = {"items": [{"id": "movie:tour-test", "kind": "movie", "title": "Tour Test", "year": 2026, "description": "A test picture and a tone.",
-                            "genres": [], "cover": "", "backdrop": "", "runtime": 120, "source": "local", "path": MOVIE}], "review": [], "ignored": []}
-        code, out = self.vm.tv("mkdir -p ~/Videos ~/.local/share/caelestia-tv-mode && ffmpeg -v error -y -f lavfi -i testsrc2=size=1280x720:rate=30 "
-                               "-f lavfi -i sine=440 -t 120 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac '%s' && "
+                            "genres": [], "cover": "", "backdrop": "", "runtime": 60, "source": "local", "path": MOVIE}], "review": [], "ignored": []}
+        code, out = self.vm.tv("mkdir -p ~/Videos ~/.local/share/caelestia-tv-mode && ffmpeg -v error -y -f lavfi -i testsrc2=size=1280x720:rate=30,hue=H=t "
+                               "-f lavfi -i sine=440 -t 60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac '%s' && "
                                "cat > ~/.local/share/caelestia-tv-mode/media.json <<'E'\n%s\nE" % (MOVIE, json.dumps(entry)), 60)
         assert code == 0, "couldn't make the test video: " + out
 
@@ -397,9 +428,13 @@ class Tour:
         assert moved > 0.03, "the video stands still"
         self.press("spc", wait=1.2)
         self.shot("video-paused")
-        at = self.vm.tv("cat ~/.local/share/caelestia-tv-mode/history*.json")[1]
+        for _ in range(8):
+            at = self.vm.tv("cat ~/.local/share/caelestia-tv-mode/history*.json")[1]
+            if '"movie:tour-test"' in at:
+                break
+            time.sleep(1)
         self.vm.say("history:", at[:300])
-        assert "movie:tour-test" in at, "where the video stopped wasn't kept"
+        assert '"movie:tour-test"' in at, "where the video stopped wasn't kept"
         self.press("esc")
         self.see("details", name="after-video")
         assert self.vm.ipc("playing")[1] == "false", "the video still plays after leaving it"
@@ -479,10 +514,40 @@ class Tour:
         self.press("esc", wait=0.8)
 
     def terminal(self):
-        raise AssertionError("not written yet")
+        self.open_system()
+        self.press(*TERMINAL, wait=0.5)
+        self.vm.until("the terminal is open", lambda: self.vm.sh("pgrep -x foot")[1], 12, 0.5)
+        time.sleep(2)
+        # Typed blind, as anyone would: it only gets there when the terminal is really in front.
+        self.write("uname -sr; id -un; touch /tmp/tour-typed\n")
+        time.sleep(1.5)
+        self.shot("terminal")
+        assert self.vm.sh("test -e /tmp/tour-typed")[0] == 0, "the terminal opened, but typing doesn't reach it (TV mode is at “%s”)" % self.where()
+        self.write("exit\n")
+        self.vm.until("the terminal closed", lambda: not self.vm.sh("pgrep -x foot")[1], 8, 0.5)
+        time.sleep(1)
+        self.shot("terminal-closed")
+        # And the keyboard is TV mode's again.
+        now = self.where()
+        self.press("esc", wait=1)
+        assert self.where() != now, "after the terminal closed TV mode doesn't hear the keyboard (still at “%s”)" % now
+
+    def console(self):
+        """Ctrl+Alt+F2: a plain text login, and back."""
+        tv = self.vm.sh("fgconsole")[1]
+        self.press("ctrl+alt+f2", wait=3)
+        self.shot("text-login")
+        on = self.vm.sh("fgconsole; systemctl is-active getty@tty2 autovt@tty2")[1].split()
+        self.press("ctrl+alt+f" + (tv if tv.isdigit() else "1"), wait=3)
+        self.shot("back-from-text-login")
+        back = self.vm.sh("fgconsole")[1]
+        assert on[:1] == ["2"], "Ctrl+Alt+F2 didn't switch to the text login (console %s)" % on
+        assert "active" in on, "there's no login on the second console: %s" % on
+        assert back == tv, "couldn't get back to TV mode's console (%s, not %s)" % (back, tv)
+        self.menu()
+        self.press("esc", wait=0.8)
 
     def off(self):
-        self.go_home()
         self.hold("esc", 1300)
         self.see("power")
         # Sleep, Restart, Power off.
@@ -498,11 +563,11 @@ class Tour:
         self.vm.say("the machine turned itself off")
 
     def walk(self):
-        self.step("boot", self.boot, again=False)
-        self.step("first setup", self.setup)
+        self.step("boot", self.boot, again=False, home=False)
+        self.step("first setup", self.setup, home=False)
         self.step("a video for the library", self.video_file)
-        self.step("TV mode killed, and back", self.crash, again=False)
-        self.step("who's watching: PIN", self.pin)
+        self.step("TV mode killed, and back", self.crash, again=False, home=False)
+        self.step("who's watching: PIN", self.pin, home=False)
         self.step("memory", self.memory)
         for t in ("music", "search"):
             self.step(t + " tab", self.tab(t))
@@ -513,6 +578,7 @@ class Tour:
         for name, *rest in SYSTEM:
             self.step("System: " + name, self.system_page(name, *rest))
         self.step("a terminal", self.terminal)
+        self.step("a text login", self.console)
         self.step("Power menu", self.power_menu)
         self.step("power off", self.off, again=False)
 
