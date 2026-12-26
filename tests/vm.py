@@ -38,6 +38,9 @@ while True:
 '''
 UNIT = """[Unit]
 DefaultDependencies=no
+StartLimitIntervalSec=0
+# An installed system also has systemd in its start image, where there's no Python.
+ConditionPathExists=!/etc/initrd-release
 After=dev-virtio\\x2dports-ctv.device systemd-journald.service local-fs.target
 [Service]
 ExecStart=/usr/bin/python3 -c "import base64;exec(base64.b64decode('%s'))"
