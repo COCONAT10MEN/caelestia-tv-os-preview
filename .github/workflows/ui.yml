@@ -3,7 +3,7 @@ name: ui
 on:
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/ui.yml", "ci/ui-*", "tests/ui-*"]
+    paths: [".github/workflows/ui.yml", "ci/ui-*", "tests/ui-drive.py", "tests/ui-hook.py", "tests/ui-steps.txt"]
   workflow_dispatch:
 concurrency:
   group: ui-${{ github.ref }}

@@ -109,12 +109,12 @@ def start(sc, out):
     env = dict(HOME=home, USER="tv", LOGNAME="tv", PATH="/usr/bin", LANG="C.UTF-8", XDG_RUNTIME_DIR=run, TV_OS="1",
                TV_PLUGIN_DIR=MODE, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
                QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland",
-               XDG_CURRENT_DESKTOP="KDE", UI_SCENARIO=json.dumps(sc), UI_OUT=out)
+               XDG_CURRENT_DESKTOP="CaelestiaTV", XDG_SESSION_DESKTOP="caelestia-tv", KWIN_WAYLAND_NO_PERMISSION_CHECKS="1", UI_SCENARIO=json.dumps(sc), UI_OUT=out)
     env.update({k: v for k, v in o.items() if k.isupper()})
     subprocess.run(["chown", "-R", "tv", home, run])
     os.chmod(run, 0o700)
     inner = "(pipewire & sleep .3; wireplumber & pipewire-pulse & sleep 1; pactl load-module module-null-sink sink_name=tv) >/dev/null 2>&1; exec kwin_wayland --virtual --width 1366 --height 768 " \
-            "--no-lockscreen --no-global-shortcuts --exit-with-session 'python3 /w/tests/ui-drive.py --session'"
+            "--no-lockscreen --no-kactivities --exit-with-session 'python3 /w/tests/ui-drive.py --session'"
     return subprocess.Popen(["setpriv", "--reuid=tv", "--regid=tv", "--init-groups", "env", "-i", *[f"{k}={v}" for k, v in env.items()],
                              "dbus-run-session", "bash", "-c", inner], stdout=open(f"{out}/{name}-kwin.log", "w"), stderr=subprocess.STDOUT, cwd="/tmp")
 
