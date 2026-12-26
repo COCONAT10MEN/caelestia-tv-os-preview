@@ -411,7 +411,7 @@ class Health(unittest.TestCase):
         self.assertTrue(self.env)
 
     def test_watchdog_seconds(self):
-        for text, want in (("90", 90), ("1", 60), ("x", 480), ("", 480), ("99999", 3600)):
+        for text, want in (("90", 90), ("1", 60), ("x", 300), ("", 300), ("99999", 3600)):
             with mock.patch.object(health, "read", return_value=text):
                 self.assertEqual(health.watchdog_seconds(), want)
 

@@ -186,6 +186,9 @@ def check():
     if is_live():
         v = read_json(RELEASE).get("version", "")
         return finish(available=False, current=v, latest=v, notes="", downloadMB=0, system=False)
+    if os.path.exists(STAGED):  # Already installed: it only needs the restart.
+        v = read_json(RELEASE).get("version", "")
+        return finish(available=False, current=v, latest=v, notes="", downloadMB=0, system=False, needsRestart=True)
     with sysroot.lock("update", "An update is already running"):
         p = look()
     return finish(available=bool(p["pkgs"]), current=p["current"], latest=p["latest"],

@@ -100,7 +100,7 @@ def watchdog_seconds():
     try:
         return max(60, min(3600, int(read(WATCHDOG_FILE).strip())))
     except ValueError:
-        return 480
+        return 300
 
 
 def boot_watchdog():

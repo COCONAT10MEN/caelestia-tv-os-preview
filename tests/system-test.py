@@ -476,14 +476,20 @@ class Test:
     def healthy(self, vm):
         vm.until("boot-ok marked this boot healthy", lambda: vm.helper("update status").get("pending") is False, 100, 4)
 
-    def update(self):
+    def update(self, arch=False):
         vm = self.online()
+        before = set(vm.root("pacman -Q").splitlines())
         self.check_update(vm)
         self.apply(vm)
+        r = vm.helper("update check", timeout=120)
+        check(r.get("available") is False, "offers the update again before the restart", r)
         # Settings changed between the update and the restart have to come along.
         vm.helper("hostname set 'Living Room'")
         vm.restart("updated")
         check(vm.version() == self.next["version"], "the new version isn't running", vm.version())
+        new = sorted(x for x in set(vm.root("pacman -Q").splitlines()) - before if not x.startswith("caelestia-tv-"))
+        vm.say("Arch packages changed: %d: %s" % (len(new), ", ".join(new)))
+        check(bool(new) == arch, "this update should%s change Arch's packages" % ("" if arch else "n't"), new)
         name = vm.helper("info").get("hostname")
         check(name == "Living Room", "the name set after `update apply` was lost", name)
         check("ctv.rolledback" not in vm.cmdline(), "rolled back instead of starting the update")
@@ -500,6 +506,10 @@ class Test:
         r = vm.helper("update check", timeout=120)
         check(r.get("available") is False, "still offers an update that is installed", r)
         vm.off()
+
+    def update_arch(self):
+        """An update that also moves to another day of Arch: real system packages."""
+        self.update(arch=True)
 
     def rollback(self, sabotage, patience, starts):
         """The update never gets healthy: the old version has to come back by itself.
@@ -667,7 +677,7 @@ class Test:
 
 
 SCENARIOS = {
-    "install-bios": Test.install_test, "install-uefi": Test.install_test, "update": Test.update,
+    "install-bios": Test.install_test, "install-uefi": Test.install_test, "update": Test.update, "update-arch": Test.update_arch,
     "rollback-session": Test.rollback_session, "rollback-boot": Test.rollback_boot,
     "rollback-kernel": Test.rollback_kernel, "failed-update": Test.failed_update, "power-cut": Test.power_cut,
 }

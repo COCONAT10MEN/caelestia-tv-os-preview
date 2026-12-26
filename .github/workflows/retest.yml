@@ -48,7 +48,7 @@ jobs:
           case "${{ matrix.what }}" in
             live|uefi) python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens ;;
             tour) python3 tests/ui-tour.py out/*.iso screens ;;
-            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update out/update ;;
+            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update "out/$([ "${{ matrix.what }}" = update-arch ] && echo update-arch || echo update)" ;;
           esac
       - uses: actions/upload-artifact@v4
         if: always()

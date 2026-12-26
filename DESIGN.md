@@ -139,7 +139,7 @@ Its `grub.cfg` is one fixed file on the FAT partition, beside the grubenv (GRUB 
 1. After an update: grubenv `ctv_pending=1`, `ctv_tries=0`.
 2. GRUB: while `ctv_pending=1`, each start adds one to `ctv_tries`; from the third, or at once when the
    kernel can't be loaded, it starts `@rollback` (its own kernel too) with `ctv.rolledback=1`. A kernel
-   panic restarts by itself, and so does a start where TV mode doesn't come up within 8 minutes.
+   panic restarts by itself, and so does a start where TV mode doesn't come up within 5 minutes.
 3. `boot-ok` on a normal start clears both. On a `ctv.rolledback=1` start it puts `@rollback` back as
    `@` (the bad one is kept as `@broken-<date>`), notes `rolledBack` for TV mode to tell, and restarts once.
 

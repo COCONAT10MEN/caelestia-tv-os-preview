@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: iso, path: out/*.iso, compression-level: 0, retention-days: 5 }
       - uses: actions/upload-artifact@v4
-        with: { name: repo, path: "out/repo\nout/update", compression-level: 0, retention-days: 5 }
+        with: { name: repo, path: "out/repo\nout/update\nout/update-arch", compression-level: 0, retention-days: 5 }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screens-build, path: "out/*.txt\nout/*.log", retention-days: 5 }
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [live, uefi, tour, install-bios, install-uefi, update, rollback-session, rollback-boot, rollback-kernel, failed-update, power-cut]
+        what: [live, uefi, tour, install-bios, install-uefi, update, update-arch, rollback-session, rollback-boot, rollback-kernel, failed-update, power-cut]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -62,7 +62,7 @@ jobs:
           case "${{ matrix.what }}" in
             live|uefi) python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens ;;
             tour) python3 tests/ui-tour.py out/*.iso screens ;;
-            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update out/update ;;
+            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update "out/$([ "${{ matrix.what }}" = update-arch ] && echo update-arch || echo update)" ;;
           esac
       - uses: actions/upload-artifact@v4
         if: always()
