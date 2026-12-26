@@ -506,7 +506,7 @@ class Test:
         vm.power("reboot")
         # A machine that hangs is switched off and on again, as its owner would. Seen from
         # here it is only a black screen, so that happens after `patience` seconds.
-        pressed, seen, end = 0, set(), time.time() + 600
+        pressed, seen, since, end = 0, set(), time.time(), time.time() + 600
         while True:
             check(vm.p.poll() is None, "the machine stopped")
             check(time.time() < end, "no way back: 10 minutes after the bad update the old version still isn't running")
@@ -520,14 +520,13 @@ class Test:
                     vm.say("grubenv:", vm.sh("tr '\\n#' ' ' </efi/grub/grubenv | tr -s ' '", 10)[1])
                 if json.loads(rel)["version"] == self.old and "ctv.rolledback" not in cmd and vm.ipc("ping")[1] == "pong":
                     break
-            if time.time() - vm.reset_at > patience:
+            if time.time() - max(since, vm.reset_at) > patience:
                 pressed += 1
                 vm.say("nothing for %d seconds: off and on again" % patience)
                 vm.shot("bad-start-%d" % pressed)
                 check(pressed <= 5, "switched off and on %d times and it still doesn't work" % (pressed - 1))
                 vm.pull_the_plug()
-                vm.q("query-status")
-                vm.reset_at = time.time()
+                since = time.time()
             time.sleep(2)
         vm.q("query-status")
         resets = vm.resets - resets
