@@ -1,14 +1,18 @@
 """The privileged commands (see system-root)."""
+import ctypes
+import fcntl
+import hmac
 import importlib
 import json
 import os
 import re
 import sys
 import tempfile
+import time
 import uuid
 
 from . import parse
-from .common import (Fail, RUN_DIR, SETUP_DONE, STATE_FILE, arg, device_name, finish, hostname_from, log,
+from .common import (ADMIN_SET, Fail, RUN_DIR, SETUP_DONE, STATE_FILE, arg, device_name, finish, hostname_from, log,
                      password_line, read, read_json, run, ssid)
 
 NM_DIR = "/etc/NetworkManager/system-connections"
@@ -235,18 +239,72 @@ def hostname(name):
 
 # ---- the admin password -----------------------------------------------------------------
 
+def stdin_lines():
+    text = sys.stdin.read(4096)
+    return [password_line(x) for x in text.removesuffix("\n").split("\n")] if text else []
+
+
+def tv_hash():
+    """The TV account's password hash, "" while it has none (then sudo can't be used)."""
+    for line in read("/etc/shadow").splitlines():
+        f = line.split(":")
+        if f[0] == "tv" and len(f) > 1:
+            return "" if f[1] in ("", "x") or f[1][0] in "!*" else f[1]
+    raise Fail("The TV's account can't be read")
+
+
+def matches(password, hashed):
+    """The system's own crypt(3); Python has none any more. Any doubt is a no."""
+    for name in ("libcrypt.so.2", "libcrypt.so.1"):
+        try:
+            crypt = ctypes.CDLL(name).crypt
+        except (OSError, AttributeError):
+            continue
+        crypt.restype, crypt.argtypes = ctypes.c_char_p, [ctypes.c_char_p, ctypes.c_char_p]
+        got = crypt(password.encode(), hashed.encode())
+        return bool(got) and len(got) > 12 and hmac.compare_digest(got, hashed.encode())
+    log("no crypt library")
+    return False
+
+
+def require_current(current):
+    """Anything running as `tv` can call this, so once there is an admin password, changing or
+    removing it takes that password. Wrong guesses are slow, and one at a time."""
+    hashed = tv_hash()
+    if not hashed:
+        return
+    if not current:
+        raise Fail("Enter the current admin password")
+    os.makedirs(RUN_DIR, exist_ok=True)
+    with open(f"{RUN_DIR}/password.lock", "w", encoding="ascii") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        if not matches(current, hashed):
+            time.sleep(2)
+            raise Fail("That isn't the current admin password")
+
+
 def password_set():
-    pw = stdin_password()
+    """stdin: the new password, or two lines: the current one, then the new one."""
+    given = stdin_lines()
+    if len(given) not in (1, 2):
+        raise Fail("Enter a password")
+    require_current(given[0] if len(given) == 2 else "")
+    pw = given[-1]
     if len(pw) < 4:
         raise Fail("Use at least 4 characters")
     run(["chpasswd"], input=f"tv:{pw}\n", timeout=20, check=True, error="The password couldn't be set")
     write_file(SUDOERS, "tv ALL=(ALL:ALL) ALL\n", 0o440)
+    write_file(ADMIN_SET, "")
     return finish()
 
 
 def password_clear():
+    """stdin: the current password."""
+    given = stdin_lines()
+    require_current(given[0] if len(given) == 1 else "")
     remove(SUDOERS)
     run(["usermod", "-p", "!*", "tv"], timeout=20, check=True, error="The password couldn't be removed")
+    remove(ADMIN_SET)
     return finish()
 
 

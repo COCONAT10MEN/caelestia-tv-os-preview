@@ -11,6 +11,7 @@ RUN_DIR = "/run/caelestia-tv"
 SHARE_DIR = "/usr/share/caelestia-tv"
 RELEASE = "/usr/lib/caelestia-tv/release.json"
 SETUP_DONE = f"{STATE_DIR}/setup-done"
+ADMIN_SET = f"{STATE_DIR}/admin-password"  # only tells the screens; the helper looks itself
 STATE_FILE = f"{STATE_DIR}/state.json"
 BOOT_OK = f"{RUN_DIR}/boot-ok"
 STAGED = f"{RUN_DIR}/update-staged"

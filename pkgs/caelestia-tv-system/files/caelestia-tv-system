@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.environ.get("CTV_LIB", "/usr/lib/caelestia-tv") if os.getuid() else "/usr/lib/caelestia-tv")
 
 from ctv import parse  # noqa: E402
-from ctv.common import (BOOT_OK, Fail, RELEASE, SETUP_DONE, SHARE_DIR, STAGED, STATE_FILE, arg, cmdline,  # noqa: E402
+from ctv.common import (ADMIN_SET, BOOT_OK, Fail, RELEASE, SETUP_DONE, SHARE_DIR, STAGED, STATE_FILE, arg, cmdline,  # noqa: E402
                         device_name, emit, finish, is_live, log, password_line, read, read_json, run, ssid)
 
 ROOT_HELPER = "/usr/lib/caelestia-tv/system-root"
@@ -78,7 +78,7 @@ def info():
     return finish(os="Caelestia TV OS", version=rel.get("version", ""), snapshot=rel.get("snapshot", ""),
                   live=live, installed=not live,
                   hostname=pretty[1] if pretty else (read("/etc/hostname").strip() or os.uname().nodename),
-                  setupDone=os.path.exists(SETUP_DONE),
+                  setupDone=os.path.exists(SETUP_DONE), adminPassword=os.path.exists(ADMIN_SET),
                   cpu=re.sub(r"\((R|TM)\)|CPU|\s+@.*", "", cpu[1]).strip().replace("  ", " ") if cpu else "",
                   gpu=gpu_name(), ram=parse.ram_text(int(mem[1])) if mem else "")
 
@@ -383,8 +383,8 @@ COMMANDS = {
     ("boot-ok", "--wait"): lambda: boot_ok(True),
     ("install", "disks"): lambda: root("install-disks"),
     ("install", "run", "disk", "--confirm", "disk"): lambda d, c: root("install-run", d, c),
-    ("admin-password", "set"): lambda: root("password-set", stdin=password_line(stdin_text()) + "\n"),
-    ("admin-password", "clear"): lambda: root("password-clear"),
+    ("admin-password", "set"): lambda: root("password-set", stdin=stdin_text()),
+    ("admin-password", "clear"): lambda: root("password-clear", stdin=stdin_text()),
     ("terminal",): terminal,
     ("logs",): lambda: root("logs"),
 }

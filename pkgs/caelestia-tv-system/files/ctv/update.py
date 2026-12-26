@@ -129,7 +129,7 @@ def look():
 
     # 1. Our own small package list: is there a newer release?
     conf, db = temp_db("ours", options_only(base) + "\n" + repo)
-    r = pacman(conf, db, "-Sy", timeout=180)
+    r = pacman(conf, db, "-Syy", timeout=180)  # a few KB: never a question of file dates
     if r.returncode != 0:
         log("pacman -Sy:", r.stderr[-1000:])
         raise Fail(OFFLINE)
@@ -164,6 +164,9 @@ def look():
     # 3. Everything that day has that is newer than what's installed.
     conf_text = build_conf(base, mirrors, repo)
     conf, db = temp_db("all", conf_text)
+    for f in os.listdir(f"{db}/sync"):
+        if f.startswith("caelestia-tv."):  # always fresh too; Arch's big lists of a day never change
+            os.unlink(f"{db}/sync/{f}")
     r = pacman(conf, db, "-Sy", timeout=600)
     if r.returncode != 0:
         log("pacman -Sy:", r.stderr[-1000:])
@@ -231,7 +234,13 @@ def download(argv, total, start, end):
     try:
         r = run(argv, timeout=6 * 3600)
         if r.returncode != 0 and "signature" not in r.stderr:
+            had = folder_size(CACHE)
             r = run(argv, timeout=6 * 3600)  # a dropped connection: goes on where it was
+            if r.returncode != 0 and folder_size(CACHE) <= had:
+                # Stuck: a damaged half file must not get in the way the next time.
+                for f in os.listdir(CACHE):
+                    if f.endswith(".part"):
+                        os.unlink(f"{CACHE}/{f}")
     finally:
         stop.set()
         t.join()
@@ -333,7 +342,7 @@ def apply():
             sysroot.mount(device, NEXT, "subvol=@next", sysroot.MOUNT_OPTS, fstype="btrfs")
             os.makedirs(CACHE, exist_ok=True)
             sysroot.bind_system(NEXT, CACHE, "/var/log")
-            kernel_hooks_off(plan)
+            write_inner_conf(plan)
             prepare(plan)
             upgrade(len(plan["pkgs"]), 0.55, 0.8)
             progress(0.82, "Preparing the next start")
@@ -385,8 +394,19 @@ def prepare(plan):
     run(["gpgconf", "--homedir", gpg, "--kill", "all"], timeout=30)
 
 
-def kernel_hooks_off(plan):
-    """The start image is made once at the end, where a failure is seen (a hook's isn't)."""
+def inner_conf(conf):
+    """The pacman.conf used inside the copy.
+
+    - The start image is made once at the end, where a failure is seen (a hook's isn't).
+    - Signatures were checked by prepare(), which put exactly these files in the cache (only
+      root can write there); pacman still compares them with the package lists. Asking again
+      here would make it look online for the signatures of unsigned packages."""
+    conf = re.sub(r"^\s*(SigLevel|LocalFileSigLevel|RemoteFileSigLevel)\s*=.*$", r"\1 = Never", conf, flags=re.M)
+    return re.sub(r"^\s*\[options\].*$", "[options]\nHookDir = /run/ctv-hooks/\nHookDir = /etc/pacman.d/hooks/",
+                  conf, count=1, flags=re.M)
+
+
+def write_inner_conf(plan):
     hooks = f"{NEXT}/run/ctv-hooks"
     os.makedirs(hooks)
     names = {"60-mkinitcpio-remove.hook", "90-mkinitcpio-install.hook"}
@@ -394,9 +414,7 @@ def kernel_hooks_off(plan):
     names |= {n for n in os.listdir(base) if "mkinitcpio" in n}
     for n in names:
         os.symlink("/dev/null", f"{hooks}/{n}")
-    conf = re.sub(r"^\s*\[options\].*$", "[options]\nHookDir = /run/ctv-hooks/\nHookDir = /etc/pacman.d/hooks/",
-                  plan["conf_text"], count=1, flags=re.M)
-    write_file(f"{NEXT}/run/ctv-pacman.conf", conf)
+    write_file(f"{NEXT}/run/ctv-pacman.conf", inner_conf(plan["conf_text"]))
 
 
 def cleanup(top):

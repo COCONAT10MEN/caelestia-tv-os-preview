@@ -19,6 +19,7 @@ SETTINGS = [
     "etc/NetworkManager/system-connections", "var/lib/bluetooth", "var/lib/NetworkManager/NetworkManager.state",
     "etc/localtime", "etc/hostname", "etc/machine-info", "etc/locale.conf", "etc/vconsole.conf",
     "etc/X11/xorg.conf.d/00-keyboard.conf", "etc/sudoers.d/50-caelestia-tv", "var/lib/caelestia-tv/setup-done",
+    "var/lib/caelestia-tv/admin-password",
 ]
 
 
@@ -203,13 +204,28 @@ def check_kernel(root):
 
 
 def ensure_keyring(root=""):
-    """Arch's (and our) package signing keys, made on this device the first time."""
-    if os.path.exists(f"{root}/etc/pacman.d/gnupg/trustdb.gpg") and os.path.exists(f"{root}/etc/pacman.d/gnupg/pubring.gpg"):
-        return
-    pre = ["chroot", root] if root else []
+    """Arch's (and our) package signing keys, made on this device the first time. A marker
+    says they were made completely, and which: anything else is thrown away and made again."""
+    home = f"{root}/etc/pacman.d/gnupg"
+    marker = f"{home}/caelestia-tv-ready"
     rings = ["archlinux"]
     if os.path.exists(f"{root}/usr/share/pacman/keyrings/caelestia-tv.gpg"):
         rings.append("caelestia-tv")
-    run([*pre, "pacman-key", "--init"], timeout=300, check=True, error="The package keys couldn't be made")
-    run([*pre, "pacman-key", "--populate", *rings], timeout=600, check=True, error="The package keys couldn't be made")
-    run([*pre, "gpgconf", "--homedir", "/etc/pacman.d/gnupg", "--kill", "all"], timeout=30)
+    if read(marker).split() == rings:
+        return
+    pre = ["chroot", root] if root else []
+    kill = [*pre, "gpgconf", "--homedir", "/etc/pacman.d/gnupg", "--kill", "all"]
+    if os.path.isdir(home):
+        run(kill, timeout=30)
+        shutil.rmtree(home)
+    bad = "The package keys couldn't be made"
+    try:
+        run([*pre, "pacman-key", "--init"], timeout=300, check=True, error=bad)
+        run([*pre, "pacman-key", "--populate", *rings], timeout=600, check=True, error=bad)
+    finally:
+        run(kill, timeout=30)
+    os.sync()
+    with open(marker, "w", encoding="ascii") as f:
+        f.write(" ".join(rings) + "\n")
+        f.flush()
+        os.fsync(f.fileno())

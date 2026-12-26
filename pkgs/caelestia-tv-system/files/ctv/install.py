@@ -7,12 +7,14 @@ import subprocess
 import time
 
 from . import grub, parse, sysroot
-from .common import Fail, cmdline, finish, is_live, log, progress, read, run
+from .common import Fail, cmdline, finish, is_live, log, progress, read, read_json, run
 from .rootcmds import write_file
 
 SOURCE = "/run/archiso/airootfs"
 TARGET = f"{sysroot.RUN_DIR}/target"
 MIN_GB = 16
+LISTED = f"{sysroot.RUN_DIR}/disks.json"  # what was offered, to be sure it's still that disk
+UNKNOWN = "The disks can't be read right now. Try again"
 SUBVOLUMES = {"@": "/", "@home": "/home", "@var_log": "/var/log",
               # Not in the snapshots: downloaded packages would only fill the rollback copy.
               "@pkg": "/var/cache/pacman/pkg"}
@@ -27,16 +29,18 @@ type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="CTV-SYSTEM"
 
 def parents(device):
     """The whole disks behind a device (through partitions, device mapper and so on)."""
-    r = run(["lsblk", "-s", "-n", "-l", "-o", "PATH,TYPE", device], timeout=15)
+    r = run(["lsblk", "-s", "-n", "-l", "-o", "PATH,TYPE", device], timeout=15, check=True, error=UNKNOWN)
     return {f[0] for f in (line.split() for line in r.stdout.splitlines()) if len(f) == 2 and f[1] == "disk"}
 
 
 def boot_disks():
-    """The disks this live system runs from, in every way archiso can start: mounted, found
-    by the label or id on the kernel command line, or copied to memory."""
-    found = set()
+    """The disks this live system runs from: mounted, found by the label or id on the kernel
+    command line, or copied to memory. Not being able to tell is an error, never an empty
+    answer: the USB stick must not end up in the list."""
+    found, known = set(), False
     for target, _, _, source in sysroot.mounts():
         if source.startswith("/dev/") and (target.startswith("/run/archiso") or target == "/"):
+            known = known or target == "/run/archiso/bootmnt"
             found |= parents(source)
             m = re.match(r"/dev/(loop\d+)$", source)
             back = read(f"/sys/block/{m[1]}/loop/backing_file").strip() if m else ""
@@ -45,22 +49,46 @@ def boot_disks():
                 if src.startswith("/dev/"):
                     found |= parents(src)
     args = cmdline()
-    r = run(["lsblk", "-J", "-l", "-o", "PATH,UUID,LABEL"], timeout=15).stdout
-    for d in json.loads(r or "{}").get("blockdevices", []):
+    r = run(["lsblk", "-J", "-l", "-o", "PATH,UUID,LABEL"], timeout=15, check=True, error=UNKNOWN).stdout
+    for d in json.loads(r)["blockdevices"]:
         if (d.get("uuid") and d["uuid"] == args.get("archisosearchuuid")) or \
                 (d.get("label") and d["label"] == args.get("archisolabel")) or \
                 (d.get("path") and d["path"] == args.get("archisodevice")):
+            known = True
             found |= parents(d["path"])
+    # Copied to memory, the stick may really be gone.
+    if not known and not os.path.isdir("/run/archiso/copytoram"):
+        raise Fail(UNKNOWN)
     return found
 
 
-def disks():
-    r = run(["lsblk", "-J", "-b", "-d", "-o", "PATH,TYPE,SIZE,MODEL,RM,RO,TRAN"], timeout=20)
-    return parse.disks(r.stdout, boot_disks())
+def lsblk_disks():
+    return run(["lsblk", "-J", "-b", "-d", "-o", "PATH,TYPE,SIZE,MODEL,RM,RO,TRAN,SERIAL,WWN"], timeout=20,
+               check=True, error=UNKNOWN).stdout
+
+
+def disks(text=None):
+    return parse.disks(text or lsblk_disks(), boot_disks())
+
+
+def identities(text):
+    """What makes each disk that very disk. "seq" is the kernel's own count: another one
+    whenever something is plugged in, even at the same name."""
+    return {d["path"]: [d.get("model"), d.get("size"), d.get("serial"), d.get("wwn"),
+                        read(f"/sys/block/{os.path.basename(d['path'])}/diskseq").strip()]
+            for d in json.loads(text)["blockdevices"] if d.get("path")}
+
+
+def same_disk(disk, now, listed):
+    """The disk at this name is the one that was offered to the person (or nothing was)."""
+    return disk in now and (not listed or listed.get(disk) == now[disk])
 
 
 def list_disks():
-    return finish(disks=disks())
+    text = lsblk_disks()
+    out = disks(text)
+    write_file(LISTED, json.dumps(identities(text)))
+    return finish(disks=out)
 
 
 def release(disk):
@@ -98,7 +126,6 @@ def settle(*paths):
 
 def partition(disk):
     bad = "The disk couldn't be prepared. It may be damaged or write-protected"
-    release(disk)
     r = run(["lsblk", "-n", "-l", "-o", "PATH,TYPE", disk], timeout=15).stdout
     for f in (line.split() for line in r.splitlines()):
         if len(f) == 2 and f[1] == "part":
@@ -254,8 +281,16 @@ def install(disk, confirm):
             raise Fail("That disk can't be used")
         if found["sizeGB"] < MIN_GB:
             raise Fail(f"This disk is too small: at least {MIN_GB} GB is needed")
-        sysroot.private_mounts()
+        listed = read_json(LISTED)
+        mine = identities(lsblk_disks())
+        if not same_disk(disk, mine, listed):
+            raise Fail("The disks have changed. Choose the disk again")
         progress(0.01, "Preparing the disk")
+        release(disk)  # in everyone's view of the mounts, so before making our own
+        sysroot.private_mounts()
+        # Looked at once more, right before the first write.
+        if not same_disk(disk, identities(lsblk_disks()), mine) or disk in boot_disks():
+            raise Fail("The disks have changed. Choose the disk again")
         esp, system = partition(disk)
         try:
             write_system(disk, esp, system)
@@ -300,8 +335,8 @@ def write_system(disk, esp, system):
     progress(0.94, "Making the keys for safe updates")
     try:
         sysroot.ensure_keyring(TARGET)
-    except Fail as e:
-        log(e)  # made again before the first update
+    except Fail:
+        sysroot.ensure_keyring(TARGET)  # starts from nothing; failing twice ends the installation
     progress(0.97, "Finishing")
     check()
     sysroot.sync(TARGET)

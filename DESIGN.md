@@ -104,7 +104,7 @@ Unknown command → `{"done":true,"ok":false,"error":"unknown command"}`.
 | `boot-ok [--wait]` | marks this boot healthy (see Rollback); `--wait` waits until `tv-mode running` is true for 20 s |
 | `install disks` | `disks: [{path, model, sizeGB, removable, isBootMedium}]` (never lists the live USB) |
 | `install run DISK --confirm DISK` | streams progress; wipes DISK; final `needsRestart` |
-| `admin-password set` (password on stdin) / `admin-password clear` | enables/disables `sudo` for `tv` |
+| `admin-password set` / `admin-password clear` | enables/disables `sudo` for `tv`. stdin of `set`: one line (the new password) the first time, two lines (current, then new) when there is one already; of `clear`: the current password. `info` has `adminPassword` (bool). Setting the first one is open to anything running as `tv` on purpose: there is nothing to ask for yet, and a TV with a remote has no keyboard login |
 | `terminal` | opens `foot` on the TV |
 | `logs` | last 200 journal lines (for a support screen) |
 
