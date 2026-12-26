@@ -5,7 +5,7 @@
 # module of our own that answers the same names, so the whole desktop shell isn't needed.
 # Also Rubik, the interface font (Google Fonts, OFL).
 pkgname=caelestia-tv-shell-parts
-pkgver=3.0.0
+pkgver=${CTV_VERSION:-4.0.0}
 pkgrel=1
 _kde=b404e7b25c890a065c7fed733c334272f24a77ff
 _fonts=d50d12f162efc7bde4ce60f64b03949c56c9f317
@@ -14,7 +14,7 @@ arch=(x86_64)
 url="https://github.com/caelestia-kde/caelestia"
 license=(GPL-3.0-only MIT OFL-1.1)
 depends=(qt6-declarative)
-makedepends=(git cmake ninja)
+makedepends=(git cmake ninja python-fonttools)
 source=("kde::git+$url.git#commit=$_kde"
         "Rubik.ttf::https://raw.githubusercontent.com/google/fonts/$_fonts/ofl/rubik/Rubik%5Bwght%5D.ttf"
         "OFL.txt::https://raw.githubusercontent.com/google/fonts/$_fonts/ofl/rubik/OFL.txt")
@@ -24,16 +24,22 @@ options=(!debug)
 build() {
     cmake -S "$startdir/tokens" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
     cmake --build build
+    # One file per weight: Qt thickens a variable font's bold a second time.
+    local w
+    for w in 400:Regular 500:Medium 600:SemiBold 700:Bold 800:ExtraBold; do
+        fonttools varLib.instancer --update-name-table --static -o "Rubik-${w#*:}.ttf" Rubik.ttf "wght=${w%:*}"
+    done
 }
 
 package() {
     local d="$pkgdir/usr/share/caelestia-tv/shell-parts" f
-    for f in components/{Logo,Anim,CAnim}.qml modules/nexus/common/AnimatedLogo.qml; do
+    for f in components/{Logo,Anim,CAnim}.qml modules/nexus/common/AnimatedLogo.qml \
+        assets/sounds/{Lock,Unlock,Effect_Tick}.wav; do
         install -Dm644 "kde/shell/$f" "$d/$f"
     done
     install -Dm644 kde/LICENSE "$pkgdir/usr/share/licenses/$pkgname/caelestia-kde"
     install -d "$pkgdir/usr/lib/caelestia-tv/qml/Caelestia"
     cp -r build/qml/Caelestia/Config "$pkgdir/usr/lib/caelestia-tv/qml/Caelestia/"
-    install -Dm644 Rubik.ttf "$pkgdir/usr/share/fonts/rubik/Rubik.ttf"
+    install -Dm644 Rubik-*.ttf -t "$pkgdir/usr/share/fonts/rubik"
     install -Dm644 OFL.txt "$pkgdir/usr/share/licenses/$pkgname/rubik"
 }

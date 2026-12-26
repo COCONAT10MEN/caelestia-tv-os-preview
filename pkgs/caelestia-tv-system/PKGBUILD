@@ -2,7 +2,7 @@
 # The system side of Caelestia TV OS: login session, the helper behind Settings, installer,
 # updates with rollback, boot splash and defaults.
 pkgname=caelestia-tv-system
-pkgver=1.0.0
+pkgver=${CTV_VERSION:-1.0.0}  # the OS version, so every release carries its fixes
 pkgrel=1
 pkgdesc="Caelestia TV OS session, system helper, installer, updates and rollback"
 arch=(any)

@@ -1,7 +1,8 @@
 # Maintainer: COCONAT10MEN
 # Caelestia TV itself, with its video player module compiled for this Qt.
 pkgname=caelestia-tv-mode
-pkgver=4.0.0
+_os=${CTV_VERSION:-4.0.0}
+pkgver=$_os
 pkgrel=1
 pkgdesc="Caelestia TV: the full-screen, controller-first home for a TV"
 arch=(x86_64)
@@ -17,7 +18,7 @@ options=(!debug)
 
 pkgver() {
     cd tvmode
-    printf '4.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    printf '%s.r%s.g%s' "$_os" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {

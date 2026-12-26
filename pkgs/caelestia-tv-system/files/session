@@ -6,8 +6,9 @@ if [ -z "${CTV_JOURNAL:-}" ] && [ -S /run/systemd/journal/stdout ]; then
     exec systemd-cat -t caelestia-tv "$0" "$@"
 fi
 
-export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE XDG_SESSION_DESKTOP=KDE KDE_FULL_SESSION=true
-export KDE_SESSION_VERSION=6 DESKTOP_SESSION=caelestia-tv QT_AUTO_SCREEN_SCALE_FACTOR=0
+# Not "KDE": without Plasma's own theme plugin, Qt's stand-in for it crashes KWin at start.
+export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=CaelestiaTV XDG_SESSION_DESKTOP=caelestia-tv
+export DESKTOP_SESSION=caelestia-tv QT_AUTO_SCREEN_SCALE_FACTOR=0
 # Nothing but TV mode and its own programs runs here, and it needs KWin's privileged Wayland
 # protocols (window list, screens, input), which are normally tied to desktop files.
 export KWIN_WAYLAND_NO_PERMISSION_CHECKS=1

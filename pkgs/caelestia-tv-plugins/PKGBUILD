@@ -1,7 +1,8 @@
 # Maintainer: COCONAT10MEN
 # The two plugins that come with the OS, from their own repos.
 pkgname=caelestia-tv-plugins
-pkgver=1
+_os=${CTV_VERSION:-4.0.0}
+pkgver=$_os
 pkgrel=1
 pkgdesc="SweetFox and WCO source plugins for Caelestia TV"
 arch=(any)
@@ -14,8 +15,8 @@ source=("sweetfox::git+https://github.com/COCONAT10MEN/caelestia-tv-mode-sweetfo
 sha256sums=(SKIP SKIP)
 
 pkgver() {
-    # Moves whenever either plugin does.
-    echo "1.r$(git -C sweetfox rev-list --count HEAD).$(git -C wco rev-list --count HEAD)"
+    # Moves with the OS version and whenever either plugin does.
+    echo "$_os.r$(git -C sweetfox rev-list --count HEAD).$(git -C wco rev-list --count HEAD)"
 }
 
 package() {
