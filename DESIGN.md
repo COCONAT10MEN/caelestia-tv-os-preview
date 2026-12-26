@@ -38,7 +38,7 @@ pkgs/
   caelestia-tv-mode/     PKGBUILD: TV mode from caelestia-tv-mode#branch=os, builds the TvMpv player module
   caelestia-tv-plugins/  PKGBUILD: SweetFox + WCO from their public repos
   caelestia-tv-shell-parts/ PKGBUILD: the Caelestia KDE files TV mode reuses (logo, anims), from caelestia-kde
-  caelestia-tv-system/   PKGBUILD + src: session, helper, polkit, units, updater, rollback, installer, plymouth theme
+  caelestia-tv-system/   PKGBUILD + files: session, helper, polkit, units, updater, rollback, installer, plymouth theme
   caelestia-tv-release/  PKGBUILD: OS version + pinned Arch snapshot mirrorlist + [caelestia-tv] repo config
 tests/
   boot-test.py           QEMU boot + screenshots + key presses + journal checks
@@ -119,26 +119,31 @@ Unknown command → `{"done":true,"ok":false,"error":"unknown command"}`.
   So devices only ever get an Arch package set that already booted in CI.
 - `update check`: sync our repo + the pinned Arch repos into a temp db (`checkupdates`-style, never
   touching the live db) and report.
-- `update apply`: take a rollback snapshot (below), `pacman -Sy caelestia-tv-release`, then
-  `pacman -Syu --noconfirm`, regenerate initramfs/GRUB, set the boot-pending flag. TV mode then
+- `update apply`: everything is downloaded first; `@` is then copied (a snapshot, `@next`) and the
+  whole upgrade happens in that copy, so the running system is never half updated. Once the copy
+  checks out it takes `@`'s place, and the version that was running becomes `@rollback`. TV mode then
   asks to restart.
+- There are no separate system updates: a release is the ISO, TV mode and one Arch day together
+  (`VERSION`, `SNAPSHOT` and `NOTES` in `pkgs/caelestia-tv-release/release.env`). System packages
+  change only when a release moves `SNAPSHOT`.
 - TV mode checks on start and every 6 hours (only when idle, never during a video), shows a notice
   "A new update is ready" and a badge on Settings → System → Updates, and **asks** before applying.
 
 ## Rollback
 
-Disk layout (installer): GPT, 1 MiB `bios_grub`, 512 MiB ESP (`/efi`), rest btrfs with subvolumes
-`@` (/, including /boot), `@home` (/home), `@rollback` (only during an update), `@var_log`.
-GRUB is installed for both `i386-pc` and `x86_64-efi --removable`.
+Disk layout (installer): GPT, 1 MiB `bios_grub`, 512 MiB FAT ESP (`/efi`), rest btrfs with subvolumes
+`@` (/, including /boot), `@home` (/home), `@var_log`, `@pkg` (downloaded packages), `@rollback` (the
+version before the last update). GRUB is installed for both `i386-pc` and `x86_64-efi --removable`.
+Its `grub.cfg` is one fixed file on the FAT partition, beside the grubenv (GRUB can't write to btrfs).
 
-1. Before an update: `btrfs subvolume snapshot` of `@` → `@rollback` (replace any old one).
-2. After it: grubenv `ctv_pending=1`, `ctv_tries=0`.
-3. GRUB (`/etc/grub.d/09_caelestia_tv`): if `ctv_pending=1`, increment `ctv_tries` and save; if
-   `ctv_tries` ≥ 3, boot the same kernel with `rootflags=subvol=@rollback` and `ctv.rolledback=1`.
-4. `boot-ok`: on a normal boot, clears `ctv_pending`/`ctv_tries` (keeps `@rollback` until the next update).
-   On a `ctv.rolledback=1` boot: swaps subvolumes (`@` → `@broken-<date>`, `@rollback` → `@`, keep
-   one broken copy), clears the flags, records `rolledBack` for TV mode to tell the user, and
-   reboots once into the restored `@`.
+1. After an update: grubenv `ctv_pending=1`, `ctv_tries=0`.
+2. GRUB: while `ctv_pending=1`, each start adds one to `ctv_tries`; from the third, or at once when the
+   kernel can't be loaded, it starts `@rollback` (its own kernel too) with `ctv.rolledback=1`. A kernel
+   panic restarts by itself, and so does a start where TV mode doesn't come up within 8 minutes.
+3. `boot-ok` on a normal start clears both. On a `ctv.rolledback=1` start it puts `@rollback` back as
+   `@` (the bad one is kept as `@broken-<date>`), notes `rolledBack` for TV mode to tell, and restarts once.
+
+`/home` is its own subvolume: neither an update nor a rollback touches it.
 
 ## The installer
 
