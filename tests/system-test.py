@@ -229,7 +229,7 @@ class Repo:
     def __init__(self, path):
         self.path = path
         self.fault = None            # called as fault(name) for packages; returns None|"corrupt"|"half"
-        self.after = None            # called as after(name) once a package has been sent whole
+        self.after = None            # called as after(name) once a file (or "not found") has been sent
         self.asked = []
         repo = self
 
@@ -241,7 +241,11 @@ class Repo:
                 name = os.path.basename(self.path)
                 f = os.path.join(repo.path, name)
                 if not os.path.isfile(f):
-                    return self.send_error(404)
+                    repo.asked.append(name)
+                    self.send_error(404)
+                    if repo.after:
+                        repo.after(name)
+                    return
                 with open(f, "rb") as fd:
                     data = fd.read()
                 pkg = body and ".pkg.tar" in name and not name.endswith(".sig")
@@ -267,7 +271,7 @@ class Repo:
                     time.sleep(40)   # the cable is out: nothing more comes
                     return
                 self.wfile.write(data)
-                if pkg and repo.after:
+                if repo.after:
                     self.wfile.flush()
                     repo.after(name)
 
@@ -278,6 +282,10 @@ class Repo:
         self.srv.daemon_threads = True
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         self.url = "http://10.0.2.2:%d" % self.srv.server_port
+
+    def packages(self):
+        """How many times a package was asked for."""
+        return len([n for n in self.asked if n.endswith(".pkg.tar.zst")])
 
 
 class Test:
@@ -569,15 +577,14 @@ class Test:
 
     def failed_update(self):
         vm = self.online()
-        # This also fetches the small release package, so that what `apply` asks for below is
-        # its real download, with the copy of the system already made.
         self.check_update(vm)
         packages = vm.packages()
         state = "cat %s; sha256sum /boot/*; systemctl is-active greetd; tr -d '#' </efi/grub/grubenv" % RELEASE
         before = vm.root(state)
-        cut = threading.Event()
+        cut, stages = threading.Event(), set()
 
         def pull(stage, lines):
+            stages.update(l["stage"] for l in lines if "stage" in l)
             if cut.is_set() and not self.unplugged:
                 self.unplugged = True
                 vm.cable(False)
@@ -587,17 +594,22 @@ class Test:
                 vm.cable(True)
             self.unplugged = False
             cut.clear()
+            stages.clear()
             self.repo.fault = self.repo.after = None
             self.repo.asked.clear()
 
         self.unplugged = False
-        for what, fault in (("a damaged package", lambda name: "corrupt"),
-                            ("the network cut during the download", lambda name: cut.set() or "half")):
+        # `update apply` gets the small release package first, to look inside. The faults are for
+        # the second time, the real download, when the copy of the system is already there.
+        real = lambda: self.repo.packages() >= 2
+        for what, fault in (("a damaged package", lambda name: "corrupt" if real() else None),
+                            ("the network cut during the download", lambda name: (cut.set() or "half") if real() else None)):
             vm.say("=== an update with", what)
             plug()
             self.repo.fault = fault
             vm.finish(vm.begin("update apply"), ok=False, timeout=240, every=0.2, watch=pull)
-            check([n for n in self.repo.asked if ".pkg.tar" in n], "the update never downloaded a package, so nothing was tested", self.repo.asked)
+            check(real() and "Making a copy of the system" in stages and "Installing the update" not in stages,
+                  "it failed, but not during the real download", "%s\n%s" % (stages, self.repo.asked))
             check(vm.packages() == packages, "a failed update changed the packages")
             now = vm.root(state)
             check(now == before, "a failed update changed the system", "before:\n%s\nafter:\n%s" % (before, now))
@@ -614,9 +626,9 @@ class Test:
         # Nothing was left behind (a lock, a damaged download) that stops the next one, and
         # once everything is downloaded it doesn't need the network any more.
         vm.say("=== an update with the network cut after the download")
-        self.repo.after = lambda name: cut.set()
+        self.repo.after = lambda name: cut.set() if real() and name.endswith(".sig") else None
         self.apply(vm, every=0.2, watch=pull)
-        check(self.unplugged, "the network was never cut")
+        check(self.unplugged, "the network was never cut", self.repo.asked)
         plug()
         vm.restart("good-update")
         check(vm.version() == self.next["version"], "the good update isn't running")
