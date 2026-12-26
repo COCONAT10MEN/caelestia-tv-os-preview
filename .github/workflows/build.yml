@@ -46,17 +46,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [live, uefi, tour]
+        what: [live, uefi, tour, install-bios, install-uefi, update, rollback-session, rollback-boot, rollback-kernel, failed-update, power-cut]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: iso, path: out }
+      - uses: actions/download-artifact@v4
+        with: { name: repo, path: out }
       - name: Test machine
         run: |
           sudo apt-get update -q >/dev/null
           sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf tesseract-ocr >/dev/null
           sudo chmod 666 /dev/kvm
-      - run: ${{ matrix.what == 'tour' && 'python3 tests/ui-tour.py' || format('python3 tests/boot-test.py {0}', matrix.what) }} out/*.iso screens
+      - name: Boot it
+        run: |
+          case "${{ matrix.what }}" in
+            live|uefi) python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens ;;
+            tour) python3 tests/ui-tour.py out/*.iso screens ;;
+            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update out/update ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "screens-${{ matrix.what }}", path: screens, retention-days: 5 }
