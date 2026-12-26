@@ -1,0 +1,29 @@
+# The quick loop: TV mode from source on a virtual screen, no ISO. See ci/ui-ref.txt.
+name: ui
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/ui.yml", "ci/ui-*", "tests/ui-*"]
+  workflow_dispatch:
+concurrency:
+  group: ui-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p cache/pacman cache/ui
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: ui-${{ hashFiles('pkgs/caelestia-tv-release/release.env', 'profile/packages.x86_64', 'pkgs/caelestia-tv-shell-parts/**', 'ci/ui-*.sh') }}
+          restore-keys: ui-
+      - name: Run TV mode
+        run: ci/ui-run.sh
+      - name: Pictures and logs to the ci-screens branch
+        if: always()
+        run: ci/ui-publish.sh "ui-${{ github.run_number }}"

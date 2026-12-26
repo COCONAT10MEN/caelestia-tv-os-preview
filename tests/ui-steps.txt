@@ -1,0 +1,53 @@
+# What the ui loop presses. Scenarios run side by side, each with its own home.
+#   scenario NAME setup=yes|no toured=yes|no   setup=yes: first-run setup still to do
+#   sleep SECONDS | nav ACTION...  | shot NAME | ipc TARGET FUNCTION ARGS...
+scenario first setup=yes toured=no
+sleep 9
+shot start
+nav accept
+sleep 2
+shot next1
+nav accept
+sleep 2
+shot next2
+nav accept
+sleep 2
+shot next3
+nav accept
+sleep 2
+shot next4
+nav down accept
+sleep 2
+shot next5
+nav accept
+sleep 2
+shot next6
+
+scenario tabs setup=no toured=yes
+sleep 9
+shot picker
+nav accept
+sleep 4
+shot home
+nav nextTab
+sleep 2
+shot tab2
+nav nextTab
+sleep 2
+shot tab3
+nav nextTab
+sleep 2
+shot tab4
+nav nextTab
+sleep 2
+shot tab5
+nav nextTab
+sleep 2
+shot tab6
+nav quick
+sleep 2
+shot menu
+nav back
+nav back
+sleep 2
+shot back
