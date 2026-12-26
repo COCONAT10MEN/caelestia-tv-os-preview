@@ -1,25 +1,9 @@
 # bisecting
-scenario a toured=yes TV_FAKE=setup QSG_INFO=1
+scenario a toured=yes TV_FAKE=setup WAYLAND_DEBUG=1
 until profiles 15
 shot picker
-nav accept
-until home 10
-shot home
-scenario b toured=yes TV_FAKE=setup KWIN_FLAGS=--no-global-shortcuts
+sleep 25
+scenario b toured=yes TV_FAKE=setup QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 until profiles 15
 shot picker
-nav accept
-until home 10
-shot home
-scenario c toured=yes TV_FAKE=setup KWIN_FLAGS=--no-global-shortcuts XDG_CURRENT_DESKTOP=KDE KWIN_WAYLAND_NO_PERMISSION_CHECKS=0
-until profiles 15
-shot picker
-nav accept
-until home 10
-shot home
-scenario d toured=yes TV_FAKE=setup KWIN_COMPOSE=Q
-until profiles 15
-shot picker
-nav accept
-until home 10
-shot home
+sleep 25
