@@ -2,29 +2,69 @@
 #   scenario NAME toured=yes|no TV_FAKE=...   (see tools/fake-tv-system.py in tv-mode)
 #   sleep SECONDS | nav ACTION... | type TEXT | shot NAME | until WHERE(regex) [SECONDS]
 #   compile (every page's QML) | ipc TARGET FUNCTION ARGS...    $HOME in ARGS works
-scenario setup toured=no TV_FAKE=wired
+scenario setup toured=no
 compile
-until boot|profiles|setup:.* 15
-until profiles|setup:.* 15
-shot start
+until setup:welcome 20
+shot welcome
+nav accept
+until setup:language
+shot language
+nav accept
+until setup:wifi
+sleep 2
+shot wifi
+nav accept
+sleep 1.5
+shot wifi-password
+type secret123
+nav options
+until setup:zone 20
+shot zone
+nav down accept
+sleep 1.5
+shot zone-pick
+nav accept
+sleep 1.5
+shot zone-pick2
 nav accept
 sleep 2
-shot next1
+shot zone-picked
+ipc tv where
+nav accept
+until setup:name 8
+shot name
+nav accept
+until setup:profile
+type Sam
+sleep 0.5
+shot profile
+nav options
+until setup:picture
+shot picture
+nav accept
+until setup:pin
+shot pin
+nav down accept
+sleep 2
+shot after-pin
+
+scenario install toured=no TV_FAKE=live,wired
+until setup:welcome 20
+shot welcome
+nav accept
+until install:disk 10
+shot disk
+nav accept
+until install:confirm
+shot confirm
+nav down accept
+sleep 1.5
+shot confirm2
 nav accept
 sleep 2
-shot next2
-nav accept
-sleep 2
-shot next3
-nav accept
-sleep 2
-shot next4
-nav accept
-sleep 2
-shot next5
-nav accept
-sleep 2
-shot next6
+shot progress
+sleep 6
+shot after
 
 scenario tabs toured=yes TV_FAKE=setup,update
 until profiles 15
@@ -38,7 +78,11 @@ shot watch
 nav accept
 sleep 2.5
 shot watch-open
+nav back left accept
+sleep 2.5
+shot watch-check
 nav back
+until tab:watch 5
 sleep 1.5
 nav nextTab
 sleep 1.5
@@ -69,37 +113,107 @@ nav back back
 sleep 2
 shot after-video
 
-scenario settings toured=yes TV_FAKE=setup,update,rolledback
+scenario system toured=yes TV_FAKE=setup,update,rolledback
 until profiles 15
 nav accept
 until home 10
+sleep 4
+shot home-notice
 nav quick
 sleep 1.5
-shot menu
+nav down down down down down accept
+until settings:system 8
+nav accept
+until system:wifi 6
+sleep 1.5
+shot wifi
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:bluetooth 6
+sleep 1.5
+shot bluetooth
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:screen 6
+sleep 1.5
+shot screen
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:sound 6
+sleep 1.5
+shot sound
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:time 6
+sleep 1.5
+shot time
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:updates 6
+sleep 1.5
+shot updates
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:power 6
+sleep 1.5
+shot power
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:about 6
+sleep 1.5
+shot about
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:advanced 6
+sleep 1.5
+shot advanced
+nav back
+until settings:system 6
+
+scenario settings toured=yes TV_FAKE=setup
+until profiles 15
+nav down accept
+sleep 1
+nav up accept
+until home 10
+nav quick
+sleep 1.5
 nav down down down down down accept
 until settings:.* 8
-shot settings1
 nav nextTab
 sleep 1
-shot settings2
+shot tab2
 nav nextTab
 sleep 1
-shot settings3
+shot tab3
 nav nextTab
 sleep 1
-shot settings4
+shot tab4
 nav nextTab
 sleep 1
-shot settings5
+shot tab5
 nav nextTab
 sleep 1
-shot settings6
+shot tab6
 nav nextTab
 sleep 1
-shot settings7
+shot tab7
 nav nextTab
 sleep 1
-shot settings8
-nav back
-sleep 1
-shot end
+shot tab8
