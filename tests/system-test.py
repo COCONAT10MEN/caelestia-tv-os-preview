@@ -87,7 +87,7 @@ class TV(VM):
 
     def power(self, what):
         """Restart or switch off through the helper; what it says is only seen if it refuses."""
-        job = self.start("power " + what)
+        job = self.begin("power " + what)
         time.sleep(3)
         try:
             code, lines, o = self.output(job)
@@ -120,7 +120,7 @@ class TV(VM):
 
     # --- the helper, called the way Caelestia TV calls it
 
-    def start(self, args, env=""):
+    def begin(self, args, env=""):
         """Start the helper as the TV user, in the user's own systemd, which belongs to the
         screen's session (so polkit decides exactly as it does for Caelestia TV)."""
         self.jobs += 1
@@ -180,7 +180,7 @@ class TV(VM):
         return last
 
     def helper(self, args, ok=True, timeout=60, **k):
-        r = self.finish(self.start(args), ok, timeout, **k)
+        r = self.finish(self.begin(args), ok, timeout, **k)
         self.say("%s -> %s" % (args, json.dumps(r)[:400]))
         return r
 
@@ -337,7 +337,7 @@ class Test:
             self.refusals(vm, mine[0], usb)
         path = mine[0]["path"]
         t = time.time()
-        r = vm.finish(vm.start("install run {0} --confirm {0}".format(path)), timeout=420, shots="install")
+        r = vm.finish(vm.begin("install run {0} --confirm {0}".format(path)), timeout=420, shots="install")
         vm.say("installed in %ds" % (time.time() - t))
         check(r.get("needsRestart") is True, "`install run` should say needsRestart", r)
         left = vm.sh("findmnt -rno TARGET,SOURCE | grep %s" % path)[1]
@@ -446,7 +446,7 @@ class Test:
     def apply(self, vm, **k):
         """The update is made in a copy, which becomes @; the running system stays as it was."""
         packages = vm.packages()
-        r = vm.finish(vm.start("update apply"), timeout=400, shots="update", **k)
+        r = vm.finish(vm.begin("update apply"), timeout=400, shots="update", **k)
         self.applied(vm, r, packages)
 
     def applied(self, vm, r, packages):
@@ -593,7 +593,7 @@ class Test:
             vm.say("=== an update with", what)
             plug()
             self.repo.fault = fault
-            vm.finish(vm.start("update apply"), ok=False, timeout=240, every=0.2, watch=pull)
+            vm.finish(vm.begin("update apply"), ok=False, timeout=240, every=0.2, watch=pull)
             check([n for n in self.repo.asked if ".pkg.tar" in n], "the update never downloaded a package, so nothing was tested", self.repo.asked)
             check(vm.packages() == packages, "a failed update changed the packages")
             now = vm.root(state)
@@ -623,7 +623,7 @@ class Test:
     def power_cut(self):
         """The plug is pulled while packages are being installed, and right after an update."""
         vm = self.online()
-        job = vm.start("update apply")
+        job = vm.begin("update apply")
         vm.until("packages are being installed", lambda: vm.sh(
             "grep -q '\\[ALPM\\] upgraded caelestia-tv-release' /var/log/pacman.log && echo yes", 5)[1] == "yes", 300, 0.1)
         old = vm.boot_id()
