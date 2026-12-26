@@ -1,5 +1,5 @@
 # The caelestia-tv-mode branch the ui loop runs. Pushing a change to this file (say, the
 # count below) starts a run; results land in ci-screens under ui-<run number>/.
-os
+8fc68cbe71518871b9628977df6b7409ae44f275
 # run 6
 # run 6

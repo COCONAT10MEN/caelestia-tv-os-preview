@@ -6,7 +6,10 @@ cd "$(dirname "$0")/.."
 mkdir -p out/ui cache/pacman cache/ui
 ref=$(grep -v '^#' ci/ui-ref.txt | head -1)
 rm -rf out/mode
-git clone -q --depth 1 -b "$ref" https://github.com/COCONAT10MEN/caelestia-tv-mode.git out/mode
+# (A branch, a tag or a whole commit id.)
+git init -q out/mode
+git -C out/mode fetch -q --depth 1 https://github.com/COCONAT10MEN/caelestia-tv-mode.git "$ref"
+git -C out/mode checkout -q FETCH_HEAD
 git -C out/mode log -1 --format="$ref %h %s" | tee out/ui/ref.txt
 ok=0
 docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined --cap-add SYS_ADMIN --cap-add SYS_NICE --shm-size 1g -v "$PWD:/w" -v "$PWD/cache/pacman:/var/cache/pacman/pkg" \
