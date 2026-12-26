@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""Install Caelestia TV OS on an empty disk, update it, and break it on purpose:
+
+    system-test.py SCENARIO ISO OUT [--update out/update] [--disk IMAGE]
+
+Every scenario stands alone, so CI runs them side by side. Pictures of every stage, the
+journal, the serial port and the helper's own output go to OUT. --disk keeps the installed
+disk in IMAGE and uses it again next time (for working on the tests).
+"""
+import argparse
+import http.server
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import traceback
+
+from vm import VM, _q
+
+HELPER = "caelestia-tv-system"
+DISK_MODEL = "TV-TEST-DISK"
+KEEP = "/home/tv/Videos/keep me.txt"
+RELEASE = "/usr/lib/caelestia-tv/release.json"
+TOP = "/run/ctv-test-top"            # the top of the btrfs disk, where the subvolumes are
+BUDGET = 25 * 60                     # the last resort; every wait has its own, shorter limit
+
+
+def tail(path, n):
+    try:
+        with open(path, errors="replace") as f:
+            return "\n".join(f.read().splitlines()[-n:])
+    except OSError as e:
+        return str(e)
+
+
+def check(ok, what, detail=""):
+    if not ok:
+        raise AssertionError(what + (": " + str(detail)[-1500:] if detail not in ("", None) else ""))
+
+
+class TV(VM):
+    """The test machine, plus what a person (and Caelestia TV) would do with it."""
+
+    def __init__(self, *a, **k):
+        self.resets = 0
+        self.jobs = 0
+        self.reset_at = time.time()
+        super().__init__(*a, **k)
+
+    # --- the machine
+
+    def q(self, cmd, **args):
+        """As VM.q, but keeps count of the times the machine restarted."""
+        self.qf.write(json.dumps({"execute": cmd, "arguments": args}).encode() + b"\n")
+        while True:
+            l = self.qf.readline()
+            if not l:
+                raise ConnectionError("qemu closed its control connection")
+            r = json.loads(l)
+            if r.get("event") == "RESET":
+                self.resets += 1
+                self.reset_at = time.time()
+            if "return" in r or "error" in r:
+                return r
+
+    def cable(self, on):
+        self.q("set_link", name="n", up=on)
+        self.say("network cable", "in" if on else "OUT")
+
+    def pull_the_plug(self):
+        self.say("power cut")
+        self.q("system_reset")
+
+    def boot_id(self):
+        s, o = self.sh("cat /proc/sys/kernel/random/boot_id", 5)
+        return o if s == 0 else None
+
+    def new_boot(self, old, timeout=120):
+        """Wait until Linux runs again after a restart (not still, or never, the old one)."""
+        return self.until("Linux started again", lambda: (lambda b: b if b and b != old else None)(self.boot_id()), timeout)
+
+    def restart(self, label, timeout=150):
+        old = self.boot_id()
+        self.helper("power reboot", ok=None, timeout=20)
+        self.new_boot(old, timeout)
+        self.ready(120)
+        time.sleep(3)
+        self.shot(label)
+
+    def off(self):
+        self.shot("before-power-off")
+        self.helper("power off", ok=None, timeout=20)
+        try:
+            self.wait_exit(90)
+        except subprocess.TimeoutExpired:
+            raise AssertionError("power off: the machine was still on after 90s")
+        self.say("ok: powered off")
+
+    def root(self, script, timeout=60):
+        """Run as root; it has to work."""
+        s, o = self.sh(script, timeout)
+        check(s == 0, "in the machine, `%s` gave %s" % (script.splitlines()[0][:90], s), o)
+        return o
+
+    # --- the helper, called the way Caelestia TV calls it
+
+    def start(self, args, env=""):
+        """Start the helper as the TV user, in the user's own systemd, which belongs to the
+        screen's session (so polkit decides exactly as it does for Caelestia TV)."""
+        self.jobs += 1
+        n = "ctv-t%d-%d" % (self.jobs, int(time.time()))
+        out = "/run/user/1000/%s.out" % n
+        run = "%s %s %s >%s 2>&1; echo \"exit $?\" >>%s" % (env, HELPER, args, out, out)
+        s, o = self.tv("systemd-run --user -q --collect --unit=%s -E TV_OS=1 -E WAYLAND_DISPLAY=$WAYLAND_DISPLAY bash -c %s"
+                       % (n, _q(run)), 20)
+        check(s == 0, "couldn't start `%s %s`" % (HELPER, args), o)
+        return args, out
+
+    def output(self, job):
+        """(finished with status or None, JSON lines, raw text)"""
+        s, o = self.sh("cat " + job[1], 10)
+        if s != 0:
+            return None, [], o
+        lines, code = [], None
+        for l in o.splitlines():
+            m = re.fullmatch(r"exit (\d+)", l)
+            if m:
+                code = int(m.group(1))
+                continue
+            try:
+                j = json.loads(l)
+                if isinstance(j, dict):
+                    lines.append(j)
+            except ValueError:
+                pass
+        return code, lines, o
+
+    def finish(self, job, ok=True, timeout=60, every=1.0, shots=False, watch=None):
+        """Follow a helper command to its last line. ok: True, False (it has to refuse or
+        fail, with a message), or None (anything)."""
+        end, stage, o = time.time() + timeout, None, ""
+        while time.time() < end:
+            code, lines, o = self.output(job)
+            steps = [l for l in lines if "stage" in l]
+            if steps and steps[-1]["stage"] != stage:
+                stage = steps[-1]["stage"]
+                self.say("  %3d%% %s" % (100 * steps[-1].get("progress", 0), stage))
+                if shots:
+                    self.shot("%s-%s" % (shots, re.sub(r"\W+", "-", stage.lower()).strip("-")[:30]))
+            if watch:
+                watch(stage, lines)
+            if code is not None:
+                break
+            time.sleep(every)
+        else:
+            if ok is None:
+                return {}
+            raise AssertionError("`%s` didn't finish in %ss (last stage: %s)\n%s" % (job[0], timeout, stage, o[-2500:]))
+        with open(os.path.join(self.out, self.name + "-helper.log"), "a") as f:
+            f.write("$ %s %s\n%s\n\n" % (HELPER, job[0], o))
+        last = lines[-1] if lines else {}
+        if ok is None:
+            return last
+        check(last.get("done") is True, "`%s` ended without its {\"done\": true} line" % job[0], o)
+        check(bool(last.get("ok")) == ok, "`%s` should have %s" % (job[0], "worked" if ok else "failed"), o)
+        check((code == 0) == ok, "`%s` has ok=%s but exit status %s" % (job[0], last.get("ok"), code), o)
+        check(ok or last.get("error"), "`%s` failed without a message" % job[0], o)
+        return last
+
+    def helper(self, args, ok=True, timeout=60, **k):
+        r = self.finish(self.start(args), ok, timeout, **k)
+        self.say("%s -> %s" % (args, json.dumps(r)[:400]))
+        return r
+
+    # --- what the installed system looks like
+
+    def version(self):
+        return json.loads(self.root("cat " + RELEASE, 10))["version"]
+
+    def cmdline(self):
+        return self.sh("cat /proc/cmdline", 5)[1]
+
+    def packages(self):
+        return self.root("pacman -Q")
+
+    def top(self):
+        """Mount the whole btrfs disk and list its subvolumes."""
+        return self.root("mkdir -p %s; mountpoint -q %s || mount -o subvolid=5 $(findmnt -no SOURCE / | sed 's/\\[.*//') %s\n"
+                         "btrfs subvolume list %s | sed 's/.* path //'" % ((TOP,) * 4)).splitlines()
+
+    def explain(self):
+        """Everything useful for finding out why something didn't work."""
+        print("\n----- %s: qemu %s" % (self.name, "running" if self.p.poll() is None else "stopped"))
+        if self.p.poll() is None:
+            try:
+                self.shot("failed")
+                s, o = self.sh("cat /proc/cmdline; findmnt -t btrfs,vfat,overlay; systemctl --failed --no-legend; "
+                               "systemctl status greetd --no-pager -n 25; journalctl -b --no-pager -p warning | tail -40", 20)
+                print(o if s is not None else "(Linux in the machine doesn't answer)")
+            except Exception as e:
+                print("(couldn't ask the machine: %s)" % e)
+        for what, f, n in (("journal", self.journal, 60), ("serial", os.path.join(self.out, self.name + "-serial.log"), 25),
+                           ("qemu", self.err.name, 10), ("helper", os.path.join(self.out, self.name + "-helper.log"), 20)):
+            if os.path.exists(f) and os.path.getsize(f):
+                print("----- %s, last lines of the %s\n%s" % (self.name, what, tail(f, n)))
+        sys.stdout.flush()
+
+
+class Repo:
+    """out/update over HTTP, for the machine at http://10.0.2.2:PORT/, with faults to order."""
+
+    def __init__(self, path):
+        self.path = path
+        self.fault = None            # called as fault(name) for packages; returns None|"corrupt"|"half"
+        self.after = None            # called as after(name) once a package has been sent whole
+        self.asked = []
+        repo = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_HEAD(self):
+                self.do_GET(False)
+
+            def do_GET(self, body=True):
+                name = os.path.basename(self.path)
+                f = os.path.join(repo.path, name)
+                if not os.path.isfile(f):
+                    return self.send_error(404)
+                with open(f, "rb") as fd:
+                    data = fd.read()
+                pkg = body and ".pkg.tar" in name and not name.endswith(".sig")
+                repo.asked.append(name)
+                fault = repo.fault(name) if pkg and repo.fault else None
+                if fault == "corrupt":
+                    m = len(data) // 2
+                    data = data[:m] + bytes(b ^ 0x5A for b in data[m:m + 64]) + data[m + 64:]
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                if not body:
+                    return
+                if fault == "half":
+                    self.wfile.write(data[:len(data) // 2])
+                    self.wfile.flush()
+                    time.sleep(40)   # the cable is out: nothing more comes
+                    return
+                self.wfile.write(data)
+                if pkg and repo.after:
+                    self.wfile.flush()
+                    repo.after(name)
+
+            def log_message(self, *a):
+                pass
+
+        self.srv = http.server.ThreadingHTTPServer(("0.0.0.0", 0), H)
+        self.srv.daemon_threads = True
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = "http://10.0.2.2:%d" % self.srv.server_port
+
+
+class Test:
+    def __init__(self, a):
+        self.a = a
+        self.tmp = tempfile.mkdtemp(prefix="ctv-disk-", dir=os.environ.get("RUNNER_TEMP"))
+        self.disk = a.disk or os.path.join(self.tmp, "disk.qcow2")
+        self.uefi = a.scenario == "install-uefi"
+        self.vms = []
+        self.live_only = ["/etc/caelestia-tv/live", "/etc/caelestia-tv/live-only", "/etc/mkinitcpio.conf.d/archiso.conf"]
+
+    def vm(self, name, **k):
+        v = TV("%s-%s" % (self.a.scenario, name), self.a.out, uefi=self.uefi, **k)
+        self.vms.append(v)
+        return v
+
+    # --- installing
+
+    def refusals(self, vm, disk, usb):
+        """Everything `install run` has to say no to, without touching a disk."""
+        dev = disk["path"]
+        # Something on the disk that has to survive.
+        vm.root("printf 'my old laptop' | dd of=%s bs=1M seek=3 conv=fsync status=none" % dev)
+        sums = "for d in %s %s; do head -c 64M $d | sha256sum; done; lsblk -nro NAME,PARTUUID,FSTYPE,UUID" % (dev, usb)
+        before = vm.root(sums)
+        for args in ("install run " + dev, "install run %s --confirm" % dev, "install run %s --confirm /dev/other" % dev,
+                     "install run /dev/nothere --confirm /dev/nothere", "install run --confirm " + dev,
+                     "install run {0} --confirm {0}".format(usb), "install run /dev/null --confirm /dev/null",
+                     "install run /etc/hostname --confirm /etc/hostname"):
+            vm.helper(args, ok=False, timeout=30)
+        after = vm.root(sums)
+        check(before == after, "a refused install changed a disk", "before:\n%s\nafter:\n%s" % (before, after))
+        vm.say("ok: refused installs changed nothing")
+
+    def install(self, refuse=False):
+        """The installed disk every scenario starts from. No network at all: it has to work offline."""
+        if self.a.disk and os.path.exists(self.a.disk):
+            print("using the installed disk", self.a.disk)
+            return
+        subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", self.disk, "500G"], check=True)
+        vm = self.vm("live", iso=self.a.iso, disk=self.disk, net=False)
+        time.sleep(8)
+        vm.shot("boot")
+        vm.agent(150)
+        vm.ready(150)
+        time.sleep(3)
+        vm.shot("live")
+        self.live_only = sorted(set(self.live_only) | set(vm.sh("cat /etc/caelestia-tv/live-only")[1].split()))
+        info = vm.helper("info")
+        check(info.get("live") is True and not info.get("installed"), "`info` doesn't know this is the live ISO", info)
+        usb = vm.root("d=$(findmnt -no SOURCE /run/archiso/bootmnt); p=$(lsblk -no PKNAME $d | head -1); echo /dev/${p:-${d#/dev/}}", 10)
+        disks = vm.helper("install disks").get("disks", [])
+        mine = [d for d in disks if DISK_MODEL in (d.get("model") or "")]
+        check(len(mine) == 1, "`install disks` should list the test disk once", disks)
+        check(usb not in [d["path"] for d in disks], "`install disks` lists the USB stick it runs from (%s)" % usb, disks)
+        check(not [d for d in disks if d.get("isBootMedium")], "`install disks` lists a boot medium", disks)
+        check(len(disks) == 1, "`install disks` lists something that isn't a disk to install on", disks)
+        check(480 <= mine[0]["sizeGB"] <= 540 and not mine[0]["removable"], "wrong size, or not a removable disk", mine)
+        if refuse:
+            self.refusals(vm, mine[0], usb)
+        path = mine[0]["path"]
+        t = time.time()
+        r = vm.finish(vm.start("install run {0} --confirm {0}".format(path)), timeout=420, shots="install")
+        vm.say("installed in %ds" % (time.time() - t))
+        check(r.get("needsRestart") is True, "`install run` should say needsRestart", r)
+        left = vm.sh("findmnt -rno TARGET,SOURCE | grep %s" % path)[1]
+        check(not left, "the installer left the new disk mounted", left)
+        vm.off()
+
+    def installed(self, vm):
+        """Is this a complete, clean installed system?"""
+        opts = vm.root("findmnt -rno TARGET,FSTYPE,OPTIONS -t btrfs,vfat")
+        for target, sub in (("/", "@"), ("/home", "@home"), ("/var/log", "@var_log")):
+            check(re.search(r"^%s btrfs \S*subvol=/%s(,|$)" % (target, sub), opts, re.M), "%s isn't on subvolume %s" % (target, sub), opts)
+        subs = vm.top()
+        check({"@", "@home", "@var_log"} <= set(subs), "missing subvolumes", subs)
+        fstab = vm.root("cat /etc/fstab; findmnt --verify 2>&1")
+        check(re.search(r"^\S+\s+/efi\s+vfat", fstab, re.M), "/efi isn't in fstab", fstab)
+        check(re.search(r"^\S+\s+/home\s+btrfs\s+\S*subvol=/?@home", fstab, re.M), "/home isn't in fstab", fstab)
+        check("0 parse errors, 0 errors" in fstab or "Success" in fstab, "fstab has errors", fstab)
+        check(not re.search(r"^/dev/sd", fstab, re.M), "fstab should use UUIDs, disk names change", fstab)
+        parts = vm.root("d=/dev/$(lsblk -no PKNAME $(findmnt -no SOURCE / | sed 's/\\[.*//')); lsblk -nro NAME,PARTTYPENAME,SIZE,FSTYPE $d; sgdisk -v $d")
+        check(re.search("BIOS.x20boot|BIOS boot", parts) and re.search("EFI", parts), "missing the BIOS boot or EFI partition", parts)
+        check("No problems found" in parts, "the partition table has problems", parts)
+        left = [f for f in self.live_only if vm.sh("test -e " + _q(f), 10)[0] == 0]
+        preset = "/etc/mkinitcpio.d/linux-lts.preset"
+        left = [f for f in left if f != preset]
+        check(not left, "live-only files on the installed disk", left)
+        vm.root("test -s %s && ! grep -q archiso %s" % (preset, preset))
+        s, o = vm.sh("grep -ril archiso /etc/mkinitcpio* /etc/fstab /etc/default/grub /boot/grub/grub.cfg /etc/systemd/system 2>/dev/null; "
+                     "grep -o archiso /proc/cmdline; ls -d /run/archiso 2>/dev/null; true")
+        check(not o, "traces of the live ISO", o)
+        vm.root("test -s /boot/vmlinuz-linux-lts && test -s /boot/initramfs-linux-lts.img && "
+                "test -s /efi/EFI/BOOT/BOOTX64.EFI && test -s /boot/grub/i386-pc/core.img")
+        check(vm.root("id tv").startswith("uid=1000(tv)"), "the user isn't uid 1000", vm.root("id tv"))
+        check(re.fullmatch("[0-9a-f]{32}", vm.root("cat /etc/machine-id")), "no machine-id", "")
+        vm.root("cd / && test $(stat -c %U /home/tv) = tv && ! find /home/tv -not -user tv | grep .")
+        # Give slow starters a moment, then nothing may have failed.
+        state = vm.sh("timeout 60 systemctl is-system-running --wait; systemctl --failed --no-legend --plain; "
+                      "runuser -u tv -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --failed --no-legend --plain", 80)[1]
+        check(state.strip() == "running", "failed units", state)
+        info = vm.helper("info")
+        check(info.get("installed") is True and not info.get("live"), "`info` doesn't know it is installed", info)
+        st = vm.helper("update status")
+        check(not st.get("pending") and not st.get("rolledBack"), "a new install has an update pending", st)
+        vm.say("ok: a clean installed system")
+
+    def first_boot(self, name="disk", net=False):
+        """Boot the disk alone."""
+        vm = self.vm(name, disk=self.disk, net=net)
+        for t in (4, 5):
+            time.sleep(t)
+            vm.shot("boot")
+        vm.agent(150)
+        vm.ready(150)
+        time.sleep(3)
+        vm.shot("tv")
+        return vm
+
+    def install_test(self):
+        self.install(refuse=not self.uefi)
+        vm = self.first_boot()
+        self.installed(vm)
+        if self.uefi:
+            vm.root("test -d /sys/firmware/efi")
+        vm.restart("second-boot")
+        self.installed(vm)
+        vm.say(vm.sh("free -m | head -2; systemd-analyze; df -h / | tail -1")[1])
+        vm.off()
+        errors = [e for v in self.vms for e in v.qml_errors()]
+        check(not errors, "QML errors in the journal", "\n".join(errors[:20]))
+
+    # --- updating
+
+    def online(self):
+        """An installed machine on the network, whose updates come from out/update."""
+        check(self.a.update and os.path.exists(os.path.join(self.a.update, "release.json")), "needs --update out/update")
+        with open(os.path.join(self.a.update, "release.json")) as f:
+            self.next = json.load(f)
+        self.install()
+        self.repo = Repo(self.a.update)
+        vm = self.first_boot("tv", net=True)
+        self.old = vm.version()
+        check(self.old != self.next["version"], "out/update has the version that's already installed", self.old)
+        self.use_repo(vm)
+        vm.root("runuser -u tv -- bash -c " + _q("mkdir -p ~tv/Videos ~tv/.config; echo 'still here' > %s" % _q(KEEP)))
+        vm.until("the network", lambda: vm.sh("curl -sf -m 5 -o /dev/null %s/release.json" % self.repo.url, 10)[0] == 0, 60)
+        return vm
+
+    def use_repo(self, vm):
+        vm.root("sed -i 's#^Server *=.*#Server = %s#' /etc/pacman.d/caelestia-tv-repo.conf" % self.repo.url)
+
+    def kept(self, vm):
+        check(vm.root("cat " + _q(KEEP)) == "still here", "the file in /home changed")
+
+    def check_update(self, vm):
+        state = "pacman -Q; cat /var/lib/pacman/sync/*.db 2>/dev/null | sha256sum; btrfs subvolume list / | sed 's/.* path //'"
+        before = vm.root(state)
+        r = vm.helper("update check", timeout=120)
+        check(r.get("available") is True, "`update check` didn't find the update", r)
+        check(r.get("current") == self.old and r.get("latest") == self.next["version"], "wrong versions (%s, %s)" % (self.old, self.next), r)
+        check(self.next["notes"] in (r.get("notes") or ""), "`update check` doesn't have the notes", r)
+        check(vm.root(state) == before, "checking for updates changed the system")
+        check(not vm.helper("update status").get("pending"), "checking for updates made one pending")
+        vm.say("ok: found the update, changed nothing")
+
+    def apply(self, vm):
+        r = vm.finish(vm.start("update apply"), timeout=300, shots="update")
+        check(r.get("needsRestart") is True, "`update apply` should say needsRestart", r)
+        check(vm.version() == self.next["version"], "the new version isn't on the disk", vm.version())
+        check("@rollback" in vm.top(), "no @rollback snapshot", vm.top())
+        check(vm.helper("update status").get("pending") is True, "not pending after `update apply`")
+        old = json.loads(vm.root("cat %s/@rollback%s" % (TOP, RELEASE)))["version"]
+        check(old == self.old, "@rollback isn't the version from before", old)
+        self.kept(vm)
+
+    def healthy(self, vm):
+        vm.until("boot-ok marked this boot healthy", lambda: vm.helper("update status").get("pending") is False, 100, 4)
+
+    def update(self):
+        vm = self.online()
+        self.check_update(vm)
+        self.apply(vm)
+        vm.restart("updated")
+        check(vm.version() == self.next["version"], "the new version isn't running", vm.version())
+        check("ctv.rolledback" not in vm.cmdline(), "rolled back instead of starting the update")
+        self.healthy(vm)
+        vm.shot("healthy")
+        st = vm.helper("update status")
+        check(not st.get("rolledBack"), "a good update says it was rolled back", st)
+        self.kept(vm)
+        state = vm.sh("systemctl --failed --no-legend --plain")[1]
+        check(not state, "failed units after the update", state)
+        # And it stays: one more start, which mustn't count towards a rollback.
+        vm.restart("next-boot")
+        check(vm.version() == self.next["version"] and not vm.helper("update status").get("pending"), "the update didn't stay")
+        self.use_repo(vm)
+        r = vm.helper("update check", timeout=120)
+        check(r.get("available") is False, "still offers an update that is installed", r)
+        vm.off()
+
+    def rollback(self, sabotage, patience):
+        """The update never gets healthy: the old version has to come back by itself."""
+        vm = self.online()
+        self.apply(vm)
+        vm.root(sabotage + "\nsync")
+        vm.say("sabotaged:", sabotage)
+        vm.root("runuser -u tv -- touch /home/tv/after-update")
+        old = vm.boot_id()
+        vm.helper("power reboot", ok=None, timeout=15)
+        # A machine that hangs is switched off and on again, as its owner would. Seen from
+        # here it is only a black screen, so that happens after `patience` seconds.
+        pressed, seen, cmd, last, end = 0, set(), "", None, time.time() + 600
+        while True:
+            check(vm.p.poll() is None, "the machine stopped")
+            check(time.time() < end, "no way back: 10 minutes after the bad update the old version still isn't running")
+            vm.q("query-status")
+            s, o = vm.sh("cat /proc/sys/kernel/random/boot_id /proc/cmdline; cat " + RELEASE, 5)
+            if s == 0 and not o.startswith(str(old)):
+                bid, cmd, rel = o.split("\n", 2)
+                if bid not in seen:
+                    seen.add(bid)
+                    vm.say("start %d: version %s, %s" % (len(seen), json.loads(rel)["version"], cmd))
+                    vm.say("grubenv:", vm.sh("for f in $(find /efi /boot -name grubenv 2>/dev/null); do echo $f; tr '\\n' ' ' <$f | tr -d '#'; done", 10)[1])
+                    last = bid
+                if json.loads(rel)["version"] == self.old and "ctv.rolledback" not in cmd and vm.ipc("ping")[1] == "pong":
+                    break
+            if time.time() - vm.reset_at > patience:
+                pressed += 1
+                vm.shot("bad-start-%d" % pressed)
+                check(pressed <= 5, "switched off and on %d times and it still doesn't work" % (pressed - 1))
+                vm.pull_the_plug()
+                vm.q("query-status")
+                vm.reset_at = time.time()
+            time.sleep(2)
+        vm.say("ok: the old version is back (%d starts seen, power button used %d times, last %s)" % (len(seen), pressed, last))
+        time.sleep(4)
+        vm.shot("rolled-back")
+        check(pressed <= 3, "needed the power button %d times" % pressed)
+        self.kept(vm)
+        vm.root("test -e /home/tv/after-update")
+        subs = vm.top()
+        check([s for s in subs if s.startswith("@broken")], "the bad version wasn't kept as @broken-<date>", subs)
+        opts = vm.root("findmnt -no OPTIONS /")
+        check(re.search(r"subvol=/@(,|$)", opts), "not running from @", opts)
+        st = vm.helper("update status")
+        check(st.get("rolledBack") is True and not st.get("pending"), "`update status` should say rolledBack", st)
+        check(st.get("from") == self.old and st.get("to") == self.next["version"] or
+              st.get("to") == self.old and st.get("from") == self.next["version"], "`update status` has the wrong versions", st)
+        vm.helper("update ack")
+        check(not vm.helper("update status").get("rolledBack"), "`update ack` didn't clear the notice")
+        # The old version has to be a normal system again, not one start away from trouble.
+        vm.restart("after-rollback")
+        check(vm.version() == self.old, "wrong version after one more restart", vm.version())
+        st = vm.helper("update status")
+        check(not st.get("rolledBack") and not st.get("pending"), "the notice came back", st)
+        vm.off()
+
+    def rollback_session(self):
+        self.rollback("mv /usr/bin/kwin_wayland /usr/bin/kwin_wayland.gone", 200)
+
+    def rollback_boot(self):
+        self.rollback("truncate -s 1M /boot/initramfs-linux-lts*.img; dd if=/dev/zero of=/boot/vmlinuz-linux-lts bs=4k count=4 conv=notrunc status=none", 45)
+
+    def failed_update(self):
+        vm = self.online()
+        packages = vm.packages()
+        state = "cat %s; sha256sum /boot/vmlinuz-linux-lts; systemctl is-active greetd" % RELEASE
+        before = vm.root(state)
+        done = threading.Event()
+
+        def cut_after(name):
+            if name.startswith("caelestia-tv-release") and not done.is_set():
+                done.set()
+
+        def pull(stage, lines):
+            if done.is_set() and not self.unplugged:
+                self.unplugged = True
+                vm.cable(False)
+
+        half = lambda name: done.set() or "half"
+        for what, fault, after in (("a corrupt package", lambda n: "corrupt", None),
+                                   ("the network cut during the download", half, None),
+                                   ("the network cut between two downloads", None, cut_after)):
+            vm.say("=== update with", what)
+            done.clear()
+            self.unplugged = False
+            self.repo.asked.clear()
+            self.repo.fault, self.repo.after = fault, after
+            job = vm.start("update apply")
+            r = vm.finish(job, ok=None if after else False, timeout=240, every=0.2, watch=pull)
+            self.repo.fault = self.repo.after = None
+            check([n for n in self.repo.asked if ".pkg.tar" in n], "the update never asked for a package, so nothing was tested", self.repo.asked)
+            vm.say("->", r)
+            if self.unplugged:
+                vm.cable(True)
+            if after and r.get("ok"):
+                vm.say("(the package was the last thing it needed: the update was complete)")
+                vm.sh("true")
+                check(vm.version() == self.next["version"], "said it worked, but it isn't installed")
+                break
+            check(r.get("done"), "the update didn't end", r)
+            check(vm.packages() == packages, "a failed update changed the packages")
+            check(vm.root(state) == before, "a failed update changed the system", vm.root(state))
+            check(not vm.helper("update status").get("pending"), "a failed update is pending")
+            check(vm.ipc("ping")[1] == "pong", "Caelestia TV stopped")
+            vm.shot("after-failure")
+            vm.sh("true")
+            vm.until("the network", lambda: vm.sh("curl -sf -m 5 -o /dev/null %s/release.json" % self.repo.url, 10)[0] == 0, 60)
+        vm.restart("still-boots")
+        self.kept(vm)
+        check(not vm.helper("update status").get("rolledBack"), "says it rolled back")
+        # Nothing left behind (a lock, a broken download) that stops the next, good update.
+        if vm.version() == self.old:
+            self.use_repo(vm)
+            self.apply(vm)
+            vm.restart("good-update")
+            check(vm.version() == self.next["version"], "the good update isn't running")
+            self.healthy(vm)
+        vm.off()
+
+    def power_cut(self):
+        """The plug is pulled while packages are being installed."""
+        vm = self.online()
+        job = vm.start("update apply")
+        # The database changes first, then hooks run: cut right there.
+        vm.until("packages are being installed", lambda: vm.sh(
+            "grep -q '\\[ALPM\\] upgraded caelestia-tv-release' /var/log/pacman.log && echo yes", 5)[1] == "yes", 240, 0.1)
+        vm.say(vm.output(job)[2][-300:])
+        old = vm.boot_id()
+        vm.pull_the_plug()
+        vm.new_boot(old, 120)
+        vm.ready(150)
+        vm.shot("after-power-cut")
+        self.kept(vm)
+        self.healthy(vm)
+        v = vm.version()
+        vm.say("running version", v)
+        check(v in (self.old, self.next["version"]), "neither the old nor the new version", v)
+        check("ctv.rolledback" not in vm.cmdline(), "still on the rollback snapshot")
+        # Whatever it came back as, updating has to work from here.
+        self.use_repo(vm)
+        r = vm.helper("update check", timeout=120)
+        if r.get("available"):
+            self.old = v
+            self.apply(vm)
+            vm.restart("updated")
+            self.healthy(vm)
+        check(vm.version() == self.next["version"], "couldn't update after the power cut", vm.version())
+        check(vm.sh("pacman -Dk")[0] == 0, "the package database is damaged", vm.sh("pacman -Dk")[1])
+        vm.off()
+
+
+SCENARIOS = {
+    "install-bios": Test.install_test, "install-uefi": Test.install_test, "update": Test.update,
+    "rollback-session": Test.rollback_session, "rollback-boot": Test.rollback_boot,
+    "failed-update": Test.failed_update, "power-cut": Test.power_cut,
+}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("scenario", choices=SCENARIOS)
+    p.add_argument("iso")
+    p.add_argument("out")
+    p.add_argument("--update", help="the folder with the next version's packages (out/update)")
+    p.add_argument("--disk", help="keep the installed disk here, and use it when it's already there")
+    a = p.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+
+    def late(*_):
+        raise AssertionError("the whole test took more than %d minutes" % (BUDGET // 60))
+    signal.signal(signal.SIGALRM, late)
+    signal.alarm(BUDGET)
+    t = Test(a)
+    start, failed = time.time(), None
+    try:
+        SCENARIOS[a.scenario](t)
+    except (Exception, KeyboardInterrupt) as e:
+        signal.alarm(120)
+        traceback.print_exc()
+        failed = str(e) or type(e).__name__
+        if t.vms:
+            t.vms[-1].explain()
+    finally:
+        signal.alarm(60)
+        for v in t.vms:
+            try:
+                v.stop()
+            except Exception:
+                v.p.kill()
+        shutil.rmtree(t.tmp, ignore_errors=True)
+    print("\n%s: %s in %ds" % ("FAILED" if failed else "PASSED", a.scenario, time.time() - start))
+    if failed:
+        print("FAILED:", failed)
+    sys.exit(bool(failed))
+
+
+if __name__ == "__main__":
+    main()
