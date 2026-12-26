@@ -2,7 +2,7 @@ name: build
 on:
   push:
     branches: [main, "claude/**"]
-    paths-ignore: [".github/workflows/ui.yml", "ci/ui-*", "tests/ui-*"]
+    paths-ignore: [".github/workflows/ui.yml", "ci/ui-*", "tests/ui-drive.py", "tests/ui-hook.py", "tests/ui-steps.txt"]
   workflow_dispatch:
 concurrency:
   group: build-${{ github.ref }}

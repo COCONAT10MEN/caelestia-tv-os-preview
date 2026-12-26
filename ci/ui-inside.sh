@@ -15,6 +15,7 @@ useradd -m build; useradd -m -u 1000 tv 2>/dev/null || useradd -m tv
 key=$(cat pkgs/caelestia-tv-release/release.env pkgs/caelestia-tv-shell-parts/{PKGBUILD,tokens/*} | sha1sum | cut -c1-12)
 if [ ! -f cache/ui/parts-$key.pkg.tar.zst ]; then
     rm -f cache/ui/parts-*; cp -r pkgs/caelestia-tv-shell-parts /tmp/parts; chown -R build /tmp/parts
+    pacman -S --needed --noconfirm --noprogressbar $(. pkgs/caelestia-tv-shell-parts/PKGBUILD; echo "${makedepends[@]}") >/dev/null 2>&1
     (cd /tmp/parts && sudo -u build env PKGDEST=/tmp/parts/out makepkg -d --noconfirm -f) >/tmp/parts.log 2>&1 || { tail -40 /tmp/parts.log; exit 1; }
     cp /tmp/parts/out/*.pkg.tar.zst cache/ui/parts-$key.pkg.tar.zst
 fi
