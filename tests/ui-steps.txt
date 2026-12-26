@@ -35,6 +35,11 @@ shot home
 nav nextTab
 sleep 1.5
 shot watch
+nav accept
+sleep 2.5
+shot watch-open
+nav back
+sleep 1.5
 nav nextTab
 sleep 1.5
 shot music

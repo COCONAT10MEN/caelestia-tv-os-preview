@@ -38,6 +38,8 @@ ffmpeg -v error -f lavfi -i testsrc2=s=640x360:r=24 -f lavfi -i sine=440 -t 90 -
 for e in 1 2 3; do cp $M/a.mkv "$M/Videos/Shows/Test Show/Season 1/Test Show S01E0$e.mkv"; done
 cp $M/a.mkv "$M/Videos/Movies/Big Test Movie (2019).mkv"
 ffmpeg -v error -f lavfi -i sine=330 -t 60 -metadata title="Test Song" -metadata artist="Test Artist" -metadata album="Test Album" "$M/Music/song.mp3"
+# (Files younger than two minutes count as still copying.)
+find $M -type f -exec touch -d "1 hour ago" {} +
 mkdir -p /tmp/ui && chmod 777 /tmp/ui
 t run
 python3 tests/ui-drive.py tests/ui-steps.txt /tmp/ui || r=$?
