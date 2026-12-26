@@ -1,8 +1,11 @@
 # What the ui loop presses. Scenarios run side by side, each with its own home.
-#   scenario NAME setup=yes|no toured=yes|no   setup=yes: first-run setup still to do
-#   sleep SECONDS | nav ACTION...  | shot NAME | ipc TARGET FUNCTION ARGS...
-scenario first setup=yes toured=no
-sleep 9
+#   scenario NAME toured=yes|no TV_FAKE=...   (see tools/fake-tv-system.py in tv-mode)
+#   sleep SECONDS | nav ACTION... | type TEXT | shot NAME | until WHERE(regex) [SECONDS]
+#   compile (every page's QML) | ipc TARGET FUNCTION ARGS...    $HOME in ARGS works
+scenario setup toured=no TV_FAKE=wired
+compile
+until boot|profiles|setup:.* 15
+until profiles|setup:.* 15
 shot start
 nav accept
 sleep 2
@@ -16,38 +19,82 @@ shot next3
 nav accept
 sleep 2
 shot next4
-nav down accept
+nav accept
 sleep 2
 shot next5
 nav accept
 sleep 2
 shot next6
 
-scenario tabs setup=no toured=yes
-sleep 9
+scenario tabs toured=yes TV_FAKE=setup,update
+until profiles 15
 shot picker
 nav accept
-sleep 4
+until home 10
 shot home
 nav nextTab
-sleep 2
-shot tab2
+sleep 1.5
+shot watch
 nav nextTab
-sleep 2
-shot tab3
+sleep 1.5
+shot music
+nav accept
+sleep 3
+shot playing
 nav nextTab
-sleep 2
-shot tab4
+sleep 1.5
+shot search
 nav nextTab
-sleep 2
-shot tab5
+sleep 1.5
+shot games
 nav nextTab
+sleep 1
+nav homeHold
+sleep 1.5
+shot power
+nav back
+sleep 1
+ipc uitest play $HOME/a.mkv
+sleep 6
+shot video
+nav accept
+sleep 1
+shot video-paused
+nav back back
 sleep 2
-shot tab6
+shot after-video
+
+scenario settings toured=yes TV_FAKE=setup,update,rolledback
+until profiles 15
+nav accept
+until home 10
 nav quick
-sleep 2
+sleep 1.5
 shot menu
+nav down down down down down accept
+until settings:.* 8
+shot settings1
+nav nextTab
+sleep 1
+shot settings2
+nav nextTab
+sleep 1
+shot settings3
+nav nextTab
+sleep 1
+shot settings4
+nav nextTab
+sleep 1
+shot settings5
+nav nextTab
+sleep 1
+shot settings6
+nav nextTab
+sleep 1
+shot settings7
+nav nextTab
+sleep 1
+shot settings8
 nav back
-nav back
-sleep 2
-shot back
+sleep 1
+shot end

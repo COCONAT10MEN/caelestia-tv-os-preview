@@ -29,24 +29,8 @@ cp -r cache/ui/player-$key/TvMpv /usr/lib/caelestia-tv/qml/
 D=/usr/share/caelestia-tv/mode
 cp -r out/mode $D
 for p in sweetfox wco; do git clone -q --depth 1 https://github.com/COCONAT10MEN/caelestia-tv-mode-$p.git /usr/share/caelestia-tv/plugins/$p || echo "no plugin $p"; done
-# Test only: the window can save itself as a picture.
-python3 - $D/app/shell.qml <<'P'
-import sys, re
-p = sys.argv[1]; s = open(p).read()
-s, n = re.subn(r"(\n\s*)TvRoot \{", r"\1TvRoot {\1    id: uiTestRoot", s, count=1)
-assert n, "no TvRoot in shell.qml"
-i = s.rstrip().rindex("}")
-s = s[:i] + '''
-    IpcHandler {
-        target: "uitest"
-        function grab(path: string): string {
-            return uiTestRoot.grabToImage(r => console.info("[uitest] saved " + path + " " + r.saveToFile(path))) ? "ok" : "no";
-        }
-    }
-}
-'''
-open(p, "w").write(s)
-P
+# Test only: see the file.
+python3 tests/ui-hook.py $D/app
 fc-cache -f
 t media
 M=/tmp/media; mkdir -p "$M/Videos/Shows/Test Show/Season 1" "$M/Videos/Movies" "$M/Music"
