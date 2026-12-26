@@ -13,9 +13,9 @@ depends=(
     greetd kwin quickshell plymouth foot dbus polkit sudo procps-ng terminus-font ttf-dejavu
     # helper
     python systemd libkscreen networkmanager bluez bluez-utils pipewire pipewire-pulse wireplumber
-    libpulse xkeyboard-config util-linux shadow
+    libpulse xkeyboard-config util-linux shadow device-mapper
     # installer, updates, rollback
-    linux-lts mkinitcpio intel-ucode amd-ucode grub efibootmgr btrfs-progs dosfstools rsync pacman
+    linux-lts mkinitcpio intel-ucode amd-ucode grub efibootmgr btrfs-progs dosfstools rsync pacman libarchive
     archlinux-keyring caelestia-tv-release zram-generator
 )
 install=caelestia-tv-system.install
@@ -33,9 +33,7 @@ package() {
 
     install -Dm644 "$src/conf/greetd.toml" "$src/conf/foot.ini" -t "$share"
     install -Dm644 "$src/conf/kwinrc" -t "$share/xdg"
-    if compgen -G "$src/install/*" >/dev/null; then
-        install -Dm644 "$src"/install/* -t "$share/install"
-    fi
+    install -Dm644 "$src"/install/* -t "$share/install"
 
     install -Dm644 "$src/conf/greetd-dropin.conf" "$lib/systemd/system/greetd.service.d/caelestia-tv.conf"
     install -Dm644 "$src/conf/plymouth-quit-dropin.conf" "$lib/systemd/system/plymouth-quit.service.d/caelestia-tv.conf"
@@ -54,10 +52,16 @@ package() {
     install -Dm644 "$src"/plymouth/{caelestia-tv.plymouth,caelestia-tv.script,logo.png,dot.png} \
         -t "$pkgdir/usr/share/plymouth/themes/caelestia-tv"
 
+    install -Dm755 "$src/initcpio-install" "$lib/initcpio/install/caelestia-tv"
+
     # Units, switched on by links in the package itself so an update can add one.
-    if compgen -G "$src/units/*.service" >/dev/null; then
-        install -Dm644 "$src"/units/*.service -t "$lib/systemd/system"
-    fi
+    install -Dm644 "$src"/units/*.service -t "$lib/systemd/system"
+    want() { install -d "$lib/systemd/system/$1.wants"; ln -s "../$2" "$lib/systemd/system/$1.wants/$2"; }
+    want sysinit.target caelestia-tv-boot-watchdog.service
+    want emergency.target caelestia-tv-emergency.service
+    want multi-user.target caelestia-tv-rollback.service
+    want multi-user.target caelestia-tv-carry.service
+
     # No questions on the first start: setup is TV mode's.
     install -d "$pkgdir/etc/systemd/system"
     ln -s /dev/null "$pkgdir/etc/systemd/system/systemd-firstboot.service"

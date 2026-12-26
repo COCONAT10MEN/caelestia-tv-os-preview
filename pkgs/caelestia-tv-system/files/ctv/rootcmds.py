@@ -1,4 +1,5 @@
 """The privileged commands (see system-root)."""
+import importlib
 import json
 import os
 import re
@@ -7,8 +8,8 @@ import tempfile
 import uuid
 
 from . import parse
-from .common import (BOOT_OK, Fail, RUN_DIR, SETUP_DONE, STATE_DIR, STATE_FILE, arg, cmdline, device_name, emit,
-                     finish, hostname_from, log, password_line, read, read_json, run, ssid)
+from .common import (Fail, RUN_DIR, SETUP_DONE, STATE_FILE, arg, device_name, finish, hostname_from, log,
+                     password_line, read, read_json, run, ssid)
 
 NM_DIR = "/etc/NetworkManager/system-connections"
 SUDOERS = "/etc/sudoers.d/50-caelestia-tv"
@@ -249,13 +250,6 @@ def password_clear():
     return finish()
 
 
-# ---- health, for a system without the rollback parts (the live ISO) ---------------------
-
-def boot_ok():
-    write_file(BOOT_OK, "")
-    return finish()
-
-
 COMMANDS = {
     "setup-done": (setup_done,),
     "setup-reset": (setup_reset,),
@@ -272,7 +266,16 @@ COMMANDS = {
     "hostname": (hostname, device_name),
     "password-set": (password_set,),
     "password-clear": (password_clear,),
-    "boot-ok": (boot_ok,),
+    # The bigger jobs, loaded when they're needed.
+    "update-check": ("update:check",),
+    "update-apply": ("update:apply",),
+    "update-ack": ("update:ack",),
+    "install-disks": ("install:list_disks",),
+    "install-run": ("install:install", "disk", "disk"),
+    "boot-ok": ("health:boot_ok",),
+    "rollback-finish": ("health:rollback_finish",),
+    "boot-watchdog": ("health:boot_watchdog",),
+    "carry": ("health:carry",),
 }
 
 
@@ -281,6 +284,9 @@ def main(argv):
         fn, *kinds = COMMANDS.get(argv[0] if argv else "", (None,))
         if fn is None or len(kinds) != len(argv) - 1:
             return finish(False, "unknown command")
+        if isinstance(fn, str):
+            module, _, name = fn.partition(":")
+            fn = getattr(importlib.import_module("ctv." + module), name)
         return fn(*[k(a) if callable(k) else arg(k, a) for k, a in zip(kinds, argv[1:])])
     except Fail as e:
         return finish(False, str(e))

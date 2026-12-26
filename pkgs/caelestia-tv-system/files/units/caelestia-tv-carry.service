@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep settings changed since an update was prepared
+Documentation=https://github.com/COCONAT10MEN/caelestia-tv-os
+ConditionPathExists=!/etc/caelestia-tv/live
+After=local-fs.target NetworkManager.service bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+# At shutdown; does nothing unless an update is waiting for this restart.
+ExecStop=/usr/lib/caelestia-tv/system-root carry

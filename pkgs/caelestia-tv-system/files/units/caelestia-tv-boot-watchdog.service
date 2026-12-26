@@ -1,0 +1,13 @@
+[Unit]
+Description=Restart if this update doesn't get TV mode on screen
+Documentation=https://github.com/COCONAT10MEN/caelestia-tv-os
+# Only on a start that is trying out an update (set by GRUB).
+ConditionKernelCommandLine=ctv.try
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-tmpfiles-setup.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/caelestia-tv/system-root boot-watchdog

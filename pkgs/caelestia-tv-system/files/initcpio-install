@@ -1,0 +1,13 @@
+#!/bin/bash
+# mkinitcpio hook: an update that can't even reach its disk restarts by itself (and so
+# counts as a failed try) instead of waiting at an emergency prompt nobody sees.
+
+build() {
+    add_file /usr/lib/systemd/system/caelestia-tv-emergency.service
+    add_symlink /usr/lib/systemd/system/emergency.target.wants/caelestia-tv-emergency.service \
+        ../caelestia-tv-emergency.service
+}
+
+help() {
+    echo "Restarts when a just-updated system ends in emergency mode (Caelestia TV OS rollback)."
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Bring back the version before the last update
+Documentation=https://github.com/COCONAT10MEN/caelestia-tv-os
+ConditionKernelCommandLine=ctv.rolledback
+After=local-fs.target systemd-tmpfiles-setup.service
+Before=greetd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/caelestia-tv/system-root rollback-finish

@@ -1,0 +1,10 @@
+[Unit]
+Description=Restart: this update couldn't start
+Documentation=https://github.com/COCONAT10MEN/caelestia-tv-os
+DefaultDependencies=no
+ConditionKernelCommandLine=ctv.try
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'sleep 15; exec systemctl reboot --force --force'
+StandardOutput=journal+console
