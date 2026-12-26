@@ -12,7 +12,7 @@ git -C out/mode fetch -q --depth 1 https://github.com/COCONAT10MEN/caelestia-tv-
 git -C out/mode checkout -q FETCH_HEAD
 git -C out/mode log -1 --format="$ref %h %s" | tee out/ui/ref.txt
 ok=0
-docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined --cap-add SYS_ADMIN --cap-add SYS_NICE --shm-size 1g -v "$PWD:/w" -v "$PWD/cache/pacman:/var/cache/pacman/pkg" \
+docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined --cap-add SYS_ADMIN --cap-add SYS_NICE --cap-add SYS_PTRACE --shm-size 1g -v "$PWD:/w" -v "$PWD/cache/pacman:/var/cache/pacman/pkg" \
     -w /w archlinux:base-devel bash -euo pipefail ci/ui-inside.sh || ok=$?
 sudo chown -R "$USER" out cache
 exit $ok

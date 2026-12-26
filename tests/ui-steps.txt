@@ -1,25 +1,220 @@
-# bisecting
-scenario a toured=yes TV_FAKE=setup QSG_INFO=1
+# What the ui loop presses. Scenarios run side by side, each with its own home.
+#   scenario NAME toured=yes|no TV_FAKE=...   (see tools/fake-tv-system.py in tv-mode)
+#   sleep SECONDS | nav ACTION... | type TEXT | shot NAME | until WHERE(regex) [SECONDS]
+#   compile (every page's QML) | ipc TARGET FUNCTION ARGS...    $HOME in ARGS works
+#   Options in capitals are environment variables. WAYLAND_DEBUG=1 also saves every thread's
+#   stack; tracker=no leaves helpers/windows.py out.
+scenario setup toured=no
+compile
+until setup:welcome 20
+shot welcome
+nav accept
+until setup:language
+shot language
+nav accept
+until setup:wifi
+sleep 2
+shot wifi
+nav accept
+sleep 1.5
+shot wifi-password
+type secret123
+nav options
+until setup:zone 20
+shot zone
+nav down accept
+sleep 1.5
+shot zone-pick
+nav accept
+sleep 1.5
+shot zone-pick2
+nav accept
+sleep 2
+shot zone-picked
+nav up accept
+until setup:name 8
+shot name
+nav accept
+until setup:profile
+type Sam
+sleep 0.5
+shot profile
+nav options
+until setup:picture
+shot picture
+nav accept
+until setup:pin
+shot pin
+nav down accept
+sleep 2
+shot after-pin
+
+scenario install toured=no TV_FAKE=live,wired
+until setup:welcome 20
+shot welcome
+nav accept
+until install:disk 10
+shot disk
+nav accept
+until install:confirm
+shot confirm
+nav down accept
+sleep 1.5
+shot confirm2
+nav accept
+sleep 2
+shot progress
+sleep 6
+shot after
+
+scenario tabs toured=yes TV_FAKE=setup,update
 until profiles 15
 shot picker
 nav accept
 until home 10
 shot home
-scenario b toured=yes TV_FAKE=setup KWIN_FLAGS=--no-global-shortcuts
+nav nextTab
+sleep 1.5
+shot watch
+nav accept
+sleep 2.5
+shot watch-open
+nav back left accept
+sleep 2.5
+shot watch-check
+nav back
+until tab:watch 5
+sleep 1.5
+nav nextTab
+sleep 1.5
+shot music
+nav accept
+sleep 3
+shot playing
+nav nextTab
+sleep 1.5
+shot search
+nav nextTab
+sleep 1.5
+shot games
+nav nextTab
+sleep 1
+nav homeHold
+sleep 1.5
+shot power
+nav back
+sleep 1
+ipc uitest play $HOME/a.mkv
+sleep 6
+shot video
+nav accept
+sleep 1
+shot video-paused
+nav back back
+sleep 2
+shot after-video
+
+scenario system toured=yes TV_FAKE=setup,update,rolledback
 until profiles 15
-shot picker
 nav accept
 until home 10
-shot home
-scenario c toured=yes TV_FAKE=setup KWIN_FLAGS=--no-global-shortcuts XDG_CURRENT_DESKTOP=KDE KWIN_WAYLAND_NO_PERMISSION_CHECKS=0
-until profiles 15
-shot picker
+sleep 4
+shot home-notice
+nav quick
+sleep 1.5
+nav down down down down down accept
+until settings:system 8
 nav accept
-until home 10
-shot home
-scenario d toured=yes TV_FAKE=setup KWIN_COMPOSE=Q
-until profiles 15
-shot picker
+until system:wifi 6
+sleep 1.5
+shot wifi
+nav back
+until settings:system 6
+nav down
 nav accept
+until system:bluetooth 6
+sleep 1.5
+shot bluetooth
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:screen 6
+sleep 1.5
+shot screen
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:sound 6
+sleep 1.5
+shot sound
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:time 6
+sleep 1.5
+shot time
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:updates 6
+sleep 1.5
+shot updates
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:power 6
+sleep 1.5
+shot power
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:about 6
+sleep 1.5
+shot about
+nav back
+until settings:system 6
+nav down
+nav accept
+until system:advanced 6
+sleep 1.5
+shot advanced
+nav back
+until settings:system 6
+
+scenario settings toured=yes TV_FAKE=setup
+until profiles 15
+nav down accept
+sleep 1
+nav up accept
 until home 10
-shot home
+nav quick
+sleep 1.5
+nav down down down down down accept
+until settings:.* 8
+nav nextTab
+sleep 1
+shot tab2
+nav nextTab
+sleep 1
+shot tab3
+nav nextTab
+sleep 1
+shot tab4
+nav nextTab
+sleep 1
+shot tab5
+nav nextTab
+sleep 1
+shot tab6
+nav nextTab
+sleep 1
+shot tab7
+nav nextTab
+sleep 1
+shot tab8

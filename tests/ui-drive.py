@@ -37,7 +37,7 @@ def session():
             return 1, "timeout"
         return r.returncode, (r.stdout + r.stderr).strip()
 
-    subprocess.Popen([MODE + "/bin/tv-mode", "open"])
+    subprocess.Popen([os.environ["UI_MODE"] + "/bin/tv-mode", "open"])
     for _ in range(80):
         if ipc("tv", "ping")[0] == 0:
             break
@@ -106,8 +106,13 @@ def start(sc, out):
         os.makedirs(home + "/.config/caelestia")
         json.dump(conf, open(home + "/.config/caelestia/tv-mode.json", "w"))
     fake = MODE + "/tools/fake-tv-system.py"
+    mode = MODE
+    if o.get("tracker") == "no":   # without the window tracker (helpers/windows.py and its KWin script)
+        mode = f"/tmp/mode-{name}"
+        shutil.copytree(MODE, mode)
+        open(mode + "/helpers/windows.py", "w").write("import sys\nsys.stdin.read()\n")
     env = dict(HOME=home, USER="tv", LOGNAME="tv", PATH="/usr/bin", LANG="C.UTF-8", XDG_RUNTIME_DIR=run, TV_OS="1",
-               TV_PLUGIN_DIR=MODE, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
+               QT_WAYLAND_FRAME_CALLBACK_TIMEOUT="-1", vblank_mode="0", UI_MODE=mode, TV_PLUGIN_DIR=mode, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
                QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland", 
                XDG_CURRENT_DESKTOP="CaelestiaTV", XDG_SESSION_DESKTOP="caelestia-tv", KWIN_WAYLAND_NO_PERMISSION_CHECKS="1", UI_SCENARIO=json.dumps(sc), UI_OUT=out, KWIN_FLAGS="--no-kactivities")
     env.update({k: v for k, v in o.items() if k.isupper()})
@@ -123,6 +128,14 @@ def main(steps, out):
     scs = parse(steps)
     procs = [(s, start(s, out)) for s in scs]
     bad = 0
+    if any("WAYLAND_DEBUG" in s["opts"] for s in scs):   # looking for a hang: every thread's stack
+        subprocess.run(["pacman", "-S", "--noconfirm", "--needed", "gdb", "procps-ng"], stdout=open(out + "/gdb.txt", "w"), stderr=subprocess.STDOUT)
+        time.sleep(10)
+        subprocess.run(["ps", "axfu"], stdout=open(out + "/ps.txt", "w"))
+        for proc in ("quickshell", "kwin_wayland"):
+            for pid in subprocess.run(["pgrep", proc], capture_output=True, text=True).stdout.split()[:2]:
+                with open(f"{out}/stack-{proc}-{pid}.txt", "w") as f:
+                    subprocess.run(["gdb", "-p", pid, "-iex", "set debuginfod enabled off", "-batch", "-ex", "thread apply all bt 25"], stdout=f, stderr=subprocess.STDOUT, timeout=60)
     summary = open(out + "/summary.txt", "w")
     for s, p in procs:
         n = s["name"]
