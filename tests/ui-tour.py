@@ -63,17 +63,17 @@ SETUP = [
     ("done", "setup:done", ["ret"], True),
     ("tour", "tour", ["ret"], True),
     ("choice", "choicepopup", ["ret"], False),
-    # (Not something a new TV should ask, but answered if it does.)
+    # Only if a new TV asks after all: its folders have defaults.
     ("folders", "folders", ["ret"], False),
     ("folder", "filepicker", ["x"], False),
     ("whats-new", "whatsnew", ["ret"], False),
     ("picker", "profiles", ["ret", "#" + PIN], False),
 ]
 
-# Settings -> System: (picture, keys to open it from the tab's first row, place, keys back).
-SYSTEM = []
-
-# Advanced -> Open a terminal, from the System tab's first row.
+# Settings -> System: its rows, top to bottom (what `where` says after "system:").
+SYSTEM = ["install", "wifi", "bluetooth", "screen", "sound", "time", "updates", "power", "about", "advanced"]
+# On the Advanced page: Open a terminal, admin password, take it away, System log, Set up again.
+LOGS = ["down", "down", "down", "ret"]
 TERMINAL = ["ret"]
 
 # Settings' own tabs, in order, that have to be there.
@@ -177,11 +177,12 @@ class Tour:
     def type(self, keys):
         """Fast, but each key let go before the next one goes down."""
         for k in keys:
-            self.vm.q("send-key", keys=[{"type": "qcode", "data": x} for x in k.split("+")], **{"hold-time": 20})
+            r = self.vm.q("send-key", keys=[{"type": "qcode", "data": x} for x in k.split("+")], **{"hold-time": 20})
+            assert "error" not in r, "the test pressed a key that isn't one: %s (%s)" % (k, r)
             time.sleep(0.14 if "+" in k else 0.08)
 
     def write(self, text):
-        other = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", "\n": "ret"}
+        other = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", ";": "semicolon", "\n": "ret"}
         self.type([other.get(c) or ("shift+" + c.lower() if c.isupper() else c) for c in text])
 
     def hold(self, key, ms):
@@ -490,14 +491,24 @@ class Tour:
             self.press("tab")
         raise AssertionError("Settings has no System tab")
 
-    def system_page(self, name, keys, place, back):
+    def system_page(self, name, back=True):
         def do():
             self.open_system()
-            self.press(*keys, wait=0.25)
-            self.see(place, 6, "system-" + name, settle=1.5)
-            self.press(*back)
-            self.see("system", 5)
+            self.press(*["down"] * SYSTEM.index(name), wait=0.2)
+            self.press("ret")
+            # (Lists fill in from the system a moment later.)
+            self.see("install:disk" if name == "install" else "system:" + name, 6, "system-" + name, settle=2)
+            if back:
+                self.press("esc")
+                self.see("system", 5)
         return do
+
+    def logs(self):
+        self.system_page("advanced", back=False)()
+        self.press(*LOGS, wait=0.25)
+        self.see("system:logs", 6, "system-logs", settle=1.5)
+        self.press("esc")
+        self.see("system:advanced", 5)
 
     def power_menu(self):
         # Holding Back is the way out everywhere; here it asks sleep, restart or power off.
@@ -514,8 +525,8 @@ class Tour:
         self.press("esc", wait=0.8)
 
     def terminal(self):
-        self.open_system()
-        self.press(*TERMINAL, wait=0.5)
+        self.system_page("advanced", back=False)()
+        self.press(*TERMINAL)
         self.vm.until("the terminal is open", lambda: self.vm.sh("pgrep -x foot")[1], 12, 0.5)
         time.sleep(2)
         # Typed blind, as anyone would: it only gets there when the terminal is really in front.
@@ -525,7 +536,8 @@ class Tour:
         assert self.vm.sh("test -e /tmp/tour-typed")[0] == 0, "the terminal opened, but typing doesn't reach it (TV mode is at “%s”)" % self.where()
         self.write("exit\n")
         self.vm.until("the terminal closed", lambda: not self.vm.sh("pgrep -x foot")[1], 8, 0.5)
-        time.sleep(1)
+        # (TV mode waits 1.5 s, in case another window follows.)
+        time.sleep(2.5)
         self.shot("terminal-closed")
         # And the keyboard is TV mode's again.
         now = self.where()
@@ -575,8 +587,9 @@ class Tour:
         self.step("plugins in Watch", self.plugins)
         self.step("a video", self.video)
         self.step("Settings", self.settings)
-        for name, *rest in SYSTEM:
-            self.step("System: " + name, self.system_page(name, *rest))
+        for name in SYSTEM:
+            self.step("System: " + name, self.system_page(name))
+        self.step("System: the log", self.logs)
         self.step("a terminal", self.terminal)
         self.step("a text login", self.console)
         self.step("Power menu", self.power_menu)
