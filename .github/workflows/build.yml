@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: write
 jobs:
@@ -76,3 +76,16 @@ jobs:
           mkdir -p "${{ github.run_number }}"
           cp new/* "${{ github.run_number }}/"
           git add "${{ github.run_number }}" && git commit -qm "Run ${{ github.run_number }}" && git push origin ci-screens
+  publish:
+    needs: [iso, test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: iso, path: out }
+      - uses: actions/download-artifact@v4
+        with: { name: repo, path: out }
+      - run: ci/publish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
