@@ -178,7 +178,9 @@ def install_kernel(root):
     os.makedirs(f"{root}/var/tmp", exist_ok=True)
     shutil.copyfile(f"{src}/mkinitcpio.conf", f"{root}/etc/mkinitcpio.conf.d/caelestia-tv.conf")
     shutil.copyfile(f"{src}/{KERNEL}.preset", f"{root}/etc/mkinitcpio.d/{KERNEL}.preset")
-    if not os.path.exists(f"{root}/etc/vconsole.conf"):
+    if not os.path.isfile(f"{root}/etc/vconsole.conf"):
+        if os.path.islink(f"{root}/etc/vconsole.conf"):
+            os.unlink(f"{root}/etc/vconsole.conf")
         shutil.copyfile(f"{src}/vconsole.conf", f"{root}/etc/vconsole.conf")
     shutil.copyfile(f"{kernel_dir(root)}/vmlinuz", f"{root}/boot/vmlinuz-{KERNEL}")
     image = f"{root}/boot/initramfs-{KERNEL}.img"
