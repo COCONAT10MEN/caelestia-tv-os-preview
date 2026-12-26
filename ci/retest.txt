@@ -1,1 +1,1 @@
-51979683709 install-bios install-uefi update rollback-session rollback-boot rollback-kernel failed-update power-cut
+51979683709 rollback-session rollback-boot rollback-kernel failed-update
