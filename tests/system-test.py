@@ -50,7 +50,7 @@ class TV(VM):
     def __init__(self, *a, **k):
         self.resets = 0
         self.jobs = 0
-        self.reset_at = time.time()
+        self.reset_at = 0
         super().__init__(*a, **k)
 
     # --- the machine
@@ -64,8 +64,12 @@ class TV(VM):
                 raise ConnectionError("qemu closed its control connection")
             r = json.loads(l)
             if r.get("event") == "RESET":
-                self.resets += 1
-                self.reset_at = time.time()
+                # SeaBIOS answers a reset with one more of its own, 0.1 s later, before it starts
+                # anything. That's the same start; a real next one takes many seconds.
+                at = r["timestamp"]["seconds"] + r["timestamp"]["microseconds"] / 1e6
+                if at - self.reset_at > 2:
+                    self.resets += 1
+                self.reset_at = at
             if "return" in r or "error" in r:
                 return r
 
@@ -531,7 +535,7 @@ class Test:
         time.sleep(4)
         vm.shot("rolled-back")
         check(not pressed, "it didn't come back by itself: somebody had to switch it off and on %d times" % pressed)
-        check(starts <= resets <= starts + 1, "it took %d starts until the old version was back, not %d" % (resets, starts))
+        check(resets == starts, "it took %d starts until the old version was back, not %d" % (resets, starts))
         self.kept(vm)
         vm.root("test -e /home/tv/after-update")
         subs = vm.top()
