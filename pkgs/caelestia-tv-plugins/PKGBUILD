@@ -1,0 +1,28 @@
+# Maintainer: COCONAT10MEN
+# The two plugins that come with the OS, from their own repos.
+pkgname=caelestia-tv-plugins
+pkgver=1
+pkgrel=1
+pkgdesc="SweetFox and WCO source plugins for Caelestia TV"
+arch=(any)
+url="https://github.com/COCONAT10MEN/caelestia-tv-mode"
+license=(MIT)
+depends=(python)
+makedepends=(git)
+source=("sweetfox::git+https://github.com/COCONAT10MEN/caelestia-tv-mode-sweetfox.git"
+        "wco::git+https://github.com/COCONAT10MEN/caelestia-tv-mode-wco.git")
+sha256sums=(SKIP SKIP)
+
+pkgver() {
+    # Moves whenever either plugin does.
+    echo "1.r$(git -C sweetfox rev-list --count HEAD).$(git -C wco rev-list --count HEAD)"
+}
+
+package() {
+    local p
+    for p in sweetfox wco; do
+        install -d "$pkgdir/usr/share/caelestia-tv/plugins/$p"
+        git -C "$p" archive HEAD | tar -x -C "$pkgdir/usr/share/caelestia-tv/plugins/$p"
+        install -Dm644 "$p/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/$p"
+    done
+}

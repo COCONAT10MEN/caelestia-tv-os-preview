@@ -1,0 +1,4 @@
+/etc/caelestia-tv/live
+/etc/caelestia-tv/live-only
+/etc/mkinitcpio.conf.d/archiso.conf
+/etc/mkinitcpio.d/linux-lts.preset

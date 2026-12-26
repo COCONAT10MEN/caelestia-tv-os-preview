@@ -1,0 +1,39 @@
+# Maintainer: COCONAT10MEN
+# The few Caelestia KDE files TV mode reuses unchanged (the logo, its intro, the motion
+# components), fetched from Caelestia's own repo, by ladybug-me, 0xSolanaceae and
+# contributors (GPL-3.0). Those files use Caelestia's compiled "Tokens"; tokens/ is a small
+# module of our own that answers the same names, so the whole desktop shell isn't needed.
+# Also Rubik, the interface font (Google Fonts, OFL).
+pkgname=caelestia-tv-shell-parts
+pkgver=3.0.0
+pkgrel=1
+_kde=b404e7b25c890a065c7fed733c334272f24a77ff
+_fonts=d50d12f162efc7bde4ce60f64b03949c56c9f317
+pkgdesc="Caelestia KDE's logo and motion components for Caelestia TV"
+arch=(x86_64)
+url="https://github.com/caelestia-kde/caelestia"
+license=(GPL-3.0-only MIT OFL-1.1)
+depends=(qt6-declarative)
+makedepends=(git cmake ninja)
+source=("kde::git+$url.git#commit=$_kde"
+        "Rubik.ttf::https://raw.githubusercontent.com/google/fonts/$_fonts/ofl/rubik/Rubik%5Bwght%5D.ttf"
+        "OFL.txt::https://raw.githubusercontent.com/google/fonts/$_fonts/ofl/rubik/OFL.txt")
+sha256sums=(SKIP 1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88 472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb)
+options=(!debug)
+
+build() {
+    cmake -S "$startdir/tokens" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
+}
+
+package() {
+    local d="$pkgdir/usr/share/caelestia-tv/shell-parts" f
+    for f in components/{Logo,Anim,CAnim}.qml modules/nexus/common/AnimatedLogo.qml; do
+        install -Dm644 "kde/shell/$f" "$d/$f"
+    done
+    install -Dm644 kde/LICENSE "$pkgdir/usr/share/licenses/$pkgname/caelestia-kde"
+    install -d "$pkgdir/usr/lib/caelestia-tv/qml/Caelestia"
+    cp -r build/qml/Caelestia/Config "$pkgdir/usr/lib/caelestia-tv/qml/Caelestia/"
+    install -Dm644 Rubik.ttf "$pkgdir/usr/share/fonts/rubik/Rubik.ttf"
+    install -Dm644 OFL.txt "$pkgdir/usr/share/licenses/$pkgname/rubik"
+}

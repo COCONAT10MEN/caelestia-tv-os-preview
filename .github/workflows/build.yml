@@ -3,21 +3,75 @@ on:
   push:
     branches: [main, "claude/**"]
   workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
 jobs:
-  probe:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache/CodeQL
+          mkdir -p cache/pacman; df -h /
+      - uses: actions/cache@v4
+        with:
+          path: cache/pacman
+          key: pacman-${{ hashFiles('pkgs/caelestia-tv-release/release.env', 'profile/packages.x86_64') }}
+          restore-keys: pacman-
+      - name: Packages
+        run: ci/container.sh ci/build-packages.sh
+      - name: Helper tests
+        run: python3 -m unittest discover -s pkgs/caelestia-tv-system/tests -v
+      - name: ISO
+        env:
+          CTV_FAST: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+        run: ci/container.sh ci/build-iso.sh && sudo chown -R "$USER" out cache
+      - uses: actions/upload-artifact@v4
+        with: { name: iso, path: out/*.iso, compression-level: 0, retention-days: 5 }
+      - uses: actions/upload-artifact@v4
+        with: { name: repo, path: "out/repo\nout/update", compression-level: 0, retention-days: 5 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screens-build, path: "out/*.txt\nout/*.log", retention-days: 5 }
+  test:
+    needs: iso
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [live, uefi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: iso, path: out }
+      - name: Test machine
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf >/dev/null
+          sudo chmod 666 /dev/kvm
+      - run: python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "screens-${{ matrix.what }}", path: screens, retention-days: 5 }
+  screens:
+    needs: [iso, test]
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          docker run --rm -v "$PWD:/w" archlinux:base-devel bash -c '
-          echo "Server = https://archive.archlinux.org/repos/2026/12/22/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
-          pacman -Syy --noconfirm >/dev/null
-          pacman -Ss "rubik|noto-fonts|material-symbols|droid|microhei|qt6-multimedia|kokkos" | grep /
-          L=$(grep -v "^#" /w/profile/packages.x86_64)
-          mkdir -p /tmp/r/var/lib/pacman; pacman -r /tmp/r -Sy >/dev/null
-          for p in $L; do pacman -r /tmp/r -Si $p >/dev/null 2>&1 || echo MISSING $p; done
-          OK=$(for p in $L; do pacman -r /tmp/r -Si $p >/dev/null 2>&1 && echo $p; done)
-          yes "" | pacman -r /tmp/r -Sp --print-format "%s %n %v" $OK 2>&1 | sort -n | tail -70
-          yes "" | pacman -r /tmp/r -Sp --print-format "%s %n" $OK 2>/dev/null | awk "{s+=\$1} END {print NR, s/1048576 \" MiB download\"}"
-          pacman -Si mkinitcpio-archiso pacman-contrib | grep -E "Name|Depends"
-          '
+      - uses: actions/download-artifact@v4
+        with: { pattern: "screens-*", path: new, merge-multiple: true }
+      - name: Put the pictures and logs on the ci-screens branch
+        run: |
+          git config user.name COCONAT10MEN
+          git config user.email 83082483+COCONAT10MEN@users.noreply.github.com
+          git fetch origin ci-screens && git checkout -f ci-screens || { git checkout --orphan ci-screens; git rm -rfq .; }
+          mkdir -p "${{ github.run_number }}"
+          cp new/* "${{ github.run_number }}/"
+          git add "${{ github.run_number }}" && git commit -qm "Run ${{ github.run_number }}" && git push origin ci-screens

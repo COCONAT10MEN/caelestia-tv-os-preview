@@ -1,0 +1,26 @@
+# Maintainer: COCONAT10MEN
+# The OS version: which Arch day it uses, and where its own packages come from.
+source "${CTV_RELEASE_ENV:-$startdir/release.env}"
+pkgname=caelestia-tv-release
+pkgver=$VERSION
+pkgrel=1
+pkgdesc="Caelestia TV OS version, pinned Arch snapshot and package sources"
+arch=(any)
+url="https://github.com/COCONAT10MEN/caelestia-tv-os"
+license=(MIT)
+depends=(pacman)
+
+package() {
+    install -d "$pkgdir/etc/pacman.d" "$pkgdir/usr/lib/caelestia-tv"
+    echo "Server = https://archive.archlinux.org/repos/${SNAPSHOT//-//}/\$repo/os/\$arch" \
+        >"$pkgdir/etc/pacman.d/caelestia-tv-mirrorlist"
+    cat >"$pkgdir/etc/pacman.d/caelestia-tv-repo.conf" <<R
+[caelestia-tv]
+SigLevel = Optional TrustAll
+Server = https://github.com/COCONAT10MEN/caelestia-tv-os/releases/download/repo
+R
+    python3 - "$VERSION" "$SNAPSHOT" "$NOTES" >"$pkgdir/usr/lib/caelestia-tv/release.json" <<'P'
+import json, sys
+print(json.dumps({"version": sys.argv[1], "snapshot": sys.argv[2], "notes": sys.argv[3]}, indent=1))
+P
+}

@@ -65,5 +65,10 @@ pacman-contrib
 
 # Fonts
 ttf-material-symbols-variable
+caelestia-tv-mode
+caelestia-tv-plugins
+caelestia-tv-shell-parts
+caelestia-tv-system
+caelestia-tv-release
 ttf-dejavu
 wqy-microhei

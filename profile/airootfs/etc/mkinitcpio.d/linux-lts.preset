@@ -1,0 +1,5 @@
+# The live ISO's initramfs. The installer puts the normal one in place.
+PRESETS=('archiso')
+ALL_kver='/boot/vmlinuz-linux-lts'
+archiso_config='/etc/mkinitcpio.conf.d/archiso.conf'
+archiso_image="/boot/initramfs-linux-lts.img"

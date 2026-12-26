@@ -1,0 +1,34 @@
+# Maintainer: COCONAT10MEN
+# Caelestia TV itself, with its video player module compiled for this Qt.
+pkgname=caelestia-tv-mode
+pkgver=4.0.0
+pkgrel=1
+pkgdesc="Caelestia TV: the full-screen, controller-first home for a TV"
+arch=(x86_64)
+url="https://github.com/COCONAT10MEN/caelestia-tv-mode"
+license=(MIT)
+depends=(quickshell qt6-declarative qt6-multimedia mpv mpvqt python python-numpy sdl3 ffmpeg
+         ffmpegthumbnailer yt-dlp chromaprint libpulse libkscreen ttf-material-symbols-variable
+         caelestia-tv-shell-parts)
+makedepends=(git cmake ninja extra-cmake-modules)
+source=("tvmode::git+$url.git#branch=${CTV_MODE_REF:-os}")
+sha256sums=(SKIP)
+options=(!debug)
+
+pkgver() {
+    cd tvmode
+    printf '4.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+    cmake -S tvmode/player -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
+}
+
+package() {
+    local d="$pkgdir/usr/share/caelestia-tv/mode"
+    install -d "$d" "$pkgdir/usr/lib/caelestia-tv/qml"
+    cp -r tvmode/{app,assets,bin,helpers,player,metadata.json,LICENSE,README.md} "$d/"
+    cp -r build/qml/TvMpv "$pkgdir/usr/lib/caelestia-tv/qml/"
+    install -Dm644 tvmode/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
