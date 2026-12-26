@@ -1,0 +1,13 @@
+name: build
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          ls -l /dev/kvm; nproc; free -g; df -h /
+          for d in 2026/12/18 2026/12/20 2026/12/22 2026/12/24; do echo "$d $(curl -s -o /dev/null -w '%{http_code}' https://archive.archlinux.org/repos/$d/core/os/x86_64/core.db)"; done
+          docker run --rm archlinux:base-devel bash -c "echo 'Server = https://archive.archlinux.org/repos/2026/12/22/\$repo/os/\$arch' > /etc/pacman.d/mirrorlist; pacman -Syyuu --noconfirm >/dev/null; pacman -Si quickshell kwin mpvqt mpv sdl3 archiso linux-lts mesa greetd plymouth kscreen libkscreen foot yt-dlp chromaprint python-numpy ffmpegthumbnailer limine | grep -E '^(Name|Version|Installed Size|Depends On|Optional Deps)'"
