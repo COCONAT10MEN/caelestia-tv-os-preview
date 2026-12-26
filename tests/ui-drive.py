@@ -108,7 +108,7 @@ def start(sc, out):
     fake = MODE + "/tools/fake-tv-system.py"
     env = dict(HOME=home, USER="tv", LOGNAME="tv", PATH="/usr/bin", LANG="C.UTF-8", XDG_RUNTIME_DIR=run, TV_OS="1",
                TV_PLUGIN_DIR=MODE, CAELESTIA_SHELL_DIR="/usr/share/caelestia-tv/shell-parts", TV_SYSTEM_HELPER=fake,
-               QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland",
+               QML_IMPORT_PATH="/usr/lib/caelestia-tv/qml", LIBGL_ALWAYS_SOFTWARE="1", XDG_SESSION_TYPE="wayland", QT_LOGGING_RULES="kwin*.info=true;kwin*.debug=true",
                XDG_CURRENT_DESKTOP="CaelestiaTV", XDG_SESSION_DESKTOP="caelestia-tv", KWIN_WAYLAND_NO_PERMISSION_CHECKS="1", UI_SCENARIO=json.dumps(sc), UI_OUT=out)
     env.update({k: v for k, v in o.items() if k.isupper()})
     subprocess.run(["chown", "-R", "tv", home, run])
