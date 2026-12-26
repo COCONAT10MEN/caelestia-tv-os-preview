@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [live, uefi]
+        what: [live, uefi, tour]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -54,9 +54,9 @@ jobs:
       - name: Test machine
         run: |
           sudo apt-get update -q >/dev/null
-          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf >/dev/null
+          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf tesseract-ocr >/dev/null
           sudo chmod 666 /dev/kvm
-      - run: python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens
+      - run: ${{ matrix.what == 'tour' && 'python3 tests/ui-tour.py' || format('python3 tests/boot-test.py {0}', matrix.what) }} out/*.iso screens
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "screens-${{ matrix.what }}", path: screens, retention-days: 5 }

@@ -54,6 +54,7 @@ bluez-utils
 # TV mode's helpers and player
 python
 python-numpy
+python-gobject
 sdl3
 mpv
 mpvqt

@@ -7,7 +7,7 @@ pkgdesc="Caelestia TV: the full-screen, controller-first home for a TV"
 arch=(x86_64)
 url="https://github.com/COCONAT10MEN/caelestia-tv-mode"
 license=(MIT)
-depends=(quickshell qt6-declarative qt6-multimedia mpv mpvqt python python-numpy sdl3 ffmpeg
+depends=(quickshell qt6-declarative qt6-multimedia mpv mpvqt python python-numpy python-gobject sdl3 ffmpeg
          ffmpegthumbnailer yt-dlp chromaprint libpulse libkscreen ttf-material-symbols-variable
          caelestia-tv-shell-parts)
 makedepends=(git cmake ninja extra-cmake-modules)
