@@ -314,7 +314,10 @@ class Tour:
         info = json.loads(out.splitlines()[-1]) if code == 0 else {}
         assert not missing, "the setup never showed: " + ", ".join(missing)
         assert info.get("setupDone"), "the setup ended but isn't marked done: " + out
-        assert info.get("hostname") == HOSTNAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), HOSTNAME)
+        # The name as typed is what the TV shows; the network gets one made from it.
+        assert info.get("hostname") == TV_NAME, "the TV's name is “%s”, not “%s”" % (info.get("hostname"), TV_NAME)
+        network = self.vm.sh("cat /etc/hostname; uname -n")[1].split()
+        assert network == [HOSTNAME] * 2, "the network name is %s, not “%s”" % (network, HOSTNAME)
         profiles = json.loads(self.vm.tv("cat ~/.local/share/caelestia-tv-mode/profiles.json")[1] or "{}")
         self.vm.say("profiles:", profiles)
         assert PROFILE in json.dumps(profiles) or PROFILE in self.vm.tv("cat ~/.config/caelestia/tv-mode.json")[1], "the profile's name wasn't kept"
@@ -388,7 +391,7 @@ class Tour:
         self.tab("games")()
         self.says("Games aren't available on this device")
         out = self.vm.tv("python3 -I %s/helpers/library.py present" % MODE)[1]
-        assert '"present": false' in out, "TV mode thinks there's a game launcher: " + out
+        assert json.loads(out.splitlines()[-1])["present"] is False, "TV mode thinks there's a game launcher: " + out
         # Nothing to land on there, and no dead end.
         self.press("down", "up", "ret")
         assert self.at("games"), "the empty Games tab went to “%s”" % self.where()
