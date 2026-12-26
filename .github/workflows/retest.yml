@@ -1,0 +1,71 @@
+name: retest
+# Runs the test machines again on an ISO that's already built: ci/retest.txt has the build's
+# run id, then the tests to run.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [ci/retest.txt]
+concurrency:
+  group: retest-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.p.outputs.run }}
+      what: ${{ steps.p.outputs.what }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          read -r run what <ci/retest.txt
+          echo "run=$run" >>"$GITHUB_OUTPUT"
+          echo "what=$(jq -cn --arg w "$what" '$w | split(" ")')" >>"$GITHUB_OUTPUT"
+  test:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        what: ${{ fromJSON(needs.pick.outputs.what) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: iso, path: out, run-id: "${{ needs.pick.outputs.run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: repo, path: out, run-id: "${{ needs.pick.outputs.run }}", github-token: "${{ github.token }}" }
+      - name: Test machine
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf tesseract-ocr >/dev/null
+          sudo chmod 666 /dev/kvm
+      - name: Boot it
+        run: |
+          case "${{ matrix.what }}" in
+            live|uefi) python3 tests/boot-test.py ${{ matrix.what }} out/*.iso screens ;;
+            tour) python3 tests/ui-tour.py out/*.iso screens ;;
+            *) python3 tests/system-test.py ${{ matrix.what }} out/*.iso screens --update out/update ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "screens-${{ matrix.what }}", path: screens, retention-days: 5 }
+  screens:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "screens-*", path: new, merge-multiple: true }
+      - name: Put the pictures and logs on the ci-screens branch
+        run: |
+          git config user.name COCONAT10MEN
+          git config user.email 83082483+COCONAT10MEN@users.noreply.github.com
+          git fetch origin ci-screens && git checkout -f ci-screens || { git checkout --orphan ci-screens; git rm -rfq .; }
+          mkdir -p "re-${{ github.run_number }}" new
+          cp -r new/. "re-${{ github.run_number }}/"
+          git add "re-${{ github.run_number }}" && git commit -qm "Run re-${{ github.run_number }}" && git push origin ci-screens

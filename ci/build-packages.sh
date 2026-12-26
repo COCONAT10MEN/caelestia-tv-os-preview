@@ -29,8 +29,3 @@ for d in repo update; do
     for l in caelestia-tv.db caelestia-tv.files; do rm -f "out/$d/$l"; cp "out/$d/$l.tar.gz" "out/$d/$l"; done
 done
 ls -la out/repo out/update
-# Which Arch day has Quickshell and Qt built for each other (see "Quickshell was built against").
-for d in 01 04 07 10 13 16 19 22 25; do
-    curl -sf -o /tmp/x.db "https://archive.archlinux.org/repos/2026/12/$d/extra/os/x86_64/extra.db" &&
-        echo "DAY $d $(bsdtar -tf /tmp/x.db | grep -E '^(qt6-base|quickshell|kwin|mpvqt)-[0-9].*/$' | tr '\n' ' ')"
-done
