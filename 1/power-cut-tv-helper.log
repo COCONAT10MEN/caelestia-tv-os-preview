@@ -1,0 +1,42 @@
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update apply
+{"progress": 0.01, "stage": "Looking for the update"}
+{"progress": 0.05, "stage": "Making a copy of the system"}
+{"progress": 0.675, "stage": "Installing the update"}
+{"progress": 0.8, "stage": "Installing the update"}
+{"progress": 0.82, "stage": "Preparing the next start"}
+{"progress": 0.95, "stage": "Checking the update"}
+{"done": true, "ok": true, "error": null, "needsRestart": true}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+

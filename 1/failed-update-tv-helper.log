@@ -1,0 +1,89 @@
+$ caelestia-tv-system update check
+{"done": true, "ok": true, "error": null, "available": true, "current": "4.0.0", "latest": "4.0.0.1", "notes": "A test update.", "downloadMB": 0, "system": false, "failedBefore": false}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update apply
+{"progress": 0.01, "stage": "Looking for the update"}
+{"progress": 0.05, "stage": "Making a copy of the system"}
+caelestia-tv: download: error: failed to commit transaction (invalid or corrupted package (checksum))
+
+{"done": true, "ok": false, "error": "The update didn't pass its safety check"}
+exit 1
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update apply
+{"progress": 0.01, "stage": "Looking for the update"}
+{"progress": 0.05, "stage": "Making a copy of the system"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+{"progress": 0.295, "stage": "Downloading the update"}
+caelestia-tv: download: error: failed retrieving file 'caelestia-tv-system-4.0.0.1-1-any.pkg.tar.zst' from 10.0.2.2:39349 : Failed to connect to 10.0.2.2:39349 after 0 ms: Could not connect to server
+error: failed retrieving file 'caelestia-tv-release-4.0.0.1-1-any.pkg.tar.zst' from 10.0.2.2:39349 : Failed to connect to 10.0.2.2:39349 after 0 ms: Could not connect to server
+warning: failed to retrieve some files
+error: failed to commit transaction (download library error)
+
+{"done": true, "ok": false, "error": "The download stopped. Check the internet connection and try again"}
+exit 1
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update apply
+{"progress": 0.01, "stage": "Looking for the update"}
+{"progress": 0.05, "stage": "Making a copy of the system"}
+{"progress": 0.675, "stage": "Installing the update"}
+{"progress": 0.8, "stage": "Installing the update"}
+{"progress": 0.82, "stage": "Preparing the next start"}
+{"progress": 0.95, "stage": "Checking the update"}
+{"done": true, "ok": true, "error": null, "needsRestart": true}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+

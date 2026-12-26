@@ -1,0 +1,45 @@
+== installed size
+2476
+== biggest packages (MiB)
+156 linux-lts
+150 linux-firmware-intel
+148 llvm-libs
+136 qt6-declarative
+111 deno
+74 python
+68 qt6-base
+57 breeze-icons
+56 linux-firmware-atheros
+55 sof-firmware
+55 mesa
+51 glibc
+50 python-numpy
+50 ffmpeg
+44 binutils
+43 icu
+43 grub
+41 systemd
+39 breeze
+38 glib2
+37 linux-firmware-mediatek
+34 intel-ucode
+32 yt-dlp
+32 ttf-material-symbols-variable
+32 kwin
+30 linux-firmware-amdgpu
+29 breeze-cursors
+22 x265
+22 qt6-tools
+22 iso-codes
+21 libqmi
+21 gettext
+20 util-linux
+20 kio
+19 protobuf
+19 glycin
+18 networkmanager
+18 ki18n
+18 coreutils
+16 sqlite
+== packages
+543

@@ -1,0 +1,1554 @@
+[    4.232869] kernel: Linux version 6.18.70-1-lts (linux-lts@archlinux) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Sun, 20 Dec 2026 16:39:35 +0000
+[    4.232911] kernel: Command line: BOOT_IMAGE=/arch/boot/x86_64/vmlinuz-linux-lts archisobasedir=arch archisosearchuuid=2026-12-26-17-56-53-00 copytoram=n cow_spacesize=50% quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false rd.udev.log_level=3 initrd=/arch/boot/x86_64/initramfs-linux-lts.img
+[    4.232924] kernel: BIOS-provided physical RAM map:
+[    4.232930] kernel: BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    4.232938] kernel: BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    4.232947] kernel: BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    4.232955] kernel: BIOS-e820: [mem 0x0000000000100000-0x000000007ffddfff] usable
+[    4.232961] kernel: BIOS-e820: [mem 0x000000007ffde000-0x000000007fffffff] reserved
+[    4.232967] kernel: BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff] reserved
+[    4.232976] kernel: BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff] reserved
+[    4.232982] kernel: BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    4.232988] kernel: BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    4.232994] kernel: BIOS-e820: [mem 0x0000000100000000-0x000000017fffffff] usable
+[    4.232999] kernel: NX (Execute Disable) protection: active
+[    4.233006] kernel: APIC: Static calls initialized
+[    4.233014] kernel: SMBIOS 2.8 present.
+[    4.233020] kernel: DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+[    4.233025] kernel: DMI: Memory slots populated: 1/1
+[    4.233031] kernel: Hypervisor detected: KVM
+[    4.233038] kernel: last_pfn = 0x7ffde max_arch_pfn = 0x400000000
+[    4.233047] kernel: kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    4.233053] kernel: kvm-clock: using sched offset of 1682414788 cycles
+[    4.233062] kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    4.233069] kernel: tsc: Detected 2700.000 MHz processor
+[    4.233075] kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    4.233085] kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+[    4.233092] kernel: last_pfn = 0x180000 max_arch_pfn = 0x400000000
+[    4.233102] kernel: MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    4.233147] kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    4.233158] kernel: last_pfn = 0x7ffde max_arch_pfn = 0x400000000
+[    4.233164] kernel: found SMP MP-table at [mem 0x000f5430-0x000f543f]
+[    4.233171] kernel: RAMDISK: [mem 0x7955d000-0x7ffddfff]
+[    4.233179] kernel: ACPI: Early table checksum verification disabled
+[    4.233185] kernel: ACPI: RSDP 0x00000000000F53F0 000014 (v00 BOCHS )
+[    4.233192] kernel: ACPI: RSDT 0x000000007FFE1961 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233200] kernel: ACPI: FACP 0x000000007FFE1751 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233206] kernel: ACPI: DSDT 0x000000007FFDF600 002151 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233212] kernel: ACPI: FACS 0x000000007FFDF5C0 000040
+[    4.233220] kernel: ACPI: APIC 0x000000007FFE1845 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233226] kernel: ACPI: HPET 0x000000007FFE18C5 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233233] kernel: ACPI: MCFG 0x000000007FFE18FD 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233241] kernel: ACPI: WAET 0x000000007FFE1939 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    4.233247] kernel: ACPI: Reserving FACP table memory at [mem 0x7ffe1751-0x7ffe1844]
+[    4.233253] kernel: ACPI: Reserving DSDT table memory at [mem 0x7ffdf600-0x7ffe1750]
+[    4.233259] kernel: ACPI: Reserving FACS table memory at [mem 0x7ffdf5c0-0x7ffdf5ff]
+[    4.233265] kernel: ACPI: Reserving APIC table memory at [mem 0x7ffe1845-0x7ffe18c4]
+[    4.233271] kernel: ACPI: Reserving HPET table memory at [mem 0x7ffe18c5-0x7ffe18fc]
+[    4.233277] kernel: ACPI: Reserving MCFG table memory at [mem 0x7ffe18fd-0x7ffe1938]
+[    4.233283] kernel: ACPI: Reserving WAET table memory at [mem 0x7ffe1939-0x7ffe1960]
+[    4.233289] kernel: No NUMA configuration found
+[    4.233296] kernel: Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+[    4.233302] kernel: NODE_DATA(0) allocated [mem 0x17ffd3280-0x17fffdfff]
+[    4.233308] kernel: Zone ranges:
+[    4.233314] kernel:   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    4.233320] kernel:   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    4.233327] kernel:   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+[    4.233333] kernel:   Device   empty
+[    4.233385] kernel: Movable zone start for each node
+[    4.233396] kernel: Early memory node ranges
+[    4.233404] kernel:   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    4.233412] kernel:   node   0: [mem 0x0000000000100000-0x000000007ffddfff]
+[    4.233419] kernel:   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+[    4.233426] kernel: Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+[    4.233432] kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+[    4.233438] kernel: On node 0, zone DMA: 97 pages in unavailable ranges
+[    4.233445] kernel: On node 0, zone Normal: 34 pages in unavailable ranges
+[    4.233451] kernel: ACPI: PM-Timer IO Port: 0x608
+[    4.233458] kernel: ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    4.233464] kernel: IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    4.233471] kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    4.233478] kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    4.233484] kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    4.233490] kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    4.233496] kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    4.233502] kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+[    4.233508] kernel: ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    4.233514] kernel: TSC deadline timer available
+[    4.233520] kernel: CPU topo: Max. logical packages:   1
+[    4.233526] kernel: CPU topo: Max. logical dies:       1
+[    4.233534] kernel: CPU topo: Max. dies per package:   1
+[    4.233539] kernel: CPU topo: Max. threads per core:   1
+[    4.233545] kernel: CPU topo: Num. cores per package:     2
+[    4.233551] kernel: CPU topo: Num. threads per package:   2
+[    4.233557] kernel: CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[    4.233563] kernel: kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    4.233569] kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    4.233575] kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    4.233581] kernel: PM: hibernation: Registered nosave memory: [mem 0x7ffde000-0xffffffff]
+[    4.233587] kernel: [mem 0xc0000000-0xfed1bfff] available for PCI devices
+[    4.233595] kernel: Booting paravirtualized kernel on KVM
+[    4.233601] kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370452778343963 ns
+[    4.233607] kernel: setup_percpu: NR_CPUS:8192 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    4.233613] kernel: percpu: Embedded 63 pages/cpu s221184 r8192 d28672 u1048576
+[    4.233619] kernel: pcpu-alloc: s221184 r8192 d28672 u1048576 alloc=1*2097152
+[    4.233625] kernel: pcpu-alloc: [0] 0 1 
+[    4.233631] kernel: kvm-guest: PV spinlocks disabled, no host support
+[    4.233637] kernel: Kernel command line: BOOT_IMAGE=/arch/boot/x86_64/vmlinuz-linux-lts archisobasedir=arch archisosearchuuid=2026-12-26-17-56-53-00 copytoram=n cow_spacesize=50% quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false rd.udev.log_level=3 initrd=/arch/boot/x86_64/initramfs-linux-lts.img
+[    4.233645] kernel: Unknown kernel command line parameters "splash archisobasedir=arch archisosearchuuid=2026-12-26-17-56-53-00 copytoram=n cow_spacesize=50%", will be passed to user space.
+[    4.233651] kernel: random: crng init done
+[    4.233658] kernel: printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    4.233664] kernel: Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    4.233670] kernel: Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    4.233676] kernel: software IO TLB: area num 2.
+[    4.233682] kernel: Fallback order for Node 0: 0 
+[    4.233688] kernel: Built 1 zonelists, mobility grouping on.  Total pages: 1048444
+[    4.233696] kernel: Policy zone: Normal
+[    4.233702] kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    4.233708] kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    4.233714] kernel: Kernel/User page tables isolation: enabled
+[    4.233720] kernel: ftrace: allocating 57537 entries in 228 pages
+[    4.233726] kernel: ftrace: allocated 228 pages with 4 groups
+[    4.233732] kernel: Dynamic Preempt: voluntary
+[    4.233737] kernel: rcu: Preemptible hierarchical RCU implementation.
+[    4.233745] kernel: rcu:         RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=2.
+[    4.233752] kernel: rcu:         RCU priority boosting: priority 1 delay 500 ms.
+[    4.233758] kernel:         Trampoline variant of Tasks RCU enabled.
+[    4.233764] kernel:         Rude variant of Tasks RCU enabled.
+[    4.233771] kernel:         Tracing variant of Tasks RCU enabled.
+[    4.233780] kernel: rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+[    4.233786] kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    4.233792] kernel: RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    4.233798] kernel: RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    4.233805] kernel: RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    4.233810] kernel: NR_IRQS: 524544, nr_irqs: 440, preallocated irqs: 16
+[    4.233816] kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    4.233824] kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+[    4.233831] kernel: kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    4.233837] kernel: Console: colour VGA+ 80x25
+[    4.233843] kernel: printk: legacy console [tty0] enabled
+[    4.233850] kernel: ACPI: Core revision 20250807
+[    4.233856] kernel: clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    4.233864] kernel: APIC: Switch to symmetric I/O mode setup
+[    4.233870] kernel: x2apic enabled
+[    4.233876] kernel: APIC: Switched APIC routing to: physical x2apic
+[    4.233882] kernel: ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    4.233888] kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x26eb3e3cc63, max_idle_ns: 440795236593 ns
+[    4.233894] kernel: Calibrating delay loop (skipped) preset value.. 5402.00 BogoMIPS (lpj=9000000)
+[    4.233900] kernel: Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    4.233906] kernel: Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    4.233913] kernel: mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    4.233921] kernel: Speculative Store Bypass: Vulnerable
+[    4.233927] kernel: SRBDS: Unknown: Dependent on hypervisor status
+[    4.233933] kernel: Spectre V2 : Mitigation: Retpolines
+[    4.233939] kernel: ITS: Mitigation: Aligned branch/return thunks
+[    4.233945] kernel: MDS: Vulnerable: Clear CPU buffers attempted, no microcode
+[    4.233951] kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    4.233957] kernel: Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    4.233963] kernel: active return thunk: its_return_thunk
+[    4.233969] kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    4.233977] kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    4.233983] kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    4.233989] kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    4.233995] kernel: x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'standard' format.
+[    4.234001] kernel: Freeing SMP alternatives memory: 56K
+[    4.234008] kernel: pid_max: default: 32768 minimum: 301
+[    4.234013] kernel: LSM: initializing lsm=capability,landlock,lockdown,yama,bpf
+[    4.234019] kernel: landlock: Up and running.
+[    4.234025] kernel: Yama: becoming mindful.
+[    4.234033] kernel: LSM support for eBPF active
+[    4.234040] kernel: VFS: Disk quotas dquot_6.6.0
+[    4.234050] kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    4.234057] kernel: Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    4.234063] kernel: Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    4.234069] kernel: smpboot: CPU0: Intel Xeon E3-12xx v2 (Ivy Bridge) (family: 0x6, model: 0x3a, stepping: 0x9)
+[    4.234075] kernel: Performance Events: unsupported CPU family 6 model 58 no PMU driver, software events only.
+[    4.234081] kernel: signal: max sigframe size: 1776
+[    4.234087] kernel: rcu: Hierarchical SRCU implementation.
+[    4.234095] kernel: rcu:         Max phase no-delay instances is 1000.
+[    4.234101] kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    4.234130] kernel: NMI watchdog: Perf NMI watchdog permanently disabled
+[    4.234138] kernel: smp: Bringing up secondary CPUs ...
+[    4.234146] kernel: smpboot: x86: Booting SMP configuration:
+[    4.234153] kernel: .... node  #0, CPUs:      #1
+[    4.234159] kernel: smp: Brought up 1 node, 2 CPUs
+[    4.234165] kernel: smpboot: Total of 2 processors activated (10804.00 BogoMIPS)
+[    4.234172] kernel: Memory: 3877432K/4193776K available (21616K kernel code, 2946K rwdata, 16456K rodata, 4784K init, 5508K bss, 310172K reserved, 0K cma-reserved)
+[    4.234180] kernel: devtmpfs: initialized
+[    4.234186] kernel: x86/mm: Memory block size: 128MB
+[    4.234192] kernel: posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    4.234198] kernel: futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    4.234204] kernel: pinctrl core: initialized pinctrl subsystem
+[    4.234210] kernel: PM: RTC time: 18:08:12, date: 2026-12-26
+[    4.234217] kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    4.234223] kernel: DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    4.234229] kernel: DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    4.234235] kernel: DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    4.234242] kernel: audit: initializing netlink subsys (disabled)
+[    4.234248] kernel: audit: type=2000 audit(1798308493.660:1): state=initialized audit_enabled=0 res=1
+[    4.234255] kernel: thermal_sys: Registered thermal governor 'fair_share'
+[    4.234260] kernel: thermal_sys: Registered thermal governor 'bang_bang'
+[    4.234266] kernel: thermal_sys: Registered thermal governor 'step_wise'
+[    4.234272] kernel: thermal_sys: Registered thermal governor 'user_space'
+[    4.234277] kernel: thermal_sys: Registered thermal governor 'power_allocator'
+[    4.234283] kernel: cpuidle: using governor ladder
+[    4.234288] kernel: cpuidle: using governor menu
+[    4.234294] kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    4.234300] kernel: PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+[    4.234306] kernel: PCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry
+[    4.234313] kernel: PCI: Using configuration type 1 for base access
+[    4.234319] kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    4.234325] kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    4.234331] kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    4.234337] kernel: raid6: skipped pq benchmark and selected sse2x4
+[    4.234343] kernel: raid6: using ssse3x2 recovery algorithm
+[    4.234349] kernel: ACPI: Added _OSI(Module Device)
+[    4.234354] kernel: ACPI: Added _OSI(Processor Device)
+[    4.234360] kernel: ACPI: Added _OSI(Processor Aggregator Device)
+[    4.234365] kernel: ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    4.234371] kernel: ACPI: Interpreter enabled
+[    4.234377] kernel: ACPI: PM: (supports S0 S3 S4 S5)
+[    4.234384] kernel: ACPI: Using IOAPIC for interrupt routing
+[    4.234390] kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    4.234396] kernel: PCI: Using E820 reservations for host bridge windows
+[    4.234402] kernel: ACPI: Enabled 2 GPEs in block 00 to 3F
+[    4.234408] kernel: ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    4.234578] kernel: acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    4.234697] kernel: acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+[    4.234808] kernel: acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    4.234815] kernel: PCI host bridge to bus 0000:00
+[    4.235663] kernel: pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    4.235786] kernel: pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    4.235888] kernel: pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    4.236002] kernel: pci_bus 0000:00: root bus resource [mem 0x80000000-0xafffffff window]
+[    4.236133] kernel: pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    4.236253] kernel: pci_bus 0000:00: root bus resource [mem 0x180000000-0x97fffffff window]
+[    4.236356] kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+[    4.236479] kernel: pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    4.236593] kernel: pci 0000:00:01.0: [1af4:1050] type 00 class 0x030000 conventional PCI endpoint
+[    4.239767] kernel: pci 0000:00:01.0: BAR 0 [mem 0xfe000000-0xfe7fffff pref]
+[    4.240283] kernel: pci 0000:00:01.0: BAR 2 [mem 0x180000000-0x180003fff 64bit pref]
+[    4.240413] kernel: pci 0000:00:01.0: BAR 4 [mem 0xfebf8000-0xfebf8fff]
+[    4.240523] kernel: pci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+[    4.240632] kernel: pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    4.243095] kernel: pci 0000:00:02.0: [1af4:1052] type 00 class 0x090000 conventional PCI endpoint
+[    4.243259] kernel: pci 0000:00:02.0: BAR 1 [mem 0xfebf9000-0xfebf9fff]
+[    4.243413] kernel: pci 0000:00:02.0: BAR 4 [mem 0x180004000-0x180007fff 64bit pref]
+[    4.243531] kernel: pci 0000:00:03.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
+[    4.243640] kernel: pci 0000:00:03.0: BAR 0 [mem 0xfebf0000-0xfebf3fff 64bit]
+[    4.243747] kernel: pci 0000:00:03.0: enabling Extended Tags
+[    4.243857] kernel: pci 0000:00:04.0: [8086:2668] type 00 class 0x040300 conventional PCI endpoint
+[    4.243980] kernel: pci 0000:00:04.0: BAR 0 [mem 0xfebf4000-0xfebf7fff]
+[    4.244098] kernel: pci 0000:00:05.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+[    4.244245] kernel: pci 0000:00:05.0: BAR 0 [io  0xc000-0xc03f]
+[    4.244356] kernel: pci 0000:00:05.0: BAR 1 [mem 0xfebfa000-0xfebfafff]
+[    4.244462] kernel: pci 0000:00:05.0: BAR 4 [mem 0x180008000-0x18000bfff 64bit pref]
+[    4.244572] kernel: pci 0000:00:06.0: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    4.244679] kernel: pci 0000:00:06.0: BAR 4 [io  0xc080-0xc09f]
+[    4.244785] kernel: pci 0000:00:06.0: BAR 5 [mem 0xfebfb000-0xfebfbfff]
+[    4.244898] kernel: pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    4.245007] kernel: pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    4.245153] kernel: pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    4.245271] kernel: pci 0000:00:1f.2: BAR 4 [io  0xc0a0-0xc0bf]
+[    4.245379] kernel: pci 0000:00:1f.2: BAR 5 [mem 0xfebfc000-0xfebfcfff]
+[    4.245487] kernel: pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    4.245594] kernel: pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+[    4.245603] kernel: ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    4.245609] kernel: ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    4.245616] kernel: ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    4.245622] kernel: ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    4.245628] kernel: ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    4.245634] kernel: ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    4.245641] kernel: ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    4.245647] kernel: ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    4.245654] kernel: ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    4.245660] kernel: ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    4.245667] kernel: ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    4.245673] kernel: ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    4.245679] kernel: ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    4.245685] kernel: ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    4.245691] kernel: ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    4.245698] kernel: ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    4.245704] kernel: iommu: Default domain type: Translated
+[    4.245712] kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+[    4.245718] kernel: SCSI subsystem initialized
+[    4.245724] kernel: libata version 3.00 loaded.
+[    4.245730] kernel: ACPI: bus type USB registered
+[    4.245736] kernel: usbcore: registered new interface driver usbfs
+[    4.245742] kernel: usbcore: registered new interface driver hub
+[    4.245748] kernel: usbcore: registered new device driver usb
+[    4.245754] kernel: EDAC MC: Ver: 3.0.0
+[    4.245760] kernel: NetLabel: Initializing
+[    4.245766] kernel: NetLabel:  domain hash size = 128
+[    4.245772] kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    4.245778] kernel: NetLabel:  unlabeled traffic allowed by default
+[    4.245783] kernel: mctp: management component transport protocol core
+[    4.245789] kernel: NET: Registered PF_MCTP protocol family
+[    4.245795] kernel: PCI: Using ACPI for IRQ routing
+[    4.245803] kernel: PCI: pci_cache_line_size set to 64 bytes
+[    4.245809] kernel: e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    4.245815] kernel: e820: reserve RAM buffer [mem 0x7ffde000-0x7fffffff]
+[    4.245923] kernel: pci 0000:00:01.0: vgaarb: setting as boot VGA device
+[    4.247192] kernel: pci 0000:00:01.0: vgaarb: bridge control possible
+[    4.247408] kernel: pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    4.247418] kernel: vgaarb: loaded
+[    4.247424] kernel: hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    4.247430] kernel: hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    4.247437] kernel: clocksource: Switched to clocksource kvm-clock
+[    4.247443] kernel: pnp: PnP ACPI init
+[    4.247570] kernel: system 00:03: [mem 0xb0000000-0xbfffffff window] has been reserved
+[    4.247579] kernel: pnp: PnP ACPI: found 4 devices
+[    4.247585] kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    4.247591] kernel: NET: Registered PF_INET protocol family
+[    4.247597] kernel: IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    4.247604] kernel: tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    4.247610] kernel: TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    4.247617] kernel: TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    4.247623] kernel: TCP: Hash tables configured (established 32768 bind 32768)
+[    4.247631] kernel: MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    4.247637] kernel: UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    4.247643] kernel: UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    4.247650] kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    4.247656] kernel: NET: Registered PF_XDP protocol family
+[    4.247765] kernel: pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    4.247870] kernel: pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    4.247989] kernel: pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    4.248101] kernel: pci_bus 0000:00: resource 7 [mem 0x80000000-0xafffffff window]
+[    4.248246] kernel: pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+[    4.248352] kernel: pci_bus 0000:00: resource 9 [mem 0x180000000-0x97fffffff window]
+[    4.248361] kernel: ACPI: \_SB_.GSIH: Enabled at IRQ 23
+[    4.248368] kernel: PCI: CLS 0 bytes, default 64
+[    4.248374] kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    4.248380] kernel: software IO TLB: mapped [mem 0x000000007555d000-0x000000007955d000] (64MB)
+[    4.248386] kernel: Trying to unpack rootfs image as initramfs...
+[    4.248393] kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x26eb3e3cc63, max_idle_ns: 440795236593 ns
+[    4.248402] kernel: Initialise system trusted keyrings
+[    4.248411] kernel: Key type blacklist registered
+[    4.248418] kernel: workingset: timestamp_bits=36 max_order=20 bucket_order=0
+[    4.248426] kernel: fuse: init (API version 7.45)
+[    4.248434] kernel: integrity: Platform Keyring initialized
+[    4.248442] kernel: integrity: Machine keyring initialized
+[    4.248448] kernel: xor: automatically using best checksumming function   avx       
+[    4.248454] kernel: Key type asymmetric registered
+[    4.248460] kernel: Asymmetric key parser 'x509' registered
+[    4.248468] kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    4.248475] kernel: io scheduler mq-deadline registered
+[    4.248482] kernel: io scheduler kyber registered
+[    4.248488] kernel: io scheduler bfq registered
+[    4.248494] kernel: ledtrig-cpu: registered to indicate activity on CPUs
+[    4.248500] kernel: input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    4.248506] kernel: ACPI: button: Power Button [PWRF]
+[    4.248512] kernel: ACPI: \_SB_.GSIF: Enabled at IRQ 21
+[    4.248518] kernel: ACPI: \_SB_.GSIG: Enabled at IRQ 22
+[    4.248526] kernel: Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    4.248533] kernel: 00:02: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    4.248539] kernel: Non-volatile memory driver v1.3
+[    4.248545] kernel: Linux agpgart interface v0.103
+[    4.248551] kernel: ACPI: bus type drm_connector registered
+[    4.248676] kernel: ahci 0000:00:06.0: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    4.248789] kernel: ahci 0000:00:06.0: 6/6 ports implemented (port mask 0x3f)
+[    4.248901] kernel: ahci 0000:00:06.0: flags: 64bit ncq only 
+[    4.249031] kernel: scsi host0: ahci
+[    4.249190] kernel: scsi host1: ahci
+[    4.249330] kernel: scsi host2: ahci
+[    4.249453] kernel: scsi host3: ahci
+[    4.249577] kernel: scsi host4: ahci
+[    4.249697] kernel: scsi host5: ahci
+[    4.249705] kernel: ata1: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb100 irq 26 lpm-pol 1
+[    4.249711] kernel: ata2: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb180 irq 26 lpm-pol 1
+[    4.249718] kernel: ata3: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb200 irq 26 lpm-pol 1
+[    4.249724] kernel: ata4: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb280 irq 26 lpm-pol 1
+[    4.249730] kernel: ata5: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb300 irq 26 lpm-pol 1
+[    4.249738] kernel: ata6: SATA max UDMA/133 abar m4096@0xfebfb000 port 0xfebfb380 irq 26 lpm-pol 1
+[    4.249744] kernel: ACPI: \_SB_.GSIA: Enabled at IRQ 16
+[    4.249859] kernel: ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    4.249971] kernel: ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+[    4.250149] kernel: ahci 0000:00:1f.2: flags: 64bit ncq only 
+[    4.250299] kernel: scsi host6: ahci
+[    4.250634] kernel: scsi host7: ahci
+[    4.252251] kernel: scsi host8: ahci
+[    4.252409] kernel: scsi host9: ahci
+[    4.252534] kernel: scsi host10: ahci
+[    4.252658] kernel: scsi host11: ahci
+[    4.252666] kernel: ata7: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc100 irq 27 lpm-pol 1
+[    4.252673] kernel: ata8: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc180 irq 27 lpm-pol 1
+[    4.252683] kernel: ata9: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc200 irq 27 lpm-pol 1
+[    4.252690] kernel: ata10: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc280 irq 27 lpm-pol 1
+[    4.252697] kernel: ata11: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc300 irq 27 lpm-pol 1
+[    4.252703] kernel: ata12: SATA max UDMA/133 abar m4096@0xfebfc000 port 0xfebfc380 irq 27 lpm-pol 1
+[    4.252827] kernel: xhci_hcd 0000:00:03.0: xHCI Host Controller
+[    4.252941] kernel: xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 1
+[    4.253051] kernel: xhci_hcd 0000:00:03.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+[    4.253192] kernel: xhci_hcd 0000:00:03.0: xHCI Host Controller
+[    4.253308] kernel: xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 2
+[    4.255788] kernel: xhci_hcd 0000:00:03.0: Host supports USB 3.0 SuperSpeed
+[    4.255910] kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.18
+[    4.256027] kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.256153] kernel: usb usb1: Product: xHCI Host Controller
+[    4.256254] kernel: usb usb1: Manufacturer: Linux 6.18.70-1-lts xhci-hcd
+[    4.256345] kernel: usb usb1: SerialNumber: 0000:00:03.0
+[    4.256475] kernel: hub 1-0:1.0: USB hub found
+[    4.259296] kernel: hub 1-0:1.0: 4 ports detected
+[    4.259440] kernel: usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    4.259546] kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.18
+[    4.259642] kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.259735] kernel: usb usb2: Product: xHCI Host Controller
+[    4.259829] kernel: usb usb2: Manufacturer: Linux 6.18.70-1-lts xhci-hcd
+[    4.259919] kernel: usb usb2: SerialNumber: 0000:00:03.0
+[    4.260162] kernel: hub 2-0:1.0: USB hub found
+[    4.260299] kernel: hub 2-0:1.0: 4 ports detected
+[    4.260310] kernel: usbcore: registered new interface driver usbserial_generic
+[    4.260317] kernel: usbserial: USB Serial support registered for generic
+[    4.260323] kernel: i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    4.260330] kernel: serio: i8042 KBD port at 0x60,0x64 irq 1
+[    4.260336] kernel: serio: i8042 AUX port at 0x60,0x64 irq 12
+[    4.260461] kernel: rtc_cmos PNP0B00:00: RTC can wake from S4
+[    4.260576] kernel: rtc_cmos PNP0B00:00: registered as rtc0
+[    4.260692] kernel: rtc_cmos PNP0B00:00: setting system clock to 2026-12-26T18:08:14 UTC (1798308494)
+[    4.260805] kernel: rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    4.260812] kernel: intel_pstate: CPU model not supported
+[    4.260819] kernel: hid: raw HID events driver (C) Jiri Kosina
+[    4.260825] kernel: usbcore: registered new interface driver usbhid
+[    4.260832] kernel: usbhid: USB HID core driver
+[    4.260838] kernel: rust_binder: Loaded Rust Binder.
+[    4.260844] kernel: drop_monitor: Initializing network drop monitor service
+[    4.260851] kernel: NET: Registered PF_INET6 protocol family
+[    4.260859] kernel: input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    4.260866] kernel: Segment Routing with IPv6
+[    4.260872] kernel: RPL Segment Routing with IPv6
+[    4.260878] kernel: In-situ OAM (IOAM) with IPv6
+[    4.260884] kernel: NET: Registered PF_PACKET protocol family
+[    4.260890] kernel: IPI shorthand broadcast: enabled
+[    4.260897] kernel: sched_clock: Marking stable (1273342793, 39902850)->(1317042169, -3796526)
+[    4.260903] kernel: registered taskstats version 1
+[    4.260910] kernel: Loading compiled-in X.509 certificates
+[    4.260918] kernel: Freeing initrd memory: 109060K
+[    4.260924] kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 67aa8fb69b4a5500c091d070614f776e5f568186'
+[    4.260930] kernel: zswap: loaded using pool zstd
+[    4.260936] kernel: Demotion targets for Node 0: null
+[    4.260943] kernel: Key type .fscrypt registered
+[    4.260949] kernel: Key type fscrypt-provisioning registered
+[    4.260955] kernel: Btrfs loaded, zoned=yes, fsverity=yes
+[    4.260961] kernel: Key type big_key registered
+[    4.260968] kernel: PM:   Magic number: 6:965:140
+[    4.260975] kernel: RAS: Correctable Errors collector initialized.
+[    4.260981] kernel: clk: Disabling unused clocks
+[    4.260987] kernel: PM: genpd: Disabling unused power domains
+[    4.260993] kernel: ata4: SATA link down (SStatus 0 SControl 300)
+[    4.261000] kernel: ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    4.261006] kernel: ata1.00: ATA-7: TV-TEST-DISK, 2.5+, max UDMA/100
+[    4.261012] kernel: ata1.00: 1048576000 sectors, multi 16: LBA48 NCQ (depth 32)
+[    4.261020] kernel: ata1.00: applying bridge limits
+[    4.261028] kernel: ata1.00: configured for UDMA/100
+[    4.261034] kernel: ata6: SATA link down (SStatus 0 SControl 300)
+[    4.261040] kernel: ata5: SATA link down (SStatus 0 SControl 300)
+[    4.261047] kernel: ata2: SATA link down (SStatus 0 SControl 300)
+[    4.261053] kernel: ata12: SATA link down (SStatus 0 SControl 300)
+[    4.261222] kernel: scsi 0:0:0:0: Direct-Access     ATA      TV-TEST-DISK     2.5+ PQ: 0 ANSI: 5
+[    4.261232] kernel: ata3: SATA link down (SStatus 0 SControl 300)
+[    4.261370] kernel: sd 0:0:0:0: [sda] 1048576000 512-byte logical blocks: (537 GB/500 GiB)
+[    4.261506] kernel: sd 0:0:0:0: [sda] Write Protect is off
+[    4.261639] kernel: sd 0:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    4.261782] kernel: sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    4.261918] kernel: sd 0:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+[    4.261925] kernel: ata9: SATA link down (SStatus 0 SControl 300)
+[    4.261932] kernel: ata8: SATA link down (SStatus 0 SControl 300)
+[    4.261938] kernel: ata10: SATA link down (SStatus 0 SControl 300)
+[    4.261945] kernel: ata7: SATA link down (SStatus 0 SControl 300)
+[    4.261953] kernel: ata11: SATA link down (SStatus 0 SControl 300)
+[    4.262085] kernel: usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[    4.262249] kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+[    4.262360] kernel: usb 2-1: New USB device found, idVendor=46f4, idProduct=0001, bcdDevice= 0.00
+[    4.262461] kernel: usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    4.262560] kernel: usb 2-1: Product: QEMU USB HARDDRIVE
+[    4.262659] kernel: usb 2-1: Manufacturer: QEMU
+[    4.262757] kernel: usb 2-1: SerialNumber: 1-0000:00:03.0-1
+[    4.262767] kernel: Freeing unused decrypted memory: 2028K
+[    4.262773] kernel: Freeing unused kernel image (initmem) memory: 4784K
+[    4.262780] kernel: Write protecting the kernel read-only data: 40960k
+[    4.262786] kernel: Freeing unused kernel image (text/rodata gap) memory: 908K
+[    4.262793] kernel: Freeing unused kernel image (rodata/data gap) memory: 1976K
+[    4.262799] kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    4.262806] kernel: rodata_test: all tests were successful
+[    4.262812] kernel: x86/mm: Checking user space page tables
+[    4.262820] kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    4.262826] kernel: Run /init as init process
+[    4.262832] kernel:   with arguments:
+[    4.262838] kernel:     /init
+[    4.262845] kernel:     splash
+[    4.262851] kernel:   with environment:
+[    4.262857] kernel:     HOME=/
+[    4.262863] kernel:     TERM=linux
+[    4.262870] kernel:     archisobasedir=arch
+[    4.262876] kernel:     archisosearchuuid=2026-12-26-17-56-53-00
+[    4.262883] kernel:     copytoram=n
+[    4.262889] kernel:     cow_spacesize=50%
+[    4.263007] kernel: lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[    4.263015] kernel: input: QEMU Virtio Keyboard as /devices/pci0000:00/0000:00:02.0/virtio1/input/input3
+[    4.263022] kernel: [drm] pci: virtio-vga detected at 0000:00:01.0
+[    4.263160] kernel: virtio-pci 0000:00:01.0: vgaarb: deactivate vga console
+[    4.263303] kernel: usb-storage 2-1:1.0: USB Mass Storage device detected
+[    4.263312] kernel: Console: switching to colour dummy device 80x25
+[    4.263858] kernel: scsi host12: usb-storage 2-1:1.0
+[    4.263872] kernel: usbcore: registered new interface driver usb-storage
+[    4.263879] kernel: [drm] features: -virgl +edid -resource_blob -host_visible
+[    4.263886] kernel: [drm] features: -context_init
+[    4.263892] kernel: [drm] number of scanouts: 1
+[    4.263898] kernel: [drm] number of cap sets: 0
+[    4.263905] kernel: usbcore: registered new interface driver uas
+[    4.264033] kernel: virtio-pci 0000:00:01.0: [drm] Registered 1 planes with drm panic
+[    4.264041] kernel: [drm] Initialized virtio_gpu 0.1.0 for 0000:00:01.0 on minor 0
+[    4.264050] kernel: fbcon: virtio_gpudrmfb (fb0) is primary device
+[    4.264056] kernel: Console: switching to colour frame buffer device 170x48
+[    4.264195] kernel: virtio-pci 0000:00:01.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    4.264684] kernel: scsi 12:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    4.266961] kernel: sd 12:0:0:0: [sdb] 2567616 512-byte logical blocks: (1.31 GB/1.22 GiB)
+[    4.267154] kernel: sd 12:0:0:0: [sdb] Write Protect is on
+[    4.267321] kernel: sd 12:0:0:0: [sdb] Mode Sense: 63 00 90 08
+[    4.267474] kernel: sd 12:0:0:0: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    4.267485] kernel:  sdb: sdb1 sdb2
+[    4.267633] kernel: sd 12:0:0:0: [sdb] Attached SCSI removable disk
+[    4.267641] kernel: ISO 9660 Extensions: Microsoft Joliet Level 3
+[    4.267648] kernel: ISO 9660 Extensions: RRIP_1991A
+[    4.267654] kernel: loop: module loaded
+[    4.267661] kernel: loop0: detected capacity change from 0 to 2043800
+[    4.267668] kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    4.267674] kernel: overlayfs: "xino" feature enabled using 2 upper inode bits.
+[    4.267681] kernel: NET: Registered PF_VSOCK protocol family
+[    4.267691] systemd[1]: systemd 262.3-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[    4.267699] systemd[1]: Detected virtualization kvm.
+[    4.267707] systemd[1]: Detected architecture x86-64.
+[    4.267714] systemd[1]: Detected first boot.
+[    4.267721] systemd[1]: Received regular credentials: systemd.extra-unit.ctv-test.service, systemd.unit-dropin.basic.target
+[    4.267728] systemd[1]: Acquired 2 regular credentials, 0 untrusted credentials.
+[    4.267735] systemd[1]: Initializing machine ID from random generator.
+[    4.267744] systemd[1]: Hostname set to <caelestia-tv>.
+[    4.267750] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    4.267757] kernel: zram: Added device: zram0
+[    4.267763] systemd[1]: Applying preset policy.
+[    4.267772] systemd[1]: Created symlink '/etc/systemd/system/multi-user.target.wants/machines.target' → '/usr/lib/systemd/system/machines.target'.
+[    4.267779] systemd[1]: Created symlink '/etc/systemd/system/ctrl-alt-del.target' → '/usr/lib/systemd/system/reboot.target'.
+[    4.267786] systemd[1]: Created symlink '/etc/systemd/system/multi-user.target.wants/remote-cryptsetup.target' → '/usr/lib/systemd/system/remote-cryptsetup.target'.
+[    4.267793] systemd[1]: Created symlink '/etc/systemd/system/multi-user.target.wants/remote-integritysetup.target' → '/usr/lib/systemd/system/remote-integritysetup.target'.
+[    4.267803] systemd[1]: Created symlink '/etc/systemd/system/multi-user.target.wants/remote-veritysetup.target' → '/usr/lib/systemd/system/remote-veritysetup.target'.
+[    4.267810] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-boot-clear-sysfail.service' → '/usr/lib/systemd/system/systemd-boot-clear-sysfail.service'.
+[    4.267817] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-boot-update.service' → '/usr/lib/systemd/system/systemd-boot-update.service'.
+[    4.267824] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-confext.service' → '/usr/lib/systemd/system/systemd-confext.service'.
+[    4.267831] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-coredumpd.service' → '/usr/lib/systemd/system/systemd-coredumpd.service'.
+[    4.267838] systemd[1]: Created symlink '/etc/systemd/system/systemd-homed.service.wants/systemd-homed-activate.service' → '/usr/lib/systemd/system/systemd-homed-activate.service'.
+[    4.267847] systemd[1]: Created symlink '/etc/systemd/system/dbus-org.freedesktop.home1.service' → '/usr/lib/systemd/system/systemd-homed.service'.
+[    4.267854] systemd[1]: Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-homed.service' → '/usr/lib/systemd/system/systemd-homed.service'.
+[    4.267861] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-journalctl-metrics.socket' → '/usr/lib/systemd/system/systemd-journalctl-metrics.socket'.
+[    4.267868] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-journald-audit.socket' → '/usr/lib/systemd/system/systemd-journald-audit.socket'.
+[    4.267875] systemd[1]: Created symlink '/etc/systemd/system/systemd-journald.service.wants/systemd-journald-audit.socket' → '/usr/lib/systemd/system/systemd-journald-audit.socket'.
+[    4.267882] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-mountfsd.socket' → '/usr/lib/systemd/system/systemd-mountfsd.socket'.
+[    4.267889] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-network-generator.service' → '/usr/lib/systemd/system/systemd-network-generator.service'.
+[    4.267896] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-nsresourced.socket' → '/usr/lib/systemd/system/systemd-nsresourced.socket'.
+[    4.267905] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pstore.service' → '/usr/lib/systemd/system/systemd-pstore.service'.
+[    4.267912] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-basic.socket' → '/usr/lib/systemd/system/systemd-report-basic.socket'.
+[    4.267919] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-cgroup.socket' → '/usr/lib/systemd/system/systemd-report-cgroup.socket'.
+[    4.267926] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-files.socket' → '/usr/lib/systemd/system/systemd-report-files.socket'.
+[    4.267933] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-sign-plain.socket' → '/usr/lib/systemd/system/systemd-report-sign-plain.socket'.
+[    4.267941] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-sign-tpm2.socket' → '/usr/lib/systemd/system/systemd-report-sign-tpm2.socket'.
+[    4.267961] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report-sign-tsm.socket' → '/usr/lib/systemd/system/systemd-report-sign-tsm.socket'.
+[    4.267970] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-report.socket' → '/usr/lib/systemd/system/systemd-report.socket'.
+[    4.267978] systemd[1]: Created symlink '/etc/systemd/system/dbus-org.freedesktop.resolve1.service' → '/usr/lib/systemd/system/systemd-resolved.service'.
+[    4.267985] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-resolved.service' → '/usr/lib/systemd/system/systemd-resolved.service'.
+[    4.267992] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-resolved-varlink.socket' → '/usr/lib/systemd/system/systemd-resolved-varlink.socket'.
+[    4.267999] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-resolved-monitor.socket' → '/usr/lib/systemd/system/systemd-resolved-monitor.socket'.
+[    4.268007] systemd[1]: Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-sysext.service' → '/usr/lib/systemd/system/systemd-sysext.service'.
+[    4.268016] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-bootctl.socket' → '/usr/lib/systemd/system/systemd-sysupdate-notify-bootctl.socket'.
+[    4.268023] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-pcrlock.socket' → '/usr/lib/systemd/system/systemd-sysupdate-notify-pcrlock.socket'.
+[    4.268030] systemd[1]: Created symlink '/etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-sysext.socket' → '/usr/lib/systemd/system/systemd-sysupdate-notify-sysext.socket'.
+[    4.268038] systemd[1]: Created symlink '/etc/systemd/system/factory-reset.target.wants/systemd-tpm2-clear.service' → '/usr/lib/systemd/system/systemd-tpm2-clear.service'.
+[    4.268045] systemd[1]: Populated /etc with preset unit settings.
+[    4.268052] systemd[1]: Queued start job for default target Graphical Interface.
+[    4.268059] systemd[1]: Created slice Slice /system/dirmngr.
+[    4.268067] systemd[1]: Created slice Slice /system/getty.
+[    4.268074] systemd[1]: Created slice Slice /system/gpg-agent.
+[    4.268081] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[    4.268088] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[    4.268094] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[    4.268101] systemd[1]: Created slice Slice /system/keyboxd.
+[    4.268133] systemd[1]: Created slice Slice /system/modprobe.
+[    4.268142] systemd[1]: Created slice Slice /system/systemd-zram-setup.
+[    4.268150] systemd[1]: Created slice User and Session Slice.
+[    4.268160] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    4.268167] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    4.268174] systemd[1]: Expecting device /dev/zram0...
+[    4.268181] systemd[1]: Reached target Local dm-clone Devices.
+[    4.268188] systemd[1]: Reached target Login Prompts.
+[    4.268196] systemd[1]: Reached target Image Downloads.
+[    4.268203] systemd[1]: Reached target Local Integrity Protected Volumes.
+[    4.268209] systemd[1]: Reached target Remote Encrypted Volumes.
+[    4.268216] systemd[1]: Reached target Remote File Systems.
+[    4.268224] systemd[1]: Reached target Remote Integrity Protected Volumes.
+[    4.268231] systemd[1]: Reached target Remote Verity Protected Volumes.
+[    4.268238] systemd[1]: Reached target Slice Units.
+[    4.268245] systemd[1]: Reached target Local Verity Protected Volumes.
+[    4.268251] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[    4.268258] systemd[1]: Listening on Query the User Interactively for a Password.
+[    4.268265] systemd[1]: Listening on Process Core Dump Socket.
+[    4.268271] systemd[1]: Listening on Credential Encryption/Decryption.
+[    4.268278] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[    4.268286] systemd[1]: Listening on Factory Reset Management.
+[    4.268293] systemd[1]: Listening on Hostname Service Socket.
+[    4.268300] systemd[1]: Listening on Journal Audit Socket.
+[    4.268306] systemd[1]: Listening on Journal Socket (/dev/log).
+[    4.268313] systemd[1]: Listening on Journal Sockets.
+[    4.268320] systemd[1]: Listening on DDI File System Mounter Socket.
+[    4.268326] systemd[1]: Listening on Console Output Muting Service Socket.
+[    4.268333] systemd[1]: Listening on Namespace Resource Manager Socket.
+[    4.268341] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268348] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.268355] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[    4.268361] systemd[1]: Listening on Report System Basic Metrics Socket.
+[    4.268368] systemd[1]: Listening on CGroup Report Varlink Socket.
+[    4.268375] systemd[1]: Listening on Report Files Metrics Socket.
+[    4.268381] systemd[1]: Listening on Report Signing Socket (Local Software Key).
+[    4.268388] systemd[1]: Report Signing Socket (TPM2) skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.268395] systemd[1]: Report Signing Socket (configfs-tsm) skipped, unmet condition check ConditionSecurity=cvm
+[    4.268406] systemd[1]: Listening on System Report Socket.
+[    4.268414] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[    4.268423] systemd[1]: Listening on Resolve Service Varlink Socket.
+[    4.268433] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[    4.268441] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[    4.268447] systemd[1]: Listening on System Install Tool.
+[    4.268454] systemd[1]: Recompute TPM PCR Policy on Completed System Update skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.268461] systemd[1]: Listening on System Updates.
+[    4.268467] systemd[1]: Listening on udev Kernel Socket.
+[    4.268476] systemd[1]: Listening on udev Varlink Socket.
+[    4.268482] systemd[1]: Listening on User Database Manager Socket.
+[    4.268489] systemd[1]: Mounting Huge Pages File System...
+[    4.268496] systemd[1]: Mounting POSIX Message Queue File System...
+[    4.268502] systemd[1]: Mounting Kernel Debug File System...
+[    4.268509] systemd[1]: Mounting Kernel Trace File System...
+[    4.268516] systemd[1]: Starting Create List of Static Device Nodes...
+[    4.268523] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    4.268531] systemd[1]: Mounting Kernel Configuration File System...
+[    4.268538] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    4.268544] systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    4.268551] systemd[1]: Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[    4.268558] systemd[1]: Mounting FUSE Control File System...
+[    4.268565] systemd[1]: Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[    4.268572] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.268579] systemd[1]: Starting Journal Service...
+[    4.268587] systemd[1]: Starting Load Kernel Modules...
+[    4.268595] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[    4.268601] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268610] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268617] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    4.268623] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268630] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    4.268637] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268644] systemd[1]: Starting Load udev Rules from Credentials...
+[    4.268651] systemd[1]: Starting Coldplug All udev Devices...
+[    4.268657] systemd[1]: Starting Virtual Console Setup...
+[    4.268665] systemd[1]: Mounted Huge Pages File System.
+[    4.268672] systemd[1]: Mounted POSIX Message Queue File System.
+[    4.268678] systemd[1]: Mounted Kernel Debug File System.
+[    4.268685] systemd[1]: Mounted Kernel Trace File System.
+[    4.268691] systemd[1]: Finished Create List of Static Device Nodes.
+[    4.268698] systemd[1]: Mounted Kernel Configuration File System.
+[    4.268705] systemd[1]: Mounted FUSE Control File System.
+[    4.268711] systemd[1]: Finished Load Kernel Modules.
+[    4.268718] systemd[1]: Finished Remount Root and Kernel File Systems.
+[    4.268726] systemd[1]: Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    4.268734] systemd[1]: Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    4.268741] systemd[1]: Starting Load/Save OS Random Seed...
+[    4.268764] systemd-journald[402]: Collecting audit messages is enabled.
+[    4.268779] systemd[1]: Starting Apply Kernel Variables...
+[    4.268788] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[    4.268795] systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    4.268802] systemd[1]: Finished Generate Network Units from Kernel Command Line.
+[    4.268809] kernel: audit: type=1130 audit(1798308497.463:2): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-network-generator comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.268816] systemd[1]: Finished Load udev Rules from Credentials.
+[    4.268822] systemd[1]: Finished Virtual Console Setup.
+[    4.268829] kernel: audit: type=1130 audit(1798308497.469:3): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.268836] kernel: audit: type=1130 audit(1798308497.473:4): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.268844] systemd[1]: Reached target Preparation for Network.
+[    4.268851] systemd[1]: Finished Load/Save OS Random Seed.
+[    4.268858] kernel: audit: type=1130 audit(1798308497.476:5): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.268864] systemd[1]: Reached target First Boot Complete.
+[    4.268871] systemd[1]: Finished Apply Kernel Variables.
+[    4.268877] kernel: audit: type=1130 audit(1798308497.479:6): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.268887] systemd-journald[402]: Journal started
+[    4.268903] systemd-journald[402]: Runtime Journal (/run/log/journal/06624f51e19443c2b39f95913328327f) is 3.7M, max 30M, 26.2M free.
+[    4.234901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-network-generator comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.240900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.244900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.247901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.250901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.207135] systemd-modules-load[403]: Inserted module 'crypto_user'
+[    4.264900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.222383] systemd-vconsole-setup[409]: All allocated virtual consoles are busy, will not configure key mapping and font.
+[    4.270166] systemd[1]: Starting Flush Journal to Persistent Storage...
+[    4.274455] systemd[1]: Started Journal Service.
+[    4.274501] kernel: audit: type=1130 audit(1798308497.493:7): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.279748] systemd[1]: Load Kernel Module overlay skipped, unmet condition check ConditionKernelModuleLoaded=!overlay
+[    4.283968] systemd[1]: Starting Load Kernel Module tun...
+[    4.280900] audit: BPF prog-id=25 op=LOAD
+[    4.280900] audit: BPF prog-id=26 op=LOAD
+[    4.280900] audit: BPF prog-id=27 op=LOAD
+[    4.286223] systemd[1]: Starting User Database Manager...
+[    4.286702] kernel: audit: type=1334 audit(1798308497.509:8): prog-id=25 op=LOAD
+[    4.286735] kernel: audit: type=1334 audit(1798308497.509:9): prog-id=26 op=LOAD
+[    4.286744] kernel: audit: type=1334 audit(1798308497.509:10): prog-id=27 op=LOAD
+[    4.293438] systemd-journald[402]: Time spent on flushing to /var/log/journal/06624f51e19443c2b39f95913328327f is 7.761ms for 696 entries.
+[    4.293438] systemd-journald[402]: System Journal (/var/log/journal/06624f51e19443c2b39f95913328327f) is 8M, max 100M, 92M free.
+[    4.304900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journal-flush comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.307625] systemd-journald[402]: Received client request to flush runtime journal.
+[    4.307403] systemd[1]: Finished Flush Journal to Persistent Storage.
+[    4.313424] kernel: tun: Universal TUN/TAP device driver, 1.6
+[    4.310900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.310900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.310901] audit: BPF prog-id=28 op=LOAD
+[    4.310901] audit: BPF prog-id=29 op=LOAD
+[    4.310900] audit: BPF prog-id=30 op=LOAD
+[    4.314352] systemd[1]: modprobe@tun.service: Deactivated successfully.
+[    4.314478] systemd[1]: Finished Load Kernel Module tun.
+[    4.315908] systemd[1]: Starting Namespace Resource Manager...
+[    4.326874] systemd[1]: Started User Database Manager.
+[    4.324901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdbd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.347901] audit: BPF prog-id=31 op=LOAD
+[    4.347901] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=13 a0=5 a1=7ffd17122a60 a2=94 a3=7f015f0fc69e items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.347900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.347900] audit: BPF prog-id=31 op=UNLOAD
+[    4.347901] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=d a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.347900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.347900] audit: BPF prog-id=32 op=LOAD
+[    4.347900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=13 a0=5 a1=7ffd17122a70 a2=a8 a3=2 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.347900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.347900] audit: BPF prog-id=32 op=UNLOAD
+[    4.347901] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=d a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.347900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364901] audit: BPF prog-id=33 op=LOAD
+[    4.364900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=42 a0=5 a1=7ffd17122700 a2=94 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364901] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364900] audit: BPF prog-id=33 op=UNLOAD
+[    4.364901] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=2a a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364901] audit: BPF prog-id=34 op=LOAD
+[    4.364901] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=42 a0=5 a1=7ffd17122830 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364900] audit: BPF prog-id=34 op=UNLOAD
+[    4.364900] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=2a a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364900] audit: BPF prog-id=35 op=LOAD
+[    4.364900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=42 a0=5 a1=7ffd17122960 a2=a8 a3=6 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.364901] audit: BPF prog-id=35 op=UNLOAD
+[    4.364900] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=2a a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.364900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.367901] audit: BPF prog-id=36 op=LOAD
+[    4.367901] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=42 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.367900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.383242] systemd[1]: Finished Coldplug All udev Devices.
+[    4.377900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.374901] audit: BPF prog-id=37 op=LOAD
+[    4.374900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=43 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.374900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.520900] audit: BPF prog-id=38 op=LOAD
+[    4.520900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=44 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.520901] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.664901] audit: BPF prog-id=39 op=LOAD
+[    4.664900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=45 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.664901] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.807901] audit: BPF prog-id=40 op=LOAD
+[    4.807900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=46 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.807900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    4.951901] audit: BPF prog-id=41 op=LOAD
+[    4.951900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=47 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    4.951900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.097901] audit: BPF prog-id=42 op=LOAD
+[    5.097900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=48 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.097901] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.246695] kernel: kauditd_printk_skb: 56 callbacks suppressed
+[    5.246717] kernel: audit: type=1334 audit(1798308498.326:35): prog-id=42 op=LOAD
+[    5.246727] kernel: audit: type=1300 audit(1798308498.326:35): arch=c000003e syscall=321 success=yes exit=48 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.246745] kernel: audit: type=1327 audit(1798308498.326:35): proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.241901] audit: BPF prog-id=43 op=LOAD
+[    5.241900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=49 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.241900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.396700] kernel: audit: type=1334 audit(1798308498.470:36): prog-id=43 op=LOAD
+[    5.396731] kernel: audit: type=1300 audit(1798308498.470:36): arch=c000003e syscall=321 success=yes exit=49 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.396742] kernel: audit: type=1327 audit(1798308498.470:36): proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.390901] audit: BPF prog-id=44 op=LOAD
+[    5.390900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=50 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.390900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.543377] kernel: audit: type=1334 audit(1798308498.619:37): prog-id=44 op=LOAD
+[    5.543403] kernel: audit: type=1300 audit(1798308498.619:37): arch=c000003e syscall=321 success=yes exit=50 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.543414] kernel: audit: type=1327 audit(1798308498.619:37): proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.537901] audit: BPF prog-id=45 op=LOAD
+[    5.537900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=51 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.537900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.664900] audit: BPF prog-id=46 op=LOAD
+[    5.664901] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=52 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.664900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.664900] audit: BPF prog-id=47 op=LOAD
+[    5.664900] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=53 a0=5 a1=7ffd17122a30 a2=a8 a3=7f015f11a0e0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.664900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.670033] kernel: audit: type=1334 audit(1798308498.766:38): prog-id=45 op=LOAD
+[    5.670576] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_chown now attached.
+[    5.671465] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_mkdir now attached.
+[    5.672333] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_mknod now attached.
+[    5.673188] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_symlink now attached.
+[    5.674126] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_link now attached.
+[    5.675736] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_file_open now attached.
+[    5.676616] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_path_rename now attached.
+[    5.677602] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_file_ioctl now attached.
+[    5.678537] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_file_ioctl_compat now attached.
+[    5.679379] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_sb_kern_mount now attached.
+[    5.680219] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_task_fix_setgroups now attached.
+[    5.677900] audit: BPF prog-id=48 op=LOAD
+[    5.681722] systemd-nsresourced[433]: userns-restrict BPF-LSM program userns_restrict_retire_userns_sysctls now attached.
+[    5.677901] audit[433]: SYSCALL arch=c000003e syscall=321 success=yes exit=26 a0=5 a1=7ffd171227c0 a2=a8 a3=2 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.677901] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.677901] audit: BPF prog-id=48 op=UNLOAD
+[    5.677900] audit[433]: SYSCALL arch=c000003e syscall=3 success=yes exit=0 a0=1a a1=0 a2=0 a3=0 items=0 ppid=1 pid=433 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" key=(null)
+[    5.677900] audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-nsresourced"
+[    5.683476] systemd[1]: Started Namespace Resource Manager.
+[    5.680900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-nsresourced comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.708461] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[    5.704900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.710032] systemd[1]: Starting Create System Users...
+[    5.720578] systemd-sysusers[447]: /usr/lib/sysusers.d/caelestia-tv.conf:1: Conflict with earlier configuration for group 'network' in /usr/lib/sysusers.d/arch.conf:13, ignoring line.
+[    5.720900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysusers comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.724328] systemd[1]: Finished Create System Users.
+[    5.727338] systemd[1]: Starting Journal Metrics Report Socket...
+[    5.728570] systemd[1]: Starting Journal Log Access Socket...
+[    5.724900] audit: BPF prog-id=49 op=LOAD
+[    5.729761] systemd[1]: Starting Network Name Resolution...
+[    5.732656] systemd[1]: Starting Create Static Device Nodes in /dev...
+[    5.740126] systemd[1]: Listening on Journal Log Access Socket.
+[    5.740211] systemd[1]: Listening on Journal Metrics Report Socket.
+[    5.761060] systemd-resolved[451]: Positive Trust Anchors:
+[    5.761311] systemd-resolved[451]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[    5.761337] systemd-resolved[451]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[    5.761377] systemd-resolved[451]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[    5.760901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.763418] systemd[1]: Finished Create Static Device Nodes in /dev.
+[    5.764289] systemd[1]: Reached target Preparation for Local File Systems.
+[    5.760900] audit: BPF prog-id=50 op=LOAD
+[    5.760900] audit: BPF prog-id=51 op=LOAD
+[    5.765655] systemd[1]: Repartition Root Disk skipped, no trigger condition checks were met.
+[    5.766441] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[    5.774802] systemd-resolved[451]: Using system hostname 'caelestia-tv'.
+[    5.777220] systemd[1]: Started Network Name Resolution.
+[    5.777372] systemd[1]: Reached target Host and Network Name Lookups.
+[    5.774900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-resolved comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.774900] audit: BPF prog-id=52 op=LOAD
+[    5.778459] systemd[1]: Starting Network Time Synchronization...
+[    5.791676] systemd-udevd[455]: Using default interface naming scheme 'v261'.
+[    5.807900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-timesyncd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.811593] systemd[1]: Started Network Time Synchronization.
+[    5.811758] systemd[1]: Reached target System Time Set.
+[    5.813611] systemd-resolved[451]: Switching to fallback DNS server 9.9.9.9#dns.quad9.net.
+[    5.823616] systemd[1]: Started Rule-based Manager for Device Events and Files.
+[    5.820901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udevd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.826931] systemd[1]: Starting Show Plymouth Boot Screen...
+[    5.869618] systemd[1]: Found device /dev/zram0.
+[    5.872024] systemd[1]: Starting Create swap on /dev/zram0...
+[    5.882062] systemd[1]: Started Show Plymouth Boot Screen.
+[    5.877900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-start comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.884927] systemd[1]: Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    5.885011] systemd[1]: Started Forward Password Requests to Plymouth Directory Watch.
+[    5.885029] systemd[1]: Reached target Local Encrypted Volumes.
+[    5.885042] systemd[1]: Reached target Path Units.
+[    5.886778] kernel: zram0: detected capacity change from 0 to 8003584
+[    5.892794] systemd-makefs[489]: Formatting /dev/zram0 as swap
+[    5.900982] systemd-makefs[489]: /dev/zram0 successfully formatted as swap (label "zram0", uuid d89ecb57-0692-4507-a99b-b486dc3374c3)
+[    5.897901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.902472] systemd[1]: Finished Create swap on /dev/zram0.
+[    5.905996] systemd[1]: Activating swap Compressed Swap on /dev/zram0...
+[    5.945969] systemd[1]: Activated swap Compressed Swap on /dev/zram0.
+[    5.946718] kernel: Adding 4001788k swap on /dev/zram0.  Priority:100 extents:1 across:4001788k SSDsc
+[    5.947470] systemd[1]: Reached target Swaps.
+[    6.083526] kernel: iTCO_vendor_support: vendor-support=0
+[    6.093429] kernel: input: PC Speaker as /devices/platform/pcspkr/input/input4
+[    6.110052] kernel: iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+[    6.115710] kernel: iTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=30 sec (nowayout=0)
+[    6.120031] kernel: i801_smbus 0000:00:1f.3: SMBus using PCI interrupt
+[    6.120275] kernel: i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+[    6.133653] kernel: input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input6
+[    6.136704] kernel: input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input5
+[    6.166750] kernel: mousedev: PS/2 mouse device common for all mice
+[    6.166958] systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[    6.167081] systemd[1]: Stopped Virtual Console Setup.
+[    6.167169] systemd[1]: Stopping Virtual Console Setup...
+[    6.164900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.168720] systemd[1]: Starting Virtual Console Setup...
+[    6.175420] systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[    6.175606] systemd[1]: Stopped Virtual Console Setup.
+[    6.171901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.171901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.179523] systemd[1]: Starting Virtual Console Setup...
+[    6.185476] kernel: ACPI: \_SB_.GSIE: Enabled at IRQ 20
+[    6.194489] systemd-vconsole-setup[504]: All allocated virtual consoles are busy, will not configure key mapping and font.
+[    6.196358] systemd[1]: Finished Virtual Console Setup.
+[    6.191901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.205473] kernel: snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[    6.205681] kernel: snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    6.205802] kernel: snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    6.205916] kernel: snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[    6.206029] kernel: snd_hda_codec_generic hdaudioC0D0:    inputs:
+[    6.206171] kernel: snd_hda_codec_generic hdaudioC0D0:      Line=0x5
+[    6.210083] kernel: RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    6.215885] systemd[1]: Mounting Temporary Directory /tmp...
+[    6.215994] systemd[1]: Virtual Machine and Container Storage (Compatibility) skipped, unmet condition check ConditionPathExists=/var/lib/machines.raw
+[    6.216030] systemd[1]: Reached target Virtual Machines and Containers.
+[    6.216151] systemd[1]: Listening on Disk Image Download Service Socket.
+[    6.216519] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.218344] systemd[1]: Reached target Sound Card.
+[    6.228273] systemd[1]: Mounted Temporary Directory /tmp.
+[    6.228576] systemd[1]: Reached target Local File Systems.
+[    6.230350] systemd[1]: Listening on Boot Loader Control Service Socket.
+[    6.231937] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.233125] systemd[1]: Listening on System Extension Image Management.
+[    6.233170] systemd[1]: Boot Loader UKI Auto-Link on Completed System Update skipped, unmet condition check ConditionFirmware=uefi
+[    6.234394] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.234445] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.234493] systemd[1]: Listening on System Extension and Configuration Refresh on Completed System Update.
+[    6.231900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ctv-test comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.235203] systemd[1]: Started ctv-test.service.
+[    6.237677] systemd[1]: Starting Tell Plymouth To Write Out Runtime Data...
+[    6.238011] systemd[1]: Set Up Additional Binary Formats skipped, no trigger condition checks were met.
+[    6.238039] systemd[1]: Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[    6.238055] systemd[1]: Automatic Boot Loader Update skipped, unmet condition check ConditionFirmware=uefi
+[    6.238305] systemd[1]: Merge System Configuration Images into /etc/ skipped, no trigger condition checks were met.
+[    6.256551] systemd[1]: Starting Save Transient machine-id to Disk...
+[    6.258143] systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+[    6.260177] systemd[1]: Starting Create System Files and Directories...
+[    6.262272] systemd[1]: Starting Load JSON user/group Records from Credentials...
+[    6.260900] audit: BPF prog-id=53 op=LOAD
+[    6.264901] audit: BPF prog-id=54 op=LOAD
+[    6.264900] audit: BPF prog-id=55 op=LOAD
+[    6.270493] systemd[1]: Starting Listen Kernel Core Dump Socket...
+[    6.271791] systemd[1]: Received SIGRTMIN+20 from PID 180 (plymouthd).
+[    6.281630] systemd[1]: etc-machine\x2did.mount: Deactivated successfully.
+[    6.282012] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.277901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.277900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-machine-id-commit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.277900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.282205] systemd[1]: Finished Tell Plymouth To Write Out Runtime Data.
+[    6.282522] systemd[1]: Finished Save Transient machine-id to Disk.
+[    6.282791] systemd[1]: Finished Load JSON user/group Records from Credentials.
+[    6.287175] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.295226] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.329250] systemd[1]: systemd-coredumpd.service: Skipped due to 'exec-condition'.
+[    6.329424] systemd[1]: Condition check resulted in Listen Kernel Core Dump Socket being skipped.
+[    6.324900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-coredumpd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.324900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-coredumpd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.329939] systemd[1]: systemd-coredump-register.service: Bound to unit systemd-coredumpd.service, but unit isn't active.
+[    6.330079] systemd[1]: Dependency failed for Kernel Core Pattern Register.
+[    6.330228] systemd[1]: systemd-coredump-register.service: Job systemd-coredump-register.service/start failed with result 'dependency'.
+[    6.367900] audit: BPF prog-id=53 op=UNLOAD
+[    6.433206] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.433257] systemd-timesyncd[456]: Network configuration changed, trying to establish connection.
+[    6.453019] systemd[1]: Finished Create System Files and Directories.
+[    6.447900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.453471] systemd[1]: Restart if this update doesn't get TV mode on screen skipped, unmet condition check ConditionKernelCommandLine=ctv.try
+[    6.454243] systemd[1]: Starting Rebuild Dynamic Linker Cache...
+[    6.466812] systemd[1]: Starting Rebuild Journal Catalog...
+[    6.468650] systemd[1]: Starting Record System Boot/Shutdown in UTMP...
+[    6.477900] audit[538]: SYSTEM_BOOT pid=538 uid=0 auid=4294967295 ses=4294967295 msg=' comm="update-utmp" exe="/usr/lib/systemd/systemd-update-utmp" hostname=? addr=? terminal=? res=success'
+[    6.485314] systemd[1]: Finished Record System Boot/Shutdown in UTMP.
+[    6.481900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-update-utmp comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.504900] audit[533]: CRED_ACQ pid=533 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    6.508906] runuser[533]: pam_systemd_home(runuser:session): Failed to connect to system bus: No such file or directory
+[    6.504901] audit[533]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffcf50dd2b0 a2=4 a3=0 items=0 ppid=515 pid=533 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[    6.504900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[    6.507900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journal-catalog-update comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.510156] systemd[1]: Finished Rebuild Journal Catalog.
+[    6.511644] runuser[533]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[    6.523299] runuser[533]: pam_systemd(runuser:session): Failed to connect to system bus: No such file or directory
+[    6.521900] audit[533]: USER_START pid=533 uid=0 auid=1000 ses=1 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    7.000734] runuser[533]: pam_unix(runuser:session): session closed for user tv
+[    6.997901] audit[533]: USER_END pid=533 uid=0 auid=1000 ses=1 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    6.997900] audit[533]: CRED_DISP pid=533 uid=0 auid=1000 ses=1 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    7.804901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ldconfig comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.807203] systemd[1]: Finished Rebuild Dynamic Linker Cache.
+[    7.808627] systemd[1]: Starting Update is Completed...
+[    7.825606] systemd[1]: Finished Update is Completed.
+[    7.820900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-update-done comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.825995] systemd[1]: Reached target System Initialization.
+[    7.826216] systemd[1]: Started Refresh existing PGP keys of archlinux-keyring regularly.
+[    7.826303] systemd[1]: Started Discard unused filesystem blocks once a week.
+[    7.826380] systemd[1]: Started Daily verification of password and group files.
+[    7.826437] systemd[1]: Started Daily Cleanup of Temporary Directories.
+[    7.826477] systemd[1]: Reached target Timer Units.
+[    7.826588] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[    7.827008] systemd[1]: GnuPG network certificate management daemon for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.827041] systemd[1]: GnuPG cryptographic agent and passphrase cache (access for web browsers) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.827055] systemd[1]: GnuPG cryptographic agent and passphrase cache (restricted) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.827092] systemd[1]: GnuPG cryptographic agent (ssh-agent emulation) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.827113] systemd[1]: GnuPG cryptographic agent and passphrase cache for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.827129] systemd[1]: GnuPG public key management service for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[    7.824900] audit: BPF prog-id=56 op=LOAD
+[    7.829037] systemd[1]: Listening on Authorization Manager Agent Helper.
+[    7.829172] systemd[1]: Listening on User Login Management Varlink Socket.
+[    7.829242] systemd[1]: Listening on Virtual Machine and Container Registration Service Socket.
+[    7.829263] systemd[1]: Reached target Socket Units.
+[    7.830290] systemd[1]: Starting D-Bus System Message Bus...
+[    7.830362] systemd[1]: TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-os
+[    7.852326] systemd[1]: Started D-Bus System Message Bus.
+[    7.847901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=dbus-broker comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.852597] systemd[1]: Reached target Basic System.
+[    7.853587] systemd[1]: Starting Network Manager...
+[    7.853684] systemd[1]: Bring back the version before the last update skipped, unmet condition check ConditionKernelCommandLine=ctv.rolledback
+[    7.850900] audit: BPF prog-id=57 op=LOAD
+[    7.860106] systemd[1]: Starting Home Area Manager...
+[    7.863099] dbus-broker-launch[546]: Ready
+[    7.864901] audit: BPF prog-id=58 op=LOAD
+[    7.864901] audit: BPF prog-id=59 op=LOAD
+[    7.864900] audit: BPF prog-id=60 op=LOAD
+[    7.870173] systemd[1]: Starting User Login Management...
+[    7.870310] systemd[1]: TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-os
+[    7.886832] systemd-homed[549]: Watching /home.
+[    7.897441] systemd[1]: Started Home Area Manager.
+[    7.894901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-homed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.898987] systemd[1]: Finished Home Area Activation.
+[    7.894900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-homed-activate comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.901294] NetworkManager[548]: <info>  [1798308501.1293] NetworkManager (version 1.58.1-3) is starting... (boot:68572b80-53ae-4b50-8955-eac8332316d6)
+[    7.901319] NetworkManager[548]: <info>  [1798308501.1294] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/20-connectivity.conf
+[    7.906414] NetworkManager[548]: <info>  [1798308501.1345] manager[0x55e45159eca0]: monitoring kernel firmware directory '/lib/firmware'.
+[    7.904901] audit: BPF prog-id=61 op=LOAD
+[    7.904900] audit: BPF prog-id=62 op=LOAD
+[    7.904900] audit: BPF prog-id=63 op=LOAD
+[    7.911322] systemd[1]: Starting Hostname Service...
+[    7.914403] systemd-logind[552]: New seat seat0.
+[    7.916238] systemd-logind[552]: Watching system buttons on /dev/input/event2 (QEMU Virtio Keyboard)
+[    7.916257] systemd-logind[552]: Watching system buttons on /dev/input/event0 (Power Button)
+[    7.916276] systemd-logind[552]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[    7.914900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-logind comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.916970] systemd[1]: Started User Login Management.
+[    7.951315] systemd[1]: Started Hostname Service.
+[    7.947901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.952871] NetworkManager[548]: <info>  [1798308501.1809] hostname: hostname: using hostnamed
+[    7.952889] NetworkManager[548]: <info>  [1798308501.1809] hostname: static hostname changed from (none) to "caelestia-tv"
+[    7.953184] NetworkManager[548]: <info>  [1798308501.1812] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink
+[    7.960207] NetworkManager[548]: <info>  [1798308501.1882] manager[0x55e45159eca0]: rfkill: Wi-Fi hardware radio set enabled
+[    7.960227] NetworkManager[548]: <info>  [1798308501.1883] manager[0x55e45159eca0]: rfkill: WWAN hardware radio set enabled
+[    7.964583] systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[    7.965667] NetworkManager[548]: <info>  [1798308501.1937] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-adsl.so)
+[    7.967605] NetworkManager[548]: <info>  [1798308501.1956] Loaded device plugin: NMBluezManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-bluetooth.so)
+[    7.970650] NetworkManager[548]: <info>  [1798308501.1987] Loaded device plugin: NMOvsFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-ovs.so)
+[    7.978379] NetworkManager[548]: <info>  [1798308501.2064] Loaded device plugin: NMTeamFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-team.so)
+[    7.978686] NetworkManager[548]: <info>  [1798308501.2067] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wifi.so)
+[    7.978902] NetworkManager[548]: <info>  [1798308501.2069] Loaded device plugin: NMWwanFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wwan.so)
+[    7.979121] NetworkManager[548]: <info>  [1798308501.2072] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[    7.979156] NetworkManager[548]: <info>  [1798308501.2072] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[    7.979171] NetworkManager[548]: <info>  [1798308501.2072] manager: Networking is enabled by state file
+[    7.979249] NetworkManager[548]: <info>  [1798308501.2073] settings: Loaded settings plugin: keyfile (internal)
+[    7.981332] NetworkManager[548]: <info>  [1798308501.2094] dhcp: init: Using DHCP client 'internal'
+[    7.981438] NetworkManager[548]: <info>  [1798308501.2095] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[    7.982195] NetworkManager[548]: <info>  [1798308501.2102] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[    7.982373] NetworkManager[548]: <info>  [1798308501.2104] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[    7.982646] NetworkManager[548]: <info>  [1798308501.2107] device (lo): Activation: starting connection 'lo' (e0e2a275-dd37-4c74-ab41-b58c7e9dcb16)
+[    7.982830] systemd[1]: Starting Network Manager Script Dispatcher Service...
+[    7.983454] NetworkManager[548]: <info>  [1798308501.2115] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[    7.983591] systemd[1]: Started Network Manager.
+[    7.980900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    7.983834] systemd[1]: Reached target Network.
+[    7.983923] systemd[1]: Keep settings changed since an update was prepared skipped, unmet condition check ConditionPathExists=!/etc/caelestia-tv/live
+[    7.986357] systemd[1]: Starting Permit User Sessions...
+[    7.986878] NetworkManager[548]: <info>  [1798308501.2149] ovsdb: disconnected from ovsdb
+[    7.986977] NetworkManager[548]: <info>  [1798308501.2150] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[    7.987231] NetworkManager[548]: <info>  [1798308501.2153] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[    7.987413] NetworkManager[548]: <info>  [1798308501.2155] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[    7.987564] NetworkManager[548]: <info>  [1798308501.2156] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[    8.002656] systemd[1]: Finished Permit User Sessions.
+[    7.997900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-user-sessions comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.004344] systemd[1]: Starting Hold until boot process finishes up...
+[    8.006901] systemd[1]: Starting Terminate Plymouth Boot Screen...
+[    8.009789] systemd[1]: Started Network Manager Script Dispatcher Service.
+[    8.007901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.011709] NetworkManager[548]: <info>  [1798308501.2397] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[    8.011794] NetworkManager[548]: <info>  [1798308501.2398] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[    8.012042] NetworkManager[548]: <info>  [1798308501.2401] device (lo): Activation: successful, device activated.
+[    8.012319] NetworkManager[548]: <info>  [1798308501.2404] manager: startup complete
+[    8.030759] systemd[1]: Received SIGRTMIN+21 from PID 180 (plymouthd).
+[    8.117956] systemd[1]: Finished Hold until boot process finishes up.
+[    8.114901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.114901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.119355] systemd[1]: Finished Terminate Plymouth Boot Screen.
+[    8.120672] systemd[1]: Reached target Multi-User System.
+[    8.117901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=greetd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.121669] systemd[1]: Started Greeter daemon.
+[    8.121872] systemd[1]: Reached target Graphical Interface.
+[    8.122157] systemd[1]: Startup finished in 3.641s (kernel) + 4.481s (userspace) = 8.122s.
+[    8.138565] greetd[577]: config: Config { file: ConfigFile { terminal: ConfigTerminal { vt: Specific(1), switch: true }, general: ConfigGeneral { source_profile: true, runfile: "/run/greetd.run", service: "greetd" }, default_session: ConfigSession { command: "/usr/lib/caelestia-tv/session", user: "tv", service: "greetd-greeter" }, initial_session: Some(ConfigSession { command: "/usr/lib/caelestia-tv/session", user: "tv", service: "greetd" }) }, internal: ConfigInternal { session_worker: 0 } }
+[    8.140942] greetd[578]: config: Config { file: ConfigFile { terminal: ConfigTerminal { vt: None, switch: false }, general: ConfigGeneral { source_profile: true, runfile: "/run/greetd.run", service: "greetd" }, default_session: ConfigSession { command: "", user: "", service: "" }, initial_session: None }, internal: ConfigInternal { session_worker: 11 } }
+[    8.147900] audit[578]: USER_ACCT pid=578 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="tv" exe="/usr/bin/greetd" hostname=? addr=? terminal=? res=success'
+[    8.147900] audit[578]: CRED_ACQ pid=578 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_securetty,pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="tv" exe="/usr/bin/greetd" hostname=? addr=? terminal=? res=success'
+[    8.150900] audit[578]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=c a1=7ffe90a534a0 a2=4 a3=0 items=0 ppid=577 pid=578 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=tty1 ses=2 comm="greetd" exe="/usr/bin/greetd" key=(null)
+[    8.150901] audit: PROCTITLE proctitle=2F7573722F62696E2F677265657464002D2D73657373696F6E2D776F726B6572003131
+[    8.154702] greetd[578]: pam_unix(greetd:session): session opened for user tv(uid=1000) by tv(uid=0)
+[    8.165918] systemd-logind[552]: New session '2' of user 'tv' with class 'user' and type 'tty'.
+[    8.174103] systemd[1]: Created slice User Slice of UID 1000.
+[    8.174873] systemd[1]: Starting User Runtime Directory /run/user/1000...
+[    8.216860] systemd-user-runtime-dir[580]: Successfully configured disk quota for UID 1000 on /tmp to 1.5G
+[    8.216882] systemd-user-runtime-dir[580]: Successfully configured disk quota for UID 1000 on /dev/shm to 1.5G
+[    8.218217] systemd[1]: Finished User Runtime Directory /run/user/1000.
+[    8.214901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@1000 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.219577] systemd[1]: Starting User Manager for UID 1000...
+[    8.230900] audit[583]: USER_ACCT pid=583 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="tv" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[    8.230901] audit[583]: CRED_ACQ pid=583 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[    8.230900] audit[583]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=9 a1=7ffd94318c80 a2=4 a3=0 items=0 ppid=1 pid=583 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="(systemd)" exe="/usr/lib/systemd/systemd-executor" key=(null)
+[    8.230900] audit: PROCTITLE proctitle="(systemd)"
+[    8.235947] (systemd)[583]: pam_unix(systemd-user:session): session opened for user tv(uid=1000) by tv(uid=0)
+[    8.237822] systemd-logind[552]: New session '3' of user 'tv' with class 'manager' and type 'unspecified'.
+[    8.234901] audit[583]: USER_START pid=583 uid=0 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[    8.306287] systemd[583]: Queued start job for default target Main User Target.
+[    8.330808] systemd[583]: Created slice User Application Slice.
+[    8.330844] systemd[583]: Reached target Paths.
+[    8.330878] systemd[583]: Reached target Timers.
+[    8.331453] systemd[583]: Starting D-Bus User Message Bus Socket...
+[    8.331515] systemd[583]: Listening on GnuPG network certificate management daemon.
+[    8.331551] systemd[583]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[    8.331584] systemd[583]: Listening on GnuPG cryptographic agent and passphrase cache (restricted).
+[    8.331617] systemd[583]: Listening on GnuPG cryptographic agent (ssh-agent emulation).
+[    8.331650] systemd[583]: Listening on GnuPG cryptographic agent and passphrase cache.
+[    8.331681] systemd[583]: Listening on GnuPG public key management service.
+[    8.331724] systemd[583]: Listening on p11-kit server.
+[    8.331771] systemd[583]: Listening on PipeWire PulseAudio.
+[    8.331828] systemd[583]: Listening on PipeWire Multimedia System Sockets.
+[    8.332624] systemd[583]: Listening on Query the User Interactively for a Password.
+[    8.332670] systemd[583]: Listening on Disk Image Download Service Socket.
+[    8.333190] systemd[583]: Listening on Journal Log Access Socket.
+[    8.333255] systemd[583]: Listening on Virtual Machine and Container Registration Service Socket.
+[    8.333938] systemd[583]: Listening on Simple File System Backed Storage Provider.
+[    8.340833] systemd[583]: Listening on D-Bus User Message Bus Socket.
+[    8.340889] systemd[583]: Reached target Sockets.
+[    8.340959] systemd[583]: Reached target Basic System.
+[    8.341155] systemd[1]: Started User Manager for UID 1000.
+[    8.337900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@1000 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    8.341525] systemd[583]: Reached target Main User Target.
+[    8.341547] systemd[583]: Startup finished in 99ms.
+[    8.341901] systemd[1]: Started Session 2 of User tv.
+[    8.337900] audit[578]: USER_START pid=578 uid=0 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/greetd" hostname=caelestia-tv addr=? terminal=tty1 res=success'
+[    8.434647] caelestia-tv[606]: KWIN environment variables: QList("KWIN_WAYLAND_NO_PERMISSION_CHECKS=1")
+[    8.457820] caelestia-tv[606]: No backend specified, automatically choosing drm
+[    8.459944] caelestia-tv[606]: Accepting client connections on sockets: QList("wayland-0")
+[    8.463991] systemd[583]: Created slice User Core Session Slice.
+[    8.464581] systemd[583]: Starting D-Bus User Message Bus...
+[    8.492170] dbus-broker-launch[608]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +31: Eavesdropping is deprecated and ignored
+[    8.492345] systemd[583]: Started D-Bus User Message Bus.
+[    8.492639] dbus-broker-launch[608]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +33: Eavesdropping is deprecated and ignored
+[    8.494213] dbus-broker-launch[608]: Ready
+[    9.014900] audit[621]: CRED_ACQ pid=621 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    9.014900] audit[621]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7fff82624890 a2=4 a3=0 items=0 ppid=515 pid=621 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[    9.014900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[    9.020168] runuser[621]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[    9.044233] systemd[1]: Started Session 4 of User tv.
+[    9.040900] audit[621]: USER_START pid=621 uid=0 auid=1000 ses=4 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    9.078500] runuser[621]: pam_unix(runuser:session): session closed for user tv
+[    9.074900] audit[621]: USER_END pid=621 uid=0 auid=1000 ses=4 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    9.074900] audit[621]: CRED_DISP pid=621 uid=0 auid=1000 ses=4 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[    9.079911] systemd[1]: session-4.scope: Deactivated successfully.
+[    9.347900] audit: BPF prog-id=64 op=LOAD
+[    9.352997] systemd[1]: Starting Authorization Manager...
+[    9.398011] polkitd[630]: Started polkitd version 128
+[    9.397901] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=polkit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    9.403202] systemd[1]: Started Authorization Manager.
+[    9.483576] systemd[583]: Started PipeWire Multimedia Service.
+[    9.486834] systemd[583]: Started Multimedia Service Session Manager.
+[    9.543442] pipewire[643]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.543450] pipewire[643]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[    9.543503] pipewire[643]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.543507] pipewire[643]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[    9.543539] pipewire[643]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.543542] pipewire[643]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[    9.555050] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.555095] wireplumber[644]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[    9.555149] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.555154] wireplumber[644]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[    9.555190] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.555194] wireplumber[644]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[    9.653446] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.653456] wireplumber[644]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[    9.653515] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.653520] wireplumber[644]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[    9.653554] wireplumber[644]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[    9.653558] wireplumber[644]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[    9.750483] wireplumber[644]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[    9.751123] wireplumber[644]: spa.bluez5: BlueZ system service is not available
+[    9.756072] caelestia-tv[698]:   WARN: Quickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+[    9.756072] caelestia-tv[698]:   INFO: Launching config: "/run/user/1000/caelestia-tv-mode/root/shell.qml"
+[    9.757269] caelestia-tv[698]:   INFO: Shell ID: "eebf998b0f395c660863673936da0741" Path ID "eebf998b0f395c660863673936da0741"
+[    9.757269] caelestia-tv[698]:   INFO: Crash handling disabled.
+[    9.766249] wireplumber[644]: wp-device: SPA handle 'api.libcamera.enum.manager' could not be loaded: No such file or directory
+[    9.766571] wireplumber[644]: s-monitors-libcamera: PipeWire's libcamera SPA plugin is missing or broken. Some camera types may not be supported.
+[    9.768489] caelestia-tv[698]:   INFO: Saving logs to "/run/user/1000/quickshell/by-id/3iypznqt/log.qslog"
+[   10.500077] caelestia-tv[698]:   INFO: Configuration Loaded
+[   10.516443] caelestia-tv[698]:   INFO qt.multimedia.ffmpeg: Using Qt multimedia with FFmpeg version n9.1 GPL version 3 or later
+[   10.630943] systemd[583]: Started PipeWire PulseAudio.
+[   10.662167] pipewire-pulse[722]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   10.662175] pipewire-pulse[722]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   10.662224] pipewire-pulse[722]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   10.662229] pipewire-pulse[722]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   10.662261] pipewire-pulse[722]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   10.662270] pipewire-pulse[722]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   10.830235] caelestia-tv[698]:   WARN quickshell.io.fileview: got operation finished from dropped operation qs::io::FileViewOperation(0x7f5983ed7740)
+[   10.830849] caelestia-tv[698]:   WARN qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name is not activatable")
+[   11.084901] audit[772]: CRED_ACQ pid=772 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.084901] audit[772]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffc7195dab0 a2=4 a3=0 items=0 ppid=515 pid=772 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=5 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   11.084900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   11.090757] kernel: kauditd_printk_skb: 96 callbacks suppressed
+[   11.090081] runuser[772]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[   11.091097] kernel: audit: type=1103 audit(1798308504.313:117): pid=772 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.091109] kernel: audit: type=1006 audit(1798308504.313:118): pid=772 uid=0 old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=5 res=1
+[   11.091118] kernel: audit: type=1300 audit(1798308504.313:118): arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffc7195dab0 a2=4 a3=0 items=0 ppid=515 pid=772 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=5 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   11.091127] kernel: audit: type=1327 audit(1798308504.313:118): proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   11.103617] systemd[1]: Started Session 5 of User tv.
+[   11.100900] audit[772]: USER_START pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.106708] kernel: audit: type=1105 audit(1798308504.329:119): pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.169698] runuser[772]: pam_unix(runuser:session): session closed for user tv
+[   11.167901] audit[772]: USER_END pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.167900] audit[772]: CRED_DISP pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.171237] systemd[1]: session-5.scope: Deactivated successfully.
+[   11.173365] kernel: audit: type=1106 audit(1798308504.396:120): pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.173401] kernel: audit: type=1104 audit(1798308504.396:121): pid=772 uid=0 auid=1000 ses=5 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   11.288025] pkexec[786]: pam_unix(polkit-1:session): session opened for user root(uid=0) by tv(uid=1000)
+[   11.284901] audit[786]: USER_START pid=786 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   11.288851] pkexec[786]: tv: Executing command [USER=root] [TTY=unknown] [CWD=/home/tv] [COMMAND=/usr/lib/caelestia-tv/system-root ready]
+[   11.290259] kernel: audit: type=1105 audit(1798308504.513:122): pid=786 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   11.336723] unknown: CTV-READY
+[   14.224901] audit[801]: CRED_ACQ pid=801 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   14.224900] audit[801]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffc86abb430 a2=4 a3=0 items=0 ppid=515 pid=801 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=6 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   14.224900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   14.230064] kernel: audit: type=1103 audit(1798308507.453:123): pid=801 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   14.230097] kernel: audit: type=1006 audit(1798308507.453:124): pid=801 uid=0 old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=6 res=1
+[   14.230364] runuser[801]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[   14.253670] systemd[1]: Started Session 6 of User tv.
+[   14.250900] audit[801]: USER_START pid=801 uid=0 auid=1000 ses=6 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   14.271915] systemd[583]: Started [systemd-run] /usr/bin/bash -c " caelestia-tv-system info >/run/user/1000/ctv-t1-1798308507.out 2>&1; echo \"exit \$?\" >>/run/user/1000/ctv-t1-1798308507.out".
+[   14.272288] runuser[801]: pam_unix(runuser:session): session closed for user tv
+[   14.267900] audit[801]: USER_END pid=801 uid=0 auid=1000 ses=6 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   14.267900] audit[801]: CRED_DISP pid=801 uid=0 auid=1000 ses=6 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   14.273257] systemd[1]: session-6.scope: Deactivated successfully.
+[   15.310901] audit[823]: CRED_ACQ pid=823 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   15.314900] audit[823]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffd500b54e0 a2=4 a3=0 items=0 ppid=515 pid=823 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=7 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   15.314900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   15.317598] runuser[823]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[   15.333530] systemd[1]: Started Session 7 of User tv.
+[   15.334900] audit[823]: USER_START pid=823 uid=0 auid=1000 ses=7 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   15.350211] systemd[583]: Started [systemd-run] /usr/bin/bash -c " caelestia-tv-system install disks >/run/user/1000/ctv-t2-1798308508.out 2>&1; echo \"exit \$?\" >>/run/user/1000/ctv-t2-1798308508.out".
+[   15.350804] runuser[823]: pam_unix(runuser:session): session closed for user tv
+[   15.347900] audit[823]: USER_END pid=823 uid=0 auid=1000 ses=7 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   15.347900] audit[823]: CRED_DISP pid=823 uid=0 auid=1000 ses=7 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   15.354452] systemd[1]: session-7.scope: Deactivated successfully.
+[   15.444901] audit[833]: USER_START pid=833 uid=1000 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   15.447617] pkexec[833]: pam_unix(polkit-1:session): session opened for user root(uid=0) by tv(uid=1000)
+[   15.448862] pkexec[833]: tv: Executing command [USER=root] [TTY=unknown] [CWD=/home/tv] [COMMAND=/usr/lib/caelestia-tv/system-root install-disks]
+[   16.360900] audit[864]: CRED_ACQ pid=864 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.360900] audit[864]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7fffc2cbc840 a2=4 a3=0 items=0 ppid=515 pid=864 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=8 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   16.360900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   16.366973] kernel: kauditd_printk_skb: 13 callbacks suppressed
+[   16.367018] kernel: audit: type=1103 audit(1798308509.589:134): pid=864 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.367030] kernel: audit: type=1006 audit(1798308509.589:135): pid=864 uid=0 old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=8 res=1
+[   16.367039] kernel: audit: type=1300 audit(1798308509.589:135): arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7fffc2cbc840 a2=4 a3=0 items=0 ppid=515 pid=864 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=8 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   16.367048] kernel: audit: type=1327 audit(1798308509.589:135): proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   16.367494] runuser[864]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[   16.386867] systemd[1]: Started Session 8 of User tv.
+[   16.384900] audit[864]: USER_START pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.390064] kernel: audit: type=1105 audit(1798308509.613:136): pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.399608] systemd[583]: Started [systemd-run] /usr/bin/bash -c " caelestia-tv-system install run /dev/sda --confirm /dev/sda >/run/user/1000/ctv-t3-1798308509.out 2>&1; echo \"exit \$?\" >>/run/user/1000/ctv-t3-1798308509.out".
+[   16.399945] runuser[864]: pam_unix(runuser:session): session closed for user tv
+[   16.397900] audit[864]: USER_END pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.397901] audit[864]: CRED_DISP pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.401609] systemd[1]: session-8.scope: Deactivated successfully.
+[   16.403606] kernel: audit: type=1106 audit(1798308509.626:137): pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.403637] kernel: audit: type=1104 audit(1798308509.626:138): pid=864 uid=0 auid=1000 ses=8 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   16.457750] pkexec[873]: pam_unix(polkit-1:session): session opened for user root(uid=0) by tv(uid=1000)
+[   16.454900] audit[873]: USER_START pid=873 uid=1000 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   16.458479] pkexec[873]: tv: Executing command [USER=root] [TTY=unknown] [CWD=/home/tv] [COMMAND=/usr/lib/caelestia-tv/system-root install-run /dev/sda /dev/sda]
+[   16.460063] kernel: audit: type=1105 audit(1798308509.683:139): pid=873 uid=1000 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   16.930044] kernel:  sda: sda1 sda2 sda3
+[   17.023780] systemd-homed[549]: block device /sys/devices/pci0000:00/0000:00:06.0/ata1/host0/target0:0:0/0:0:0:0/block/sda/sda2 has been removed.
+[   17.025496] systemd-homed[549]: block device /sys/devices/pci0000:00/0000:00:06.0/ata1/host0/target0:0:0/0:0:0:0/block/sda/sda1 has been removed.
+[   17.025564] systemd-homed[549]: block device /sys/devices/pci0000:00/0000:00:06.0/ata1/host0/target0:0:0/0:0:0:0/block/sda/sda3 has been removed.
+[   18.017900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   18.021540] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   18.023371] kernel: audit: type=1131 audit(1798308511.246:140): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   19.340154] kernel: BTRFS: device label caelestia-tv devid 1 transid 8 /dev/sda3 (8:3) scanned by mount (943)
+[   19.340222] kernel: BTRFS info (device sda3): first mount of filesystem a2741183-659e-4a92-b002-86c4a2037235
+[   19.340234] kernel: BTRFS info (device sda3): using crc32c (crc32c-lib) checksum algorithm
+[   19.343380] kernel: BTRFS info (device sda3): checking UUID tree
+[   19.343425] kernel: BTRFS info (device sda3): turning on async discard
+[   19.343441] kernel: BTRFS info (device sda3): enabling free space tree
+[   19.360050] kernel: BTRFS info (device sda3): last unmount of filesystem a2741183-659e-4a92-b002-86c4a2037235
+[   19.363376] kernel: BTRFS: device label caelestia-tv devid 1 transid 9 /dev/sda3 (8:3) scanned by mount (965)
+[   19.363409] kernel: BTRFS info (device sda3): first mount of filesystem a2741183-659e-4a92-b002-86c4a2037235
+[   19.363419] kernel: BTRFS info (device sda3): using crc32c (crc32c-lib) checksum algorithm
+[   19.366731] kernel: BTRFS info (device sda3): turning on async discard
+[   19.366791] kernel: BTRFS info (device sda3): enabling free space tree
+[   19.366800] kernel: BTRFS info (device sda3): use zstd compression, level 1
+[   31.734641] pkexec[1056]: pam_unix(polkit-1:session): session opened for user root(uid=0) by tv(uid=1000)
+[   31.730901] audit[1056]: USER_START pid=1056 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   31.737317] kernel: audit: type=1105 audit(1798308524.959:141): pid=1056 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   31.743109] pkexec[1056]: tv: Executing command [USER=root] [TTY=unknown] [CWD=/home/tv] [COMMAND=/usr/lib/caelestia-tv/system-root boot-ok]
+[   31.858906] caelestia-tv[650]: {"done": true, "ok": true, "error": null}
+[   37.989042] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   37.984901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   37.990060] kernel: audit: type=1131 audit(1798308531.213:142): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   38.014900] audit: BPF prog-id=61 op=UNLOAD
+[   38.020060] kernel: audit: type=1334 audit(1798308531.243:143): prog-id=61 op=UNLOAD
+[   54.913368] kernel: BTRFS info (device sda3): last unmount of filesystem a2741183-659e-4a92-b002-86c4a2037235
+[   54.937201] systemd[583]: ctv-t3-1798308509.service: Consumed 29.494s CPU time over 38.537s wall clock time, 2.3G memory peak.
+[   55.770901] audit[8091]: CRED_ACQ pid=8091 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.770900] audit[8091]: SYSCALL arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffe91b80870 a2=4 a3=0 items=0 ppid=515 pid=8091 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=9 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   55.770900] audit: PROCTITLE proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   55.775560] runuser[8091]: pam_unix(runuser:session): session opened for user tv(uid=1000) by tv(uid=0)
+[   55.776824] kernel: audit: type=1103 audit(1798308548.999:144): pid=8091 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.776860] kernel: audit: type=1006 audit(1798308548.999:145): pid=8091 uid=0 old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=9 res=1
+[   55.776870] kernel: audit: type=1300 audit(1798308548.999:145): arch=c000003e syscall=1 success=yes exit=4 a0=3 a1=7ffe91b80870 a2=4 a3=0 items=0 ppid=515 pid=8091 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=9 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[   55.776881] kernel: audit: type=1327 audit(1798308548.999:145): proctitle=72756E75736572002D75007476002D2D00656E7600484F4D453D2F686F6D652F74760054565F4F533D31005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F627573
+[   55.800222] systemd[1]: Started Session 9 of User tv.
+[   55.797900] audit[8091]: USER_START pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.803364] kernel: audit: type=1105 audit(1798308549.026:146): pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.811513] systemd[583]: Started [systemd-run] /usr/bin/bash -c " caelestia-tv-system power off >/run/user/1000/ctv-t4-1798308549.out 2>&1; echo \"exit \$?\" >>/run/user/1000/ctv-t4-1798308549.out".
+[   55.812188] runuser[8091]: pam_unix(runuser:session): session closed for user tv
+[   55.810901] audit[8091]: USER_END pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.810900] audit[8091]: CRED_DISP pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.816131] systemd[1]: session-9.scope: Deactivated successfully.
+[   55.816697] kernel: audit: type=1106 audit(1798308549.039:147): pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.816729] kernel: audit: type=1104 audit(1798308549.039:148): pid=8091 uid=0 auid=1000 ses=9 msg='op=PAM:setcred grantors=pam_rootok acct="tv" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[   55.881609] pkexec[8099]: pam_unix(polkit-1:session): session opened for user root(uid=0) by tv(uid=1000)
+[   55.877900] audit[8099]: USER_START pid=8099 uid=1000 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   55.882421] pkexec[8099]: tv: Executing command [USER=root] [TTY=unknown] [CWD=/home/tv] [COMMAND=/usr/lib/caelestia-tv/system-root power off]
+[   55.883370] kernel: audit: type=1105 audit(1798308549.106:149): pid=8099 uid=1000 auid=1000 ses=3 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+[   55.921745] systemd-logind[552]: poweroff requested from client PID 8104 ('systemctl') (unit user@1000.service)...
+[   55.926506] systemd-logind[552]: System is powering down.
+[   55.931969] systemd-logind[552]: The system will power off now!
+[   55.940475] systemd[1]: Stopping Session 2 of User tv...
+[   55.940689] systemd[1]: Removed slice Slice /system/dirmngr.
+[   55.940855] systemd[1]: Removed slice Slice /system/getty.
+[   55.941015] systemd[1]: Removed slice Slice /system/gpg-agent.
+[   55.941197] systemd[1]: Removed slice Slice /system/gpg-agent-browser.
+[   55.941358] systemd[1]: Removed slice Slice /system/gpg-agent-extra.
+[   55.941896] systemd[1]: Removed slice Slice /system/gpg-agent-ssh.
+[   55.942743] systemd[1]: Removed slice Slice /system/keyboxd.
+[   55.942951] systemd[1]: Removed slice Slice /system/modprobe.
+[   55.943152] systemd[1]: Stopped target Graphical Interface.
+[   55.943244] systemd[1]: Stopped target Multi-User System.
+[   55.943324] systemd[1]: Stopped target Login Prompts.
+[   55.943465] systemd[1]: Stopped target Virtual Machines and Containers.
+[   55.943694] systemd[1]: Stopped target Host and Network Name Lookups.
+[   55.943808] systemd[1]: Stopped target Remote Encrypted Volumes.
+[   55.943889] systemd[1]: Stopped target Remote Integrity Protected Volumes.
+[   55.945437] systemd[1]: Stopped target Remote Verity Protected Volumes.
+[   55.945549] systemd[1]: Stopped target Sound Card.
+[   55.945640] systemd[1]: Stopped target Timer Units.
+[   55.945674] systemd[1]: archlinux-keyring-wkd-sync.timer: Deactivated successfully.
+[   55.945726] systemd[1]: Stopped Refresh existing PGP keys of archlinux-keyring regularly.
+[   55.945778] systemd[1]: fstrim.timer: Deactivated successfully.
+[   55.945805] systemd[1]: Stopped Discard unused filesystem blocks once a week.
+[   55.945837] systemd[1]: shadow.timer: Deactivated successfully.
+[   55.945860] systemd[1]: Stopped Daily verification of password and group files.
+[   55.945886] systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[   55.945910] systemd[1]: Stopped Daily Cleanup of Temporary Directories.
+[   55.945960] systemd[1]: Stopped target System Time Set.
+[   55.946031] systemd[1]: systemd-rfkill.socket: Deactivated successfully.
+[   55.946092] systemd[1]: Closed Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   55.946270] systemd[1]: Stopping Greeter daemon...
+[   55.948383] systemd[1]: Starting Generate shutdown-ramfs...
+[   55.948402] systemd[1]: plymouth-quit.service: Deactivated successfully.
+[   55.948485] systemd[1]: Stopped Terminate Plymouth Boot Screen.
+[   55.948703] systemd[1]: Stopping Authorization Manager...
+[   55.948730] systemd[1]: systemd-machine-id-commit.service: Deactivated successfully.
+[   55.948782] systemd[1]: Stopped Save Transient machine-id to Disk.
+[   55.948874] systemd[1]: Stopped target First Boot Complete.
+[   55.944900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.944900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-machine-id-commit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.947900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.950132] systemd[1]: Stopping Load/Save OS Random Seed...
+[   55.951678] kernel: audit: type=1131 audit(1798308549.173:150): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.950161] systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[   55.951714] kernel: audit: type=1131 audit(1798308549.173:151): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-machine-id-commit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.950220] systemd[1]: Stopped Load udev Rules from Credentials.
+[   55.951390] systemd[1]: greetd.service: Deactivated successfully.
+[   55.950900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=greetd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.953398] systemd[1]: Stopped Greeter daemon.
+[   55.959692] systemd[1]: Starting Show Plymouth Power Off Screen...
+[   55.959752] systemd[1]: plymouth-quit-wait.service: Deactivated successfully.
+[   55.959837] systemd[1]: Stopped Hold until boot process finishes up.
+[   55.954901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.972882] caelestia-tv[646]: Terminated                 "$TV" run
+[   55.973620] systemd-logind[552]: Session 2 logged out. Waiting for processes to exit.
+[   55.977901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=polkit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.983529] caelestia-tv[606]: QProcess: Destroyed while process ("/usr/lib/caelestia-tv/session-inner") is still running.
+[   55.980626] systemd[1]: polkit.service: Deactivated successfully.
+[   55.980812] systemd[1]: Stopped Authorization Manager.
+[   55.988710] systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[   55.984901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   55.989347] systemd[1]: Stopped Load/Save OS Random Seed.
+[   56.007901] audit: BPF prog-id=64 op=UNLOAD
+[   56.014740] systemd[1]: Received SIGRTMIN+20 from PID 8124 (plymouthd).
+[   56.084395] systemd[1]: session-2.scope: Deactivated successfully.
+[   56.084727] systemd[1]: Stopped Session 2 of User tv.
+[   56.084939] systemd[1]: session-2.scope: Consumed 13.599s CPU time over 47.742s wall clock time, 721.7M memory peak.
+[   56.086009] systemd[1]: Stopping User Manager for UID 1000...
+[   56.086275] systemd-logind[552]: Removed session 2.
+[   56.089709] systemd[583]: Activating special unit Exit the Session...
+[   56.091169] systemd[583]: Stopped target Main User Target.
+[   56.091877] systemd[583]: Stopping PipeWire PulseAudio...
+[   56.098818] systemd[1]: Requested transaction contradicts existing jobs: Transaction for sound.target/start is destructive (systemd-poweroff.service has 'start' job queued, but 'stop' is included in transaction).
+[   56.098828] systemd[1]: sys-devices-pci0000:00-0000:00:04.0-sound-card0-controlC0.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for sound.target/start is destructive (systemd-poweroff.service has 'start' job queued, but 'stop' is included in transaction).
+[   56.100516] systemd[1]: Received SIGRTMIN+20 from PID 8124 (plymouthd).
+[   56.101827] systemd[583]: Stopped PipeWire PulseAudio.
+[   56.102166] systemd[583]: Requested transaction contradicts existing jobs: Transaction for sound.target/start is destructive (exit.target has 'start' job queued, but 'stop' is included in transaction).
+[   56.102173] systemd[583]: sys-devices-pci0000:00-0000:00:04.0-sound-card0-controlC0.device: Failed to enqueue SYSTEMD_USER_WANTS job, ignoring: Transaction for sound.target/start is destructive (exit.target has 'start' job queued, but 'stop' is included in transaction).
+[   56.103564] systemd[583]: Stopping Multimedia Service Session Manager...
+[   56.105260] systemd[1]: Requested transaction contradicts existing jobs: Transaction for systemd-rfkill.socket/start is destructive (shutdown.target has 'start' job queued, but 'stop' is included in transaction).
+[   56.105284] systemd[1]: sys-devices-virtual-misc-rfkill.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for systemd-rfkill.socket/start is destructive (shutdown.target has 'start' job queued, but 'stop' is included in transaction).
+[   56.131062] systemd[583]: Stopped Multimedia Service Session Manager.
+[   56.131351] systemd[583]: Stopping PipeWire Multimedia Service...
+[   56.133672] systemd[583]: Stopped PipeWire Multimedia Service.
+[   56.133913] systemd[583]: Stopped target Basic System.
+[   56.133995] systemd[583]: Stopped target Paths.
+[   56.134067] systemd[583]: Stopped target Sockets.
+[   56.134149] systemd[583]: Stopped target Timers.
+[   56.134255] systemd[583]: Closed GnuPG network certificate management daemon.
+[   56.134362] systemd[583]: Closed GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   56.134469] systemd[583]: Closed GnuPG cryptographic agent and passphrase cache (restricted).
+[   56.134608] systemd[583]: Closed GnuPG cryptographic agent (ssh-agent emulation).
+[   56.134716] systemd[583]: Closed GnuPG cryptographic agent and passphrase cache.
+[   56.134821] systemd[583]: Closed GnuPG public key management service.
+[   56.134924] systemd[583]: Closed p11-kit server.
+[   56.135028] systemd[583]: Closed PipeWire PulseAudio.
+[   56.135134] systemd[583]: Closed PipeWire Multimedia System Sockets.
+[   56.135238] systemd[583]: Closed Query the User Interactively for a Password.
+[   56.135340] systemd[583]: Closed Disk Image Download Service Socket.
+[   56.135441] systemd[583]: Closed Journal Log Access Socket.
+[   56.135551] systemd[583]: Closed Virtual Machine and Container Registration Service Socket.
+[   56.135678] systemd[583]: Closed Simple File System Backed Storage Provider.
+[   56.136429] systemd[583]: Stopping D-Bus User Message Bus...
+[   56.137071] dbus-broker[609]: Dispatched 737 messages @ 2(±4)μs / message.
+[   56.141394] mkinitcpio[8106]: ==> Starting build: 'none'
+[   56.144281] systemd[583]: Stopped D-Bus User Message Bus.
+[   56.144626] systemd[583]: Removed slice User Core Session Slice.
+[   56.144830] systemd[583]: Closed D-Bus User Message Bus Socket.
+[   56.144979] systemd[583]: Removed slice User Application Slice.
+[   56.144991] systemd[583]: app.slice: Consumed 29.737s CPU time over 47.814s wall clock time, 2.3G memory peak, 12K memory swap peak.
+[   56.145007] systemd[583]: Reached target Shutdown.
+[   56.145055] systemd[583]: Finished Exit the Session.
+[   56.145076] systemd[583]: Reached target Exit the Session.
+[   56.151049] mkinitcpio[8106]:   -> Running build hook: [sd-shutdown]
+[   56.174019] (sd-pam)[585]: pam_unix(systemd-user:session): session closed for user tv
+[   56.174068] systemd-logind[552]: Removed session 3.
+[   56.175763] systemd[1]: user@1000.service: Deactivated successfully.
+[   56.176157] systemd[1]: Stopped User Manager for UID 1000.
+[   56.170900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@1000 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.176481] systemd[1]: user@1000.service: Consumed 30.211s CPU time over 47.956s wall clock time, 2.3G memory peak, 12K memory swap peak.
+[   56.209217] mkinitcpio[8106]:   -> Running build hook: [plymouth-shutdown]
+[   56.236933] systemd[1]: Started Show Plymouth Power Off Screen.
+[   56.234900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-poweroff comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.240216] systemd[1]: Stopping Permit User Sessions...
+[   56.243454] systemd[1]: Stopping User Runtime Directory /run/user/1000...
+[   56.259546] systemd[1]: run-user-1000.mount: Deactivated successfully.
+[   56.259599] systemd[1]: Unmounted /run/user/1000.
+[   56.260526] systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[   56.260736] systemd[1]: Stopped Permit User Sessions.
+[   56.257900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-user-sessions comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.261232] systemd[1]: user-runtime-dir@1000.service: Deactivated successfully.
+[   56.261425] systemd[1]: Stopped User Runtime Directory /run/user/1000.
+[   56.257900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@1000 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.264180] systemd[1]: Removed slice User Slice of UID 1000.
+[   56.264343] systemd[1]: user-1000.slice: Consumed 43.902s CPU time over 48.089s wall clock time, 3G memory peak, 12K memory swap peak.
+[   56.264455] systemd[1]: Stopped target Network.
+[   56.264635] systemd[1]: Stopped target Remote File Systems.
+[   56.264815] systemd[1]: Stopping Network Manager...
+[   56.264984] NetworkManager[548]: <info>  [1798308549.4930] caught SIGTERM, shutting down normally.
+[   56.265686] systemd[1]: Stopping Home Area Activation...
+[   56.266895] systemd[1]: Stopping User Login Management...
+[   56.266981] systemd[1]: systemd-userdb-load-credentials.service: Deactivated successfully.
+[   56.267055] NetworkManager[548]: <info>  [1798308549.4951] exiting (success)
+[   56.267104] systemd[1]: Stopped Load JSON user/group Records from Credentials.
+[   56.264900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.277983] systemd[1]: systemd-homed-activate.service: Deactivated successfully.
+[   56.278176] systemd[1]: Stopped Home Area Activation.
+[   56.274900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-homed-activate comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.278906] systemd[1]: Stopping Home Area Manager...
+[   56.285207] systemd[1]: systemd-homed.service: Deactivated successfully.
+[   56.287140] systemd[1]: Stopped Home Area Manager.
+[   56.287522] systemd[1]: systemd-logind.service: Deactivated successfully.
+[   56.287677] systemd[1]: Stopped User Login Management.
+[   56.284901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-homed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.284901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-logind comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.294900] audit: BPF prog-id=57 op=UNLOAD
+[   56.294901] audit: BPF prog-id=58 op=UNLOAD
+[   56.314095] systemd[1]: NetworkManager.service: Deactivated successfully.
+[   56.314388] systemd[1]: Stopped Network Manager.
+[   56.310900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.315409] systemd[1]: Stopped target Basic System.
+[   56.316029] systemd[1]: systemd-ask-password-plymouth.path: Deactivated successfully.
+[   56.316267] systemd[1]: Stopped Forward Password Requests to Plymouth Directory Watch.
+[   56.316562] systemd[1]: Stopped target Preparation for Network.
+[   56.317778] systemd[1]: Stopped target Path Units.
+[   56.317927] systemd[1]: Stopped target Slice Units.
+[   56.318155] systemd[1]: Removed slice User and Session Slice.
+[   56.318217] systemd[1]: user.slice: Consumed 43.902s CPU time over 52.174s wall clock time, 3G memory peak, 12K memory swap peak.
+[   56.318265] systemd[1]: Stopped target Socket Units.
+[   56.318350] systemd[1]: polkit-agent-helper.socket: Deactivated successfully.
+[   56.318441] systemd[1]: Closed Authorization Manager Agent Helper.
+[   56.318537] systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[   56.318631] systemd[1]: Closed Hostname Service Socket.
+[   56.318728] systemd[1]: systemd-importd.socket: Deactivated successfully.
+[   56.318797] systemd[1]: Closed Disk Image Download Service Socket.
+[   56.318890] systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+[   56.318960] systemd[1]: Closed User Login Management Varlink Socket.
+[   56.319050] systemd[1]: systemd-machined.socket: Deactivated successfully.
+[   56.319119] systemd[1]: Closed Virtual Machine and Container Registration Service Socket.
+[   56.319207] systemd[1]: systemd-mountfsd.socket: Deactivated successfully.
+[   56.319277] systemd[1]: Closed DDI File System Mounter Socket.
+[   56.319362] systemd[1]: systemd-mute-console.socket: Deactivated successfully.
+[   56.319430] systemd[1]: Closed Console Output Muting Service Socket.
+[   56.319530] systemd[1]: systemd-repart.socket: Deactivated successfully.
+[   56.319621] systemd[1]: Closed Disk Repartitioning Service Socket.
+[   56.319708] systemd[1]: systemd-report-cgroup.socket: Deactivated successfully.
+[   56.319784] systemd[1]: Closed CGroup Report Varlink Socket.
+[   56.319871] systemd[1]: systemd-report-files.socket: Deactivated successfully.
+[   56.319941] systemd[1]: Closed Report Files Metrics Socket.
+[   56.320523] systemd[1]: systemd-report-sign-plain.socket: Deactivated successfully.
+[   56.320633] systemd[1]: Closed Report Signing Socket (Local Software Key).
+[   56.320727] systemd[1]: systemd-sysinstall.socket: Deactivated successfully.
+[   56.320790] systemd[1]: Closed System Install Tool.
+[   56.321747] systemd[1]: Stopping D-Bus System Message Bus...
+[   56.321811] systemd[1]: systemd-network-generator.service: Deactivated successfully.
+[   56.321859] systemd[1]: Stopped Generate Network Units from Kernel Command Line.
+[   56.317900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-network-generator comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.322492] dbus-broker[547]: Dispatched 2303 messages @ 2(±4)μs / message.
+[   56.323917] mkinitcpio[8106]: ==> Build complete.
+[   56.325503] systemd[1]: mkinitcpio-generate-shutdown-ramfs.service: Deactivated successfully.
+[   56.325709] systemd[1]: Finished Generate shutdown-ramfs.
+[   56.321900] audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=mkinitcpio-generate-shutdown-ramfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.321901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=mkinitcpio-generate-shutdown-ramfs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.326814] systemd[1]: Starting Tell Plymouth To Jump To initramfs...
+[   56.336442] systemd[1]: dbus-broker.service: Deactivated successfully.
+[   56.336723] systemd[1]: Stopped D-Bus System Message Bus.
+[   56.334900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=dbus-broker comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.337497] systemd[1]: dbus.socket: Deactivated successfully.
+[   56.337553] systemd[1]: Closed D-Bus System Message Bus Socket.
+[   56.337660] systemd[1]: Stopped target System Initialization.
+[   56.337718] systemd[1]: proc-sys-fs-binfmt_misc.automount: Deactivated successfully.
+[   56.338357] systemd[1]: Unset automount Arbitrary Executable File Formats File System Automount Point.
+[   56.338467] systemd[1]: Stopped target Local dm-clone Devices.
+[   56.338532] systemd[1]: Stopped target Local Encrypted Volumes.
+[   56.338623] systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[   56.338777] systemd[1]: Stopped Forward Password Requests to Wall Directory Watch.
+[   56.338909] systemd[1]: Stopped target Image Downloads.
+[   56.338987] systemd[1]: Stopped target Local Integrity Protected Volumes.
+[   56.339075] systemd[1]: Stopped target Local Verity Protected Volumes.
+[   56.339852] systemd[1]: Stopping Namespace Resource Manager...
+[   56.339985] systemd[1]: Stopping Network Time Synchronization...
+[   56.337900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-update-done comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.337900] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ldconfig comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.337901] audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journal-catalog-update comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   56.340141] systemd[1]: systemd-update-done.service: Deactivated successfully.
+[   56.340188] systemd[1]: Stopped Update is Completed.
+[   56.340328] systemd[1]: ldconfig.service: Deactivated successfully.
+[   56.340348] systemd[1]: Stopped Rebuild Dynamic Linker Cache.
+[   56.340443] systemd[1]: ldconfig.service: Consumed 817ms CPU time over 49.886s wall clock time, 455.9M memory peak.
+[   56.340469] systemd[1]: systemd-journal-catalog-update.service: Deactivated successfully.
+[   56.340486] systemd[1]: Stopped Rebuild Journal Catalog.

@@ -1,0 +1,123 @@
+$ caelestia-tv-system update check
+{"done": true, "ok": true, "error": null, "available": true, "current": "4.0.0", "latest": "4.0.0.1", "notes": "A test update.", "downloadMB": 243, "system": true, "failedBefore": false}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "", "to": ""}
+exit 0
+
+$ caelestia-tv-system update apply
+{"progress": 0.01, "stage": "Looking for the update"}
+{"progress": 0.05, "stage": "Making a copy of the system"}
+{"progress": 0.061, "stage": "Downloading the update"}
+{"progress": 0.18, "stage": "Downloading the update"}
+{"progress": 0.249, "stage": "Downloading the update"}
+{"progress": 0.268, "stage": "Downloading the update"}
+{"progress": 0.285, "stage": "Downloading the update"}
+{"progress": 0.298, "stage": "Downloading the update"}
+{"progress": 0.313, "stage": "Downloading the update"}
+{"progress": 0.328, "stage": "Downloading the update"}
+{"progress": 0.34, "stage": "Downloading the update"}
+{"progress": 0.352, "stage": "Downloading the update"}
+{"progress": 0.364, "stage": "Downloading the update"}
+{"progress": 0.377, "stage": "Downloading the update"}
+{"progress": 0.39, "stage": "Downloading the update"}
+{"progress": 0.402, "stage": "Downloading the update"}
+{"progress": 0.412, "stage": "Downloading the update"}
+{"progress": 0.423, "stage": "Downloading the update"}
+{"progress": 0.433, "stage": "Downloading the update"}
+{"progress": 0.442, "stage": "Downloading the update"}
+{"progress": 0.452, "stage": "Downloading the update"}
+{"progress": 0.462, "stage": "Downloading the update"}
+{"progress": 0.471, "stage": "Downloading the update"}
+{"progress": 0.478, "stage": "Downloading the update"}
+{"progress": 0.484, "stage": "Downloading the update"}
+{"progress": 0.49, "stage": "Downloading the update"}
+{"progress": 0.497, "stage": "Downloading the update"}
+{"progress": 0.503, "stage": "Downloading the update"}
+{"progress": 0.507, "stage": "Downloading the update"}
+{"progress": 0.511, "stage": "Downloading the update"}
+{"progress": 0.515, "stage": "Downloading the update"}
+{"progress": 0.518, "stage": "Downloading the update"}
+{"progress": 0.522, "stage": "Downloading the update"}
+{"progress": 0.527, "stage": "Downloading the update"}
+{"progress": 0.531, "stage": "Downloading the update"}
+{"progress": 0.536, "stage": "Downloading the update"}
+{"progress": 0.541, "stage": "Downloading the update"}
+{"progress": 0.546, "stage": "Downloading the update"}
+{"progress": 0.55, "stage": "Downloading the update"}
+{"progress": 0.561, "stage": "Installing the update"}
+{"progress": 0.573, "stage": "Installing the update"}
+{"progress": 0.584, "stage": "Installing the update"}
+{"progress": 0.595, "stage": "Installing the update"}
+{"progress": 0.607, "stage": "Installing the update"}
+{"progress": 0.618, "stage": "Installing the update"}
+{"progress": 0.63, "stage": "Installing the update"}
+{"progress": 0.641, "stage": "Installing the update"}
+{"progress": 0.652, "stage": "Installing the update"}
+{"progress": 0.664, "stage": "Installing the update"}
+{"progress": 0.675, "stage": "Installing the update"}
+{"progress": 0.686, "stage": "Installing the update"}
+{"progress": 0.698, "stage": "Installing the update"}
+{"progress": 0.709, "stage": "Installing the update"}
+{"progress": 0.72, "stage": "Installing the update"}
+{"progress": 0.732, "stage": "Installing the update"}
+{"progress": 0.743, "stage": "Installing the update"}
+{"progress": 0.755, "stage": "Installing the update"}
+{"progress": 0.766, "stage": "Installing the update"}
+{"progress": 0.777, "stage": "Installing the update"}
+{"progress": 0.789, "stage": "Installing the update"}
+{"progress": 0.8, "stage": "Installing the update"}
+{"progress": 0.82, "stage": "Preparing the next start"}
+{"progress": 0.95, "stage": "Checking the update"}
+{"done": true, "ok": true, "error": null, "needsRestart": true}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update check
+{"done": true, "ok": true, "error": null, "available": false, "current": "4.0.0", "latest": "4.0.0", "notes": "", "downloadMB": 0, "system": false, "needsRestart": true}
+exit 0
+
+$ caelestia-tv-system hostname set 'Living Room'
+{"done": true, "ok": true, "error": null}
+exit 0
+
+$ caelestia-tv-system info
+{"done": true, "ok": true, "error": null, "os": "Caelestia TV OS", "version": "4.0.0.1", "snapshot": "2026-12-25", "live": false, "installed": true, "hostname": "Living Room", "setupDone": false, "adminPassword": false, "cpu": "Intel Xeon E3-12xx v2 (Ivy Bridge)", "gpu": "Red Virtio 1.0 GPU (QEMU)", "ram": "4 GB"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": true, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update status
+{"done": true, "ok": true, "error": null, "pending": false, "rolledBack": false, "from": "4.0.0", "to": "4.0.0.1"}
+exit 0
+
+$ caelestia-tv-system update check
+{"done": true, "ok": true, "error": null, "available": false, "current": "4.0.0.1", "latest": "4.0.0.1", "notes": "", "downloadMB": 0, "system": false, "failedBefore": false}
+exit 0
+

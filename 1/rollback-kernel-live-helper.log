@@ -1,0 +1,110 @@
+$ caelestia-tv-system info
+{"done": true, "ok": true, "error": null, "os": "Caelestia TV OS", "version": "4.0.0", "snapshot": "2026-12-22", "live": true, "installed": false, "hostname": "caelestia-tv", "setupDone": false, "adminPassword": false, "cpu": "Intel Xeon E3-12xx v2 (Ivy Bridge)", "gpu": "Red Virtio 1.0 GPU (QEMU)", "ram": "4 GB"}
+exit 0
+
+$ caelestia-tv-system install disks
+{"done": true, "ok": true, "error": null, "disks": [{"path": "/dev/sda", "model": "TV-TEST-DISK", "sizeGB": 537, "removable": false, "isBootMedium": false}]}
+exit 0
+
+$ caelestia-tv-system install run /dev/sda --confirm /dev/sda
+{"progress": 0.01, "stage": "Preparing the disk"}
+{"progress": 0.04, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.04, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.047, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.074, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.081, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.088, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.094, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.101, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.108, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.115, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.122, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.128, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.135, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.149, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.183, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.19, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.196, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.203, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.21, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.217, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.224, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.23, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.237, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.244, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.251, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.258, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.264, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.278, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.285, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.292, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.298, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.305, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.312, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.319, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.326, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.332, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.339, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.346, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.353, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.36, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.366, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.373, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.38, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.387, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.394, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.4, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.407, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.414, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.421, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.428, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.434, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.441, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.448, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.455, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.462, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.468, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.475, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.482, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.489, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.496, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.502, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.509, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.516, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.523, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.53, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.536, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.543, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.55, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.557, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.564, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.57, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.577, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.584, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.591, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.598, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.604, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.611, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.618, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.625, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.632, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.638, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.645, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.652, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.659, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.666, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.672, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.679, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.686, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.693, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.7, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.706, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.713, "stage": "Copying Caelestia TV to the disk"}
+{"progress": 0.73, "stage": "Setting up"}
+{"progress": 0.76, "stage": "Preparing the start of the system"}
+{"progress": 0.9, "stage": "Installing the start menu"}
+{"progress": 0.94, "stage": "Making the keys for safe updates"}
+{"progress": 0.97, "stage": "Finishing"}
+{"done": true, "ok": true, "error": null, "needsRestart": true}
+exit 0
+
